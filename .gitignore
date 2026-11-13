@@ -13,3 +13,10 @@ human_ratings*.csv
 human_validated_features*.csv
 *.env
 .env
+
+# MkDocs documentation
+docs/site/
+/site
+
+# Ruff stuff:
+.ruff_cache/

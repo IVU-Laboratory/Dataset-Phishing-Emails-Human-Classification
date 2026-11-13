@@ -82,6 +82,15 @@ uv run dvc pull    # download data from the remote
 uv run dvc push    # upload data to the remote
 ```
 
+## Code style and documentation
+
+```bash
+make lint        # ruff format --check + ruff check
+make format      # ruff check --fix + ruff format
+make docs        # build the MkDocs site from docs/
+make docs-serve  # serve the docs locally
+```
+
 ## Build the dataset
 
 ```bash

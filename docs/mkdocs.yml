@@ -1,0 +1,10 @@
+site_name: email-features
+site_author: Andrea Esposito
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - Feature dictionary: FEATURE_DICTIONARY.md
+  - Annotation protocol: ANNOTATION_PROTOCOL.md
+  - Data linkage: DATA_LINKAGE.md
+  - Licensing and citation: LICENSING_AND_CITATION.md
+  - Submission readiness: SUBMISSION_READINESS.md
