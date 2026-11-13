@@ -1,0 +1,57 @@
+stages:
+  extract:
+    cmd: >-
+      python -m email_features.pipeline
+      data/raw/emails.csv data/processed/EmailFeatures.xlsx
+      --csv-output data/processed/EmailFeatures.csv
+      --source ${extract.source}
+      --html-zip data/raw/emails.zip
+      --html-map data/external/html_mapping.csv
+      --votes-file data/external/semantic_votes.json
+      --semantic-method ${extract.semantic_method}
+      --seed ${extract.seed}
+      --model "${extract.model}"
+      --timeout ${extract.timeout}
+      --retries ${extract.retries}
+      --max-characters ${extract.max_characters}
+      --overwrite
+    deps:
+      - data/raw/emails.csv
+      - data/raw/emails.zip
+      - data/external/html_mapping.csv
+      - data/external/public_suffix_list.dat
+      - data/external/semantic_votes.json
+      - src/email_features
+    params:
+      - extract
+    outs:
+      - data/processed/EmailFeatures.csv
+      - data/processed/EmailFeatures.xlsx
+
+  dictionary:
+    cmd: python -m email_features.dictionary
+    deps:
+      - src/email_features/dictionary.py
+      - src/email_features/feature_spec.py
+      - src/email_features/resources/feature_catalog.json
+    outs:
+      - docs/FEATURE_DICTIONARY.md:
+          cache: false
+
+  validation:
+    cmd: python -m email_features.tools.build_technical_validation
+    deps:
+      - data/processed/EmailFeatures.csv
+      - data/processed/EmailFeatures.xlsx
+      - data/raw/emails.csv
+      - data/raw/emails.zip
+      - data/external/semantic_votes.json
+      - src/email_features/tools/build_technical_validation.py
+      - src/email_features/feature_spec.py
+      - src/email_features/semantic_prompts.py
+      - src/email_features/resources/feature_catalog.json
+    outs:
+      - reports/TECHNICAL_VALIDATION.json:
+          cache: false
+      - reports/TECHNICAL_VALIDATION.md:
+          cache: false

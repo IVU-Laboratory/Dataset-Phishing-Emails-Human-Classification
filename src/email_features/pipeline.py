@@ -128,4 +128,7 @@ def main(argv=None):
     print(f'Done: {len(data)} emails x {len(COLUMNS)} columns; one-sheet Excel: {a.output_xlsx}')
     return data
 
-if __name__=='__main__':main()
+def cli():
+    main()
+
+if __name__=='__main__':cli()

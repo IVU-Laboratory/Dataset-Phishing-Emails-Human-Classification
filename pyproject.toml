@@ -27,7 +27,7 @@ dev = [
 ]
 
 [project.scripts]
-email-features = "email_features.pipeline:main"
+email-features = "email_features.pipeline:cli"
 
 [build-system]
 requires = ["hatchling"]

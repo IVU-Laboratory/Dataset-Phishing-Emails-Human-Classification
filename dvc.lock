@@ -1,0 +1,122 @@
+schema: '2.0'
+stages:
+  extract:
+    cmd: python -m email_features.pipeline data/raw/emails.csv 
+      data/processed/EmailFeatures.xlsx --csv-output 
+      data/processed/EmailFeatures.csv --source zip --html-zip 
+      data/raw/emails.zip --html-map data/external/html_mapping.csv --votes-file
+      data/external/semantic_votes.json --semantic-method recorded --seed 42 
+      --model "" --timeout 120.0 --retries 2 --max-characters 30000 --overwrite
+    deps:
+    - path: data/external/html_mapping.csv
+      hash: md5
+      md5: 5a07ac18b8602b9d6cbd0869907507a0
+      size: 906
+    - path: data/external/public_suffix_list.dat
+      hash: md5
+      md5: db15d254a0370540e013dbd20ec4b4ab
+      size: 317154
+    - path: data/external/semantic_votes.json
+      hash: md5
+      md5: 3a63fd6854281ed226135185ed1b1827
+      size: 100071
+    - path: data/raw/emails.csv
+      hash: md5
+      md5: 7003244b75b4d5a098434c63cf8b4ded
+      size: 320884
+    - path: data/raw/emails.zip
+      hash: md5
+      md5: 38a9ab52282340caf5f00aaebada6638
+      size: 501189
+    - path: src/email_features
+      hash: md5
+      md5: a3282a47ced0ad94e314b700e46284d8.dir
+      size: 133171
+      nfiles: 30
+    params:
+      params.yaml:
+        extract:
+          source: zip
+          semantic_method: recorded
+          seed: 42
+          model: ''
+          timeout: 120.0
+          retries: 2
+          max_characters: 30000
+    outs:
+    - path: data/processed/EmailFeatures.csv
+      hash: md5
+      md5: ec026cea1bc24ac640e2ab31d75a049c
+      size: 22909
+    - path: data/processed/EmailFeatures.xlsx
+      hash: md5
+      md5: 476aa69fc6e27660e2b2e76fec5de2db
+      size: 32516
+  dictionary:
+    cmd: python -m email_features.dictionary
+    deps:
+    - path: src/email_features/dictionary.py
+      hash: md5
+      md5: c99abd8393ff5ff297cfef542e04850f
+      size: 1238
+    - path: src/email_features/feature_spec.py
+      hash: md5
+      md5: 2322b557ab6fbed3f938151d28c87a2d
+      size: 415
+    - path: src/email_features/resources/feature_catalog.json
+      hash: md5
+      md5: cc5c9ebd59b2ed336bcc27fafac62ac9
+      size: 45015
+    outs:
+    - path: docs/FEATURE_DICTIONARY.md
+      hash: md5
+      md5: bd7173b5dda49accfcdc86cbba661360
+      size: 25244
+  validation:
+    cmd: python -m email_features.tools.build_technical_validation
+    deps:
+    - path: data/external/semantic_votes.json
+      hash: md5
+      md5: 3a63fd6854281ed226135185ed1b1827
+      size: 100071
+    - path: data/processed/EmailFeatures.csv
+      hash: md5
+      md5: ec026cea1bc24ac640e2ab31d75a049c
+      size: 22909
+    - path: data/processed/EmailFeatures.xlsx
+      hash: md5
+      md5: 476aa69fc6e27660e2b2e76fec5de2db
+      size: 32516
+    - path: data/raw/emails.csv
+      hash: md5
+      md5: 7003244b75b4d5a098434c63cf8b4ded
+      size: 320884
+    - path: data/raw/emails.zip
+      hash: md5
+      md5: 38a9ab52282340caf5f00aaebada6638
+      size: 501189
+    - path: src/email_features/feature_spec.py
+      hash: md5
+      md5: 2322b557ab6fbed3f938151d28c87a2d
+      size: 415
+    - path: src/email_features/resources/feature_catalog.json
+      hash: md5
+      md5: cc5c9ebd59b2ed336bcc27fafac62ac9
+      size: 45015
+    - path: src/email_features/semantic_prompts.py
+      hash: md5
+      md5: 140c191602b97b6e2732c5878332b089
+      size: 4348
+    - path: src/email_features/tools/build_technical_validation.py
+      hash: md5
+      md5: 496386f5c1aff277d4923e27af972af9
+      size: 7126
+    outs:
+    - path: reports/TECHNICAL_VALIDATION.json
+      hash: md5
+      md5: 4c83d36f7484d1b2ef6d0d2cbc92569f
+      size: 3172
+    - path: reports/TECHNICAL_VALIDATION.md
+      hash: md5
+      md5: 43eedac7cd742f8fd08c2313cee54936
+      size: 3038

@@ -1,0 +1,8 @@
+extract:
+  source: zip                # zip = mapped original HTML files; csv = `content` column of the study CSV
+  semantic_method: recorded  # recorded | openai | static | none
+  seed: 42
+  model: ""                  # required only for semantic_method: openai
+  timeout: 120.0             # openai only
+  retries: 2                 # openai only
+  max_characters: 30000      # openai only

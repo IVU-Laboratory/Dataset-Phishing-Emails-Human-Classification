@@ -4,8 +4,6 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 run_manifest.json
-EmailFeatures.xlsx
-EmailFeatures.csv
 *.tmp
 
 # Human response data and potentially identifying joined tables
