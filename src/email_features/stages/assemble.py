@@ -3,6 +3,7 @@
 from __future__ import annotations
 import argparse
 from pathlib import Path
+from email_features.core import FLOAT_PRECISION
 from email_features.feature_spec import COLUMNS, FAMILIES, MODULES
 from email_features.pipeline import check_complete, export_csv, merge_family
 from email_features.stages.family import PACKAGE
@@ -30,10 +31,11 @@ def main(argv=None):
     p.add_argument('emails_json', help='Interim JSON written by the prepare stage')
     p.add_argument('features_dir', help='Directory with one interim JSON per feature family')
     p.add_argument('output_csv', help='Semicolon-delimited UTF-8 CSV with the published feature order')
+    p.add_argument('--float-precision', type=int, default=FLOAT_PRECISION, help='Decimal places kept for floating-point values')
     a = p.parse_args(argv)
     rows = read_json(a.emails_json)['rows']
     data = assemble(rows, a.features_dir)
-    export_csv(data, a.output_csv)
+    export_csv(data, a.output_csv, a.float_precision)
     print(f'Done: {len(data)} emails x {len(COLUMNS)} columns; CSV: {a.output_csv}')
 
 

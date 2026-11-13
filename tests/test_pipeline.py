@@ -85,6 +85,22 @@ class EmailFeatureTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             family.main(['persuasion','unused.json','unused_out.json'])
 
+    def test_csv_float_precision_is_a_parameter(self):
+        from email_features.pipeline import export_csv
+        row={'id':'1','sentiment_valence':0.123456789}
+        with tempfile.TemporaryDirectory() as tmp:
+            default=Path(tmp)/'default.csv';short=Path(tmp)/'short.csv'
+            export_csv([row],default);export_csv([row],short,precision=3)
+            with default.open(encoding='utf-8-sig',newline='') as f:self.assertEqual(next(csv.DictReader(f,delimiter=';'))['sentiment_valence'],'0.12345679')
+            with short.open(encoding='utf-8-sig',newline='') as f:self.assertEqual(next(csv.DictReader(f,delimiter=';'))['sentiment_valence'],'0.123')
+
+    def test_source_size_limits_come_from_config(self):
+        for field,message in (('max_html_bytes','HTML file too large'),('max_archive_bytes','uncompressed limit')):
+            cfg=Config(source='zip',html_zip=str(ROOT/'data/raw/emails.zip'),
+                html_map=str(ROOT/'data/external/html_mapping.csv'),**{field:10})
+            with self.subTest(limit=field),self.assertRaisesRegex(ValueError,message):
+                resolve_explicit_sources([r.copy() for r in self.rows],cfg)
+
     def test_standalone_command_line(self):
         with tempfile.TemporaryDirectory() as tmp:
             outfile=Path(tmp)/'urls.csv'

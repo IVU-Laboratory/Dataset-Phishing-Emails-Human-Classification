@@ -3,7 +3,7 @@
 from __future__ import annotations
 import argparse,csv,hashlib,importlib,json,math,os,platform
 from pathlib import Path
-from email_features.core import Config,read_csv,sha256
+from email_features.core import Config,FLOAT_PRECISION,read_csv,sha256
 from email_features.input_sources import resolve_explicit_sources
 from email_features.feature_spec import COLUMNS,FAMILIES,MODULES
 
@@ -25,7 +25,6 @@ def arguments(argv=None):
     p.add_argument('--retries',type=int,default=2)
     p.add_argument('--max-characters',type=int,default=30000)
     p.add_argument('--manifest',help='Optional run metadata JSON, stored outside the dataset')
-    p.add_argument('--seed',type=int,default=42,help='Recorded run setting; not a guarantee of LLM determinism')
     p.add_argument('--overwrite',action='store_true')
     a=p.parse_args(argv)
     if a.source=='zip' and not (a.html_zip or a.html_dir):a.html_zip=str(DATA_RAW/'emails.zip')
@@ -38,13 +37,13 @@ def arguments(argv=None):
             if name.exists():p.error(f'Output already exists: {name} (use --overwrite)')
     return a
 
-def export_csv(data,path):
+def export_csv(data,path,precision=FLOAT_PRECISION):
     p=Path(path);p.parent.mkdir(parents=True,exist_ok=True)
     with p.open('w',encoding='utf-8-sig',newline='') as f:
         w=csv.DictWriter(f,fieldnames=COLUMNS,delimiter=';',extrasaction='raise')
         w.writeheader()
         for row in data:
-            w.writerow({k:round(v,8) if isinstance(v,float) else ('' if v is None else v) for k,v in row.items()})
+            w.writerow({k:round(v,precision) if isinstance(v,float) else ('' if v is None else v) for k,v in row.items()})
 
 def merge_family(output,rows,results,path):
     """Validate one family's results and merge them into the per-row output."""
@@ -80,7 +79,7 @@ def main(argv=None):
     a=arguments(argv)
     rows,_,_=read_csv(a.input_csv)
     if not all(x.get('id') for x in rows) or len({x['id'] for x in rows})!=len(rows):raise ValueError('Every email needs a unique nonempty id')
-    cfg=Config(seed=a.seed,source=a.source,html_zip=a.html_zip,html_dir=a.html_dir,html_map=a.html_map,source_mapping_min_similarity=.80)
+    cfg=Config(source=a.source,html_zip=a.html_zip,html_dir=a.html_dir,html_map=a.html_map)
     for name in ['semantic_method','votes_file','model','timeout','retries','max_characters']:
         setattr(cfg,name,getattr(a,name))
     if cfg.source=='zip':resolve_explicit_sources(rows,cfg)

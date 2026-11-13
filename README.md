@@ -101,7 +101,7 @@ Every stage in `dvc.yaml` performs exactly one action and hands its result to th
 | `validate` | Run the integrity checks and compute the validation statistics | `reports/TECHNICAL_VALIDATION.json` |
 | `validation_report` | Render the Markdown validation report from the statistics | `reports/TECHNICAL_VALIDATION.md` |
 
-Use `uv run dvc dag` to see the dependency graph. Parameters (`prepare.*` and `annotate.*`: source, minimum mapping similarity, semantic method, and API settings) live in `params.yaml`; re-run `uv run dvc repro` after changing them, or use `uv run dvc params diff` to inspect changes. Only the stages affected by a change are re-run.
+Use `uv run dvc dag` to see the dependency graph. All tunable settings live in `params.yaml`: `prepare.*` (source mode, source-match similarity threshold and character n-gram range, header-strip slack, HTML and archive size limits), `annotate.*` (semantic method and API settings) and `assemble.*` (decimal places kept in the CSV). No stage uses randomness, so there is no random seed; re-run `uv run dvc repro` after changing them, or use `uv run dvc params diff` to inspect changes. Only the stages affected by a change are re-run.
 
 The same computation is also available as a single in-memory command, convenient for ad hoc runs and new corpora (it produces the same CSV):
 

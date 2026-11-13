@@ -1,6 +1,11 @@
 prepare:
   source: zip                # zip = mapped original HTML files; csv = `content` column of the study CSV
   mapping_min_similarity: 0.8  # minimum char TF-IDF similarity between CSV content and its mapped HTML
+  mapping_ngram_min: 3       # character n-gram range of the similarity check (min)
+  mapping_ngram_max: 5       # character n-gram range of the similarity check (max)
+  wrapper_slack_chars: 150   # extra characters allowed when stripping an embedded mail-client header
+  max_html_bytes: 10000000   # size limit for one HTML file
+  max_archive_bytes: 100000000  # uncompressed size limit for the HTML archive
 
 annotate:
   method: recorded           # recorded | openai | static | none
@@ -8,3 +13,6 @@ annotate:
   timeout: 120.0             # openai only
   retries: 2                 # openai only
   max_characters: 30000      # openai only
+
+assemble:
+  float_precision: 8         # decimal places kept for floating-point values in the CSV

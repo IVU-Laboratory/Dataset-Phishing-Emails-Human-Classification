@@ -16,16 +16,16 @@ def archive(args):
                 if p.is_absolute() or '..' in p.parts:raise ValueError('Unsafe ZIP path: '+f.filename)
                 if f.is_dir() or p.suffix.casefold() not in ['.html','.htm']:continue
                 if f.filename in items:raise ValueError('Duplicate ZIP filename')
-                if f.file_size>10_000_000:raise ValueError('HTML file too large')
+                if f.file_size>args.max_html_bytes:raise ValueError('HTML file too large')
                 total+=f.file_size
-                if total>100_000_000:raise ValueError('HTML archive exceeds 100MB uncompressed limit')
+                if total>args.max_archive_bytes:raise ValueError(f'HTML archive exceeds {args.max_archive_bytes} bytes uncompressed limit')
                 data=z.read(f);items[f.filename]=data
     elif args.html_dir:
         root=Path(args.html_dir).resolve()
         for f in sorted(root.rglob('*')):
             if f.is_file() and f.suffix.casefold() in ['.html','.htm']:
                 if not f.resolve().is_relative_to(root):raise ValueError('Symlink outside source root')
-                if f.stat().st_size>10_000_000:raise ValueError('HTML file too large')
+                if f.stat().st_size>args.max_html_bytes:raise ValueError('HTML file too large')
                 items[str(f.relative_to(root))]=f.read_bytes()
     return dict(sorted(items.items()))
 
@@ -34,7 +34,7 @@ def decode(data):
     # This study archive is UTF-8. Fail loudly rather than silently replace bytes.
     return data.decode('utf-8-sig',errors='strict')
 
-def strip_wrapper(html_text,row):
+def strip_wrapper(html_text,row,slack=150):
     # Thunderbird export in this study embeds a second complete HTML document.
     # Keep the inner original document, not its simulated mail-client chrome.
     starts=list(re.finditer(r'<!DOCTYPE\s+html[^>]*>',html_text,re.I))
@@ -49,7 +49,7 @@ def strip_wrapper(html_text,row):
     probe=unescape(html_text)
     if subject not in probe and (not email or email not in probe):return html_text
     soup=BeautifulSoup(html_text,'html.parser')
-    limit=len(subject)+len(row.get('from_name',''))+len(row.get('from_email',''))+150
+    limit=len(subject)+len(row.get('from_name',''))+len(row.get('from_email',''))+slack
     # Handle both one combined div and separate From/Subject divs.
     for tag in list(soup.find_all(['div','header'])):
         if tag.parent is None:continue
@@ -77,10 +77,10 @@ def resolve_explicit_sources(rows,args):
     for row in rows:
         name=mapping.get(row.get('id'))
         if name not in items:raise ValueError('Missing explicit HTML mapping for id '+str(row.get('id')))
-        resolved=strip_wrapper(decode(items[name]),row)
+        resolved=strip_wrapper(decode(items[name]),row,args.wrapper_slack_chars)
         a=flat_text(clean_text(row['content']));b=flat_text(clean_text(resolved))
         if a!=b:
-            v=TfidfVectorizer(analyzer='char',ngram_range=(3,5));x=v.fit_transform([a,b]);similarity=float((x[0]@x[1].T).toarray()[0,0]) if a and b else 0
+            v=TfidfVectorizer(analyzer='char',ngram_range=(args.source_mapping_ngram_min,args.source_mapping_ngram_max));x=v.fit_transform([a,b]);similarity=float((x[0]@x[1].T).toarray()[0,0]) if a and b else 0
             if similarity<args.source_mapping_min_similarity:raise ValueError('Mapped HTML content differs substantially for id '+str(row.get('id')))
         row['_resolved_content']=resolved
         row['_resolved_html_file']=name

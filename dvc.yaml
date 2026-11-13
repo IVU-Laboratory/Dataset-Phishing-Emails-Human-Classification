@@ -7,6 +7,11 @@ stages:
       --html-zip data/raw/emails.zip
       --html-map data/external/html_mapping.csv
       --mapping-min-similarity ${prepare.mapping_min_similarity}
+      --mapping-ngram-min ${prepare.mapping_ngram_min}
+      --mapping-ngram-max ${prepare.mapping_ngram_max}
+      --wrapper-slack-chars ${prepare.wrapper_slack_chars}
+      --max-html-bytes ${prepare.max_html_bytes}
+      --max-archive-bytes ${prepare.max_archive_bytes}
     deps:
       - data/raw/emails.csv
       - data/raw/emails.zip
@@ -103,6 +108,7 @@ stages:
       python -m email_features.stages.assemble
       data/interim/emails.json data/interim/features
       data/processed/EmailFeatures.csv
+      --float-precision ${assemble.float_precision}
     deps:
       - data/interim/emails.json
       - data/interim/features/context.json
@@ -120,9 +126,12 @@ stages:
       - src/email_features/stages/family.py
       - src/email_features/stages/interim.py
       - src/email_features/pipeline.py
+      - src/email_features/core.py
       - src/email_features/feature_spec.py
       - src/email_features/paths.py
       - src/email_features/resources/feature_catalog.json
+    params:
+      - assemble
     outs:
       - data/processed/EmailFeatures.csv
 

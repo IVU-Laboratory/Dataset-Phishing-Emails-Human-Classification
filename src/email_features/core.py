@@ -15,14 +15,19 @@ URL_RE=re.compile(r"(?i)(?:https?://|www\.)[^\s<>\"']+")
 EMAIL_RE=re.compile(r'\b[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}\b')
 BLOCKS={'p','div','li','ul','ol','table','tr','td','th','h1','h2','h3','h4','h5','h6','section','article','blockquote','footer','header','hr','br'}
 SKIP={'head','script','style','template','noscript','title'}
+FLOAT_PRECISION=8
 @dataclass
 class Config:
     source:str='csv'
     html_zip:str|None=None
     html_dir:str|None=None
     html_map:str|None=None
-    seed:int=42
     source_mapping_min_similarity:float=.80
+    source_mapping_ngram_min:int=3
+    source_mapping_ngram_max:int=5
+    wrapper_slack_chars:int=150
+    max_html_bytes:int=10_000_000
+    max_archive_bytes:int=100_000_000
     semantic_method:str='none'
     votes_file:str|None=None
     model:str|None=None
@@ -46,7 +51,7 @@ def read_csv(path,delimiter='auto'):
     if 'content' not in columns:raise ValueError('Required input field: content')
     return rows,columns,delimiter
 
-def write_csv(path,rows,columns,delimiter=';',overwrite=False):
+def write_csv(path,rows,columns,delimiter=';',overwrite=False,precision=FLOAT_PRECISION):
     p=Path(path);p.parent.mkdir(parents=True,exist_ok=True)
     if p.exists() and not overwrite:raise FileExistsError(f'Refusing to overwrite {p}; use --overwrite')
     if len(columns)!=len(set(columns)):raise ValueError('Duplicate output headers')
@@ -55,7 +60,7 @@ def write_csv(path,rows,columns,delimiter=';',overwrite=False):
         w=csv.DictWriter(f,fieldnames=columns,delimiter=delimiter,extrasaction='raise')
         w.writeheader()
         for row in rows:
-            clean={k:(round(v,8) if isinstance(v,float) else v) for k,v in row.items() if k in columns}
+            clean={k:(round(v,precision) if isinstance(v,float) else v) for k,v in row.items() if k in columns}
             for k,v in clean.items():
                 if isinstance(v,float) and not math.isfinite(v):raise ValueError('Non-finite value: '+k)
             w.writerow(clean)
