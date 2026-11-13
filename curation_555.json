@@ -1,0 +1,3899 @@
+{
+  "criteria": [
+    "Keep all distinct, locally reproducible static descriptors with defensible definitions.",
+    "Keep original annotations as independently sourced study metadata, not as verified HTML facts.",
+    "Keep all 23 contextual semantic categories as a fixed annotation ontology, irrespective of variation in this small study; label as exploratory.",
+    "Exclude exact aliases, cue-count derivatives, obsolete/invalid readability scores, unsupported network/MIME indicators, TF-IDF fit-dependent proxies, and trace-only columns.",
+    "Selection is outcome-blind: no behavioral outcomes, significance tests, or phishing labels were used to choose predictors.",
+    "No exclusion purely by correlation. Explicit all-zero technical indicators were removed only when absent across the complete study corpus and redundant with reporting of zero observed events; the full code remains available. The fixed 23-category semantic ontology is preserved even if constant."
+  ],
+  "input_column_count": 555,
+  "retained_column_count": 142,
+  "all_columns": [
+    {
+      "name": "id",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "original_metadata_content_label",
+      "alias_of": ""
+    },
+    {
+      "name": "from_name",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "original_metadata_content_label",
+      "alias_of": ""
+    },
+    {
+      "name": "from_email",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "original_metadata_content_label",
+      "alias_of": ""
+    },
+    {
+      "name": "subject",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "original_metadata_content_label",
+      "alias_of": ""
+    },
+    {
+      "name": "preview_text",
+      "decision": "RAW_OR_STUDY_INTERNAL",
+      "reason": "Original raw snippet or internal study field; either uniformly missing or not a distinct coded feature.",
+      "original_family": "original_metadata_content_label",
+      "alias_of": ""
+    },
+    {
+      "name": "content",
+      "decision": "RAW_SOURCE",
+      "reason": "Raw HTML belongs in the separately distributed original ZIP/CSV, not a feature column.",
+      "original_family": "original_metadata_content_label",
+      "alias_of": ""
+    },
+    {
+      "name": "date",
+      "decision": "CONSTANT_STUDY_METADATA",
+      "reason": "Uninformative constants in this study; original source CSV preserved separately.",
+      "original_family": "original_metadata_content_label",
+      "alias_of": ""
+    },
+    {
+      "name": "type",
+      "decision": "CONSTANT_STUDY_METADATA",
+      "reason": "Uninformative constants in this study; original source CSV preserved separately.",
+      "original_family": "original_metadata_content_label",
+      "alias_of": ""
+    },
+    {
+      "name": "difficulty_level",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "original_metadata_content_label",
+      "alias_of": ""
+    },
+    {
+      "name": "phishing",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "original_metadata_content_label",
+      "alias_of": ""
+    },
+    {
+      "name": "counterpart",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "original_metadata_content_label",
+      "alias_of": ""
+    },
+    {
+      "name": "counterpart_email_id",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "original_metadata_content_label",
+      "alias_of": ""
+    },
+    {
+      "name": "topic",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "original_metadata_content_label",
+      "alias_of": ""
+    },
+    {
+      "name": "warning_type",
+      "decision": "CONSTANT_STUDY_METADATA",
+      "reason": "Uninformative constants in this study; original source CSV preserved separately.",
+      "original_family": "original_metadata_content_label",
+      "alias_of": ""
+    },
+    {
+      "name": "show_warning",
+      "decision": "CONSTANT_STUDY_METADATA",
+      "reason": "Uninformative constants in this study; original source CSV preserved separately.",
+      "original_family": "original_metadata_content_label",
+      "alias_of": ""
+    },
+    {
+      "name": "phishing_url",
+      "decision": "RAW_OR_STUDY_INTERNAL",
+      "reason": "Original raw snippet or internal study field; either uniformly missing or not a distinct coded feature.",
+      "original_family": "original_metadata_content_label",
+      "alias_of": ""
+    },
+    {
+      "name": "phishing_feature",
+      "decision": "RAW_OR_STUDY_INTERNAL",
+      "reason": "Original raw snippet or internal study field; either uniformly missing or not a distinct coded feature.",
+      "original_family": "original_metadata_content_label",
+      "alias_of": ""
+    },
+    {
+      "name": "warning_explanation",
+      "decision": "RAW_OR_STUDY_INTERNAL",
+      "reason": "Original raw snippet or internal study field; either uniformly missing or not a distinct coded feature.",
+      "original_family": "original_metadata_content_label",
+      "alias_of": ""
+    },
+    {
+      "name": "emotional_trigger",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "original_metadata_content_label",
+      "alias_of": ""
+    },
+    {
+      "name": "persuasion_principle",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "original_metadata_content_label",
+      "alias_of": ""
+    },
+    {
+      "name": "sender_name_unrelated",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "original_annotation",
+      "alias_of": ""
+    },
+    {
+      "name": "similar_domain_used",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "original_annotation",
+      "alias_of": ""
+    },
+    {
+      "name": "branding_elements_missing",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "original_annotation",
+      "alias_of": ""
+    },
+    {
+      "name": "design_unprofessional",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "original_annotation",
+      "alias_of": ""
+    },
+    {
+      "name": "missing_generic_greeting",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "original_annotation",
+      "alias_of": ""
+    },
+    {
+      "name": "missing_personalization",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "original_annotation",
+      "alias_of": ""
+    },
+    {
+      "name": "missing_sender_detail",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "original_annotation",
+      "alias_of": ""
+    },
+    {
+      "name": "work_related",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "original_annotation",
+      "alias_of": ""
+    },
+    {
+      "name": "from_authority",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "original_annotation",
+      "alias_of": ""
+    },
+    {
+      "name": "spelling_errors_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "original_annotation",
+      "alias_of": ""
+    },
+    {
+      "name": "grammar_errors_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "original_annotation",
+      "alias_of": ""
+    },
+    {
+      "name": "inconsistencies_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "original_annotation",
+      "alias_of": ""
+    },
+    {
+      "name": "dangerous_attachments_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "original_annotation",
+      "alias_of": ""
+    },
+    {
+      "name": "hidden_url_text_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "original_annotation",
+      "alias_of": ""
+    },
+    {
+      "name": "similar_domain_links_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "original_annotation",
+      "alias_of": ""
+    },
+    {
+      "name": "branding_imitation_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "original_annotation",
+      "alias_of": ""
+    },
+    {
+      "name": "branding_outdated_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "original_annotation",
+      "alias_of": ""
+    },
+    {
+      "name": "fake_security_icons_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "original_annotation",
+      "alias_of": ""
+    },
+    {
+      "name": "legal_language_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "original_annotation",
+      "alias_of": ""
+    },
+    {
+      "name": "unrelated_detail_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "original_annotation",
+      "alias_of": ""
+    },
+    {
+      "name": "sensitive_info_requests_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "original_annotation",
+      "alias_of": ""
+    },
+    {
+      "name": "time_pressure_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "original_annotation",
+      "alias_of": ""
+    },
+    {
+      "name": "threats_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "original_annotation",
+      "alias_of": ""
+    },
+    {
+      "name": "help_appeals_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "original_annotation",
+      "alias_of": ""
+    },
+    {
+      "name": "too_good_to_be_true_offers_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "original_annotation",
+      "alias_of": ""
+    },
+    {
+      "name": "personalized_offer",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "original_annotation",
+      "alias_of": ""
+    },
+    {
+      "name": "limited_time_offer_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "original_annotation",
+      "alias_of": ""
+    },
+    {
+      "name": "meta_body_source",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "provenance",
+      "alias_of": ""
+    },
+    {
+      "name": "meta_html_selected",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "provenance",
+      "alias_of": ""
+    },
+    {
+      "name": "meta_content_sha256",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "provenance",
+      "alias_of": ""
+    },
+    {
+      "name": "meta_normalized_body_sha256",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "provenance",
+      "alias_of": ""
+    },
+    {
+      "name": "meta_html_candidate",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "provenance",
+      "alias_of": ""
+    },
+    {
+      "name": "meta_html_similarity",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "provenance",
+      "alias_of": ""
+    },
+    {
+      "name": "meta_html_match_margin",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "provenance",
+      "alias_of": ""
+    },
+    {
+      "name": "meta_html_match_status",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "provenance",
+      "alias_of": ""
+    },
+    {
+      "name": "meta_html_candidate_sha256",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "provenance",
+      "alias_of": ""
+    },
+    {
+      "name": "subject_chars",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "textual",
+      "alias_of": ""
+    },
+    {
+      "name": "subject_words",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "textual",
+      "alias_of": ""
+    },
+    {
+      "name": "body_chars",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "textual",
+      "alias_of": ""
+    },
+    {
+      "name": "body_words",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "textual",
+      "alias_of": ""
+    },
+    {
+      "name": "sentence_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "textual",
+      "alias_of": ""
+    },
+    {
+      "name": "mean_sentence_words",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "textual",
+      "alias_of": ""
+    },
+    {
+      "name": "mean_word_chars",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "textual",
+      "alias_of": ""
+    },
+    {
+      "name": "uppercase_ratio",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "textual",
+      "alias_of": ""
+    },
+    {
+      "name": "all_caps_tokens",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "textual",
+      "alias_of": ""
+    },
+    {
+      "name": "exclamation_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "textual",
+      "alias_of": ""
+    },
+    {
+      "name": "question_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "textual",
+      "alias_of": ""
+    },
+    {
+      "name": "digit_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "textual",
+      "alias_of": ""
+    },
+    {
+      "name": "explicit_email_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "textual",
+      "alias_of": ""
+    },
+    {
+      "name": "date_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "textual",
+      "alias_of": ""
+    },
+    {
+      "name": "currency_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "textual",
+      "alias_of": ""
+    },
+    {
+      "name": "reference_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "textual",
+      "alias_of": ""
+    },
+    {
+      "name": "placeholder_count",
+      "decision": "NOT_OBSERVED",
+      "reason": "Observed only as zero (or zero/missing) across 36 study stimuli; no information in the released matrix. Supported by the extraction code for future corpora.",
+      "original_family": "textual",
+      "alias_of": ""
+    },
+    {
+      "name": "named_greeting",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "textual",
+      "alias_of": ""
+    },
+    {
+      "name": "personal_detail_count",
+      "decision": "DERIVED",
+      "reason": "Deterministic transformation or aggregate of retained columns, or rescaling without new source information.",
+      "original_family": "textual",
+      "alias_of": ""
+    },
+    {
+      "name": "placeholder_single_brace_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "textual",
+      "alias_of": ""
+    },
+    {
+      "name": "image_count_html",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "structural",
+      "alias_of": ""
+    },
+    {
+      "name": "table_count_html",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "structural",
+      "alias_of": ""
+    },
+    {
+      "name": "image_count_eml",
+      "decision": "INCORRECT_SOURCE_ALIAS",
+      "reason": "Historical alias suggests EML measurement even though only HTML existed.",
+      "original_family": "structural",
+      "alias_of": "image_count_html"
+    },
+    {
+      "name": "table_count_eml",
+      "decision": "INCORRECT_SOURCE_ALIAS",
+      "reason": "Historical alias suggests EML measurement even though only HTML existed.",
+      "original_family": "structural",
+      "alias_of": "table_count_html"
+    },
+    {
+      "name": "html_svg_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "structural",
+      "alias_of": ""
+    },
+    {
+      "name": "has_images_html",
+      "decision": "DERIVED",
+      "reason": "Deterministic transformation or aggregate of retained columns, or rescaling without new source information.",
+      "original_family": "structural",
+      "alias_of": ""
+    },
+    {
+      "name": "html_anchor_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "structural",
+      "alias_of": ""
+    },
+    {
+      "name": "html_href_attribute_count",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "structural",
+      "alias_of": ""
+    },
+    {
+      "name": "html_placeholder_anchor_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "structural",
+      "alias_of": ""
+    },
+    {
+      "name": "html_relative_anchor_count",
+      "decision": "NOT_OBSERVED",
+      "reason": "Observed only as zero (or zero/missing) across 36 study stimuli; no information in the released matrix. Supported by the extraction code for future corpora.",
+      "original_family": "structural",
+      "alias_of": ""
+    },
+    {
+      "name": "html_mailto_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "structural",
+      "alias_of": ""
+    },
+    {
+      "name": "html_invalid_web_anchor_count",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "structural",
+      "alias_of": ""
+    },
+    {
+      "name": "link_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "structural",
+      "alias_of": ""
+    },
+    {
+      "name": "unique_link_domains",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "structural",
+      "alias_of": ""
+    },
+    {
+      "name": "cta_anchor_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "structural",
+      "alias_of": ""
+    },
+    {
+      "name": "sender_link_domain_mismatch",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "structural",
+      "alias_of": ""
+    },
+    {
+      "name": "html_button_count",
+      "decision": "NOT_OBSERVED",
+      "reason": "Observed only as zero (or zero/missing) across 36 study stimuli; no information in the released matrix. Supported by the extraction code for future corpora.",
+      "original_family": "structural",
+      "alias_of": ""
+    },
+    {
+      "name": "html_button_like_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "structural",
+      "alias_of": ""
+    },
+    {
+      "name": "has_buttons_html",
+      "decision": "DERIVED",
+      "reason": "Deterministic transformation or aggregate of retained columns, or rescaling without new source information.",
+      "original_family": "structural",
+      "alias_of": ""
+    },
+    {
+      "name": "has_links_html",
+      "decision": "DERIVED",
+      "reason": "Deterministic transformation or aggregate of retained columns, or rescaling without new source information.",
+      "original_family": "structural",
+      "alias_of": ""
+    },
+    {
+      "name": "html_form_count",
+      "decision": "NOT_OBSERVED",
+      "reason": "Well-defined HTML construct but zero in all 36 stimuli; omitted from compact shared matrix and documented.",
+      "original_family": "structural",
+      "alias_of": ""
+    },
+    {
+      "name": "html_comment_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "structural",
+      "alias_of": ""
+    },
+    {
+      "name": "html_script_count",
+      "decision": "NOT_OBSERVED",
+      "reason": "Well-defined HTML construct but zero in all 36 stimuli; omitted from compact shared matrix and documented.",
+      "original_family": "structural",
+      "alias_of": ""
+    },
+    {
+      "name": "html_iframe_count",
+      "decision": "NOT_OBSERVED",
+      "reason": "Well-defined HTML construct but zero in all 36 stimuli; omitted from compact shared matrix and documented.",
+      "original_family": "structural",
+      "alias_of": ""
+    },
+    {
+      "name": "html_source_chars",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "structural",
+      "alias_of": ""
+    },
+    {
+      "name": "html_source_bytes",
+      "decision": "DERIVED",
+      "reason": "Deterministic transformation or aggregate of retained columns, or rescaling without new source information.",
+      "original_family": "structural",
+      "alias_of": ""
+    },
+    {
+      "name": "html_source_kib",
+      "decision": "DERIVED",
+      "reason": "Deterministic transformation or aggregate of retained columns, or rescaling without new source information.",
+      "original_family": "structural",
+      "alias_of": ""
+    },
+    {
+      "name": "html_visible_hidden_text_diff",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "structural",
+      "alias_of": ""
+    },
+    {
+      "name": "url_length_max",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_length_mean",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_hostname_length_max",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_hostname_length_mean",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_domain_length_max",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_domain_length_mean",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_path_length_max",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_path_length_mean",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_domain_token_mean_chars_max",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_domain_token_mean_chars_mean",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_subdomain_count_max",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_subdomain_count_mean",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_dot_count_max",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_dot_count_mean",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_digit_count_max",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_digit_count_mean",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_digit_letter_ratio_max",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_digit_letter_ratio_mean",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_dash_count_max",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_dash_count_mean",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_slash_count_max",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_slash_count_mean",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_double_slash_count_max",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_double_slash_count_mean",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_underscore_count_max",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_underscore_count_mean",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_at_count_max",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_at_count_mean",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_nonascii_count_max",
+      "decision": "NOT_OBSERVED",
+      "reason": "Observed only as zero (or zero/missing) across 36 study stimuli; no information in the released matrix. Supported by the extraction code for future corpora.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_nonascii_count_mean",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_special_count_max",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_special_count_mean",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_sensitive_word_count_max",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_sensitive_word_count_mean",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_query_component_count_max",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_query_component_count_mean",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_entropy_max",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_entropy_mean",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_special_entropy_max",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_special_entropy_mean",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_longest_hostname_word_max",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_longest_hostname_word_mean",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_longest_hostname_number_max",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_longest_hostname_number_mean",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_tld_path_count_max",
+      "decision": "NOT_OBSERVED",
+      "reason": "Observed only as zero (or zero/missing) across 36 study stimuli; no information in the released matrix. Supported by the extraction code for future corpora.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_tld_path_count_mean",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_is_http_any",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_is_http_count",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_is_https_any",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_is_https_count",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_is_ip_any",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_is_ip_count",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_is_shortener_any",
+      "decision": "NOT_OBSERVED",
+      "reason": "Observed only as zero (or zero/missing) across 36 study stimuli; no information in the released matrix. Supported by the extraction code for future corpora.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_is_shortener_count",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_has_at_any",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_has_at_count",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_has_domain_dash_any",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_has_domain_dash_count",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_has_subdomain_any",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_has_subdomain_count",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_tld_edu_any",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_tld_edu_count",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_tld_org_any",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_tld_org_count",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_port_mismatch_any",
+      "decision": "NOT_OBSERVED",
+      "reason": "Observed only as zero (or zero/missing) across 36 study stimuli; no information in the released matrix. Supported by the extraction code for future corpora.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_port_mismatch_count",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_action_word_present_any",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_action_word_present_count",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_path_double_slash_any",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_path_double_slash_count",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_nested_link_present_any",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_nested_link_present_count",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_embedded_domain_path_any",
+      "decision": "NOT_OBSERVED",
+      "reason": "Observed only as zero (or zero/missing) across 36 study stimuli; no information in the released matrix. Supported by the extraction code for future corpora.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_embedded_domain_path_count",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_mispositioned_tld_any",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_mispositioned_tld_count",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_exe_present_any",
+      "decision": "NOT_OBSERVED",
+      "reason": "Observed only as zero (or zero/missing) across 36 study stimuli; no information in the released matrix. Supported by the extraction code for future corpora.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_exe_present_count",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_scheme_unknown_any",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_scheme_unknown_count",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_suffix_unknown_any",
+      "decision": "NOT_OBSERVED",
+      "reason": "Observed only as zero (or zero/missing) across 36 study stimuli; no information in the released matrix. Supported by the extraction code for future corpora.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_suffix_unknown_count",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_count",
+      "decision": "DERIVED",
+      "reason": "Deterministic transformation or aggregate of retained columns, or rescaling without new source information.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_unique_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_display_comparable_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_display_full_mismatch_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_display_domain_mismatch_count",
+      "decision": "NOT_OBSERVED",
+      "reason": "Observed only as zero (or zero/missing) across 36 study stimuli; no information in the released matrix. Supported by the extraction code for future corpora.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "url_no_https",
+      "decision": "ALIAS",
+      "reason": "Previously declared exact duplicate of canonical URL statistic.",
+      "original_family": "url_compatibility",
+      "alias_of": "url_is_http_any"
+    },
+    {
+      "name": "url_spec_chars",
+      "decision": "ALIAS",
+      "reason": "Previously declared exact duplicate of canonical URL statistic.",
+      "original_family": "url_compatibility",
+      "alias_of": "url_special_count_max"
+    },
+    {
+      "name": "url_sensitive_words",
+      "decision": "ALIAS",
+      "reason": "Previously declared exact duplicate of canonical URL statistic.",
+      "original_family": "url_compatibility",
+      "alias_of": "url_sensitive_word_count_max"
+    },
+    {
+      "name": "url_tld_mis_pos",
+      "decision": "ALIAS",
+      "reason": "Previously declared exact duplicate of canonical URL statistic.",
+      "original_family": "url_compatibility",
+      "alias_of": "url_mispositioned_tld_any"
+    },
+    {
+      "name": "url_num_subdomains",
+      "decision": "ALIAS",
+      "reason": "Previously declared exact duplicate of canonical URL statistic.",
+      "original_family": "url_compatibility",
+      "alias_of": "url_subdomain_count_max"
+    },
+    {
+      "name": "url_shortened",
+      "decision": "ALIAS",
+      "reason": "Previously declared exact duplicate of canonical URL statistic.",
+      "original_family": "url_compatibility",
+      "alias_of": "url_is_shortener_any"
+    },
+    {
+      "name": "url_length",
+      "decision": "ALIAS",
+      "reason": "Previously declared exact duplicate of canonical URL statistic.",
+      "original_family": "url_compatibility",
+      "alias_of": "url_length_max"
+    },
+    {
+      "name": "url_ip_address",
+      "decision": "ALIAS",
+      "reason": "Previously declared exact duplicate of canonical URL statistic.",
+      "original_family": "url_compatibility",
+      "alias_of": "url_is_ip_any"
+    },
+    {
+      "name": "url_link_mismatch",
+      "decision": "DERIVED",
+      "reason": "Deterministic transformation or aggregate of retained columns, or rescaling without new source information.",
+      "original_family": "url",
+      "alias_of": ""
+    },
+    {
+      "name": "lex_urgency_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "lexical",
+      "alias_of": ""
+    },
+    {
+      "name": "lex_urgency_present",
+      "decision": "DETERMINISTIC",
+      "reason": "Boolean derivable exactly from the retained lexicon count (>0).",
+      "original_family": "lexical",
+      "alias_of": ""
+    },
+    {
+      "name": "lex_threat_loss_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "lexical",
+      "alias_of": ""
+    },
+    {
+      "name": "lex_threat_loss_present",
+      "decision": "DETERMINISTIC",
+      "reason": "Boolean derivable exactly from the retained lexicon count (>0).",
+      "original_family": "lexical",
+      "alias_of": ""
+    },
+    {
+      "name": "lex_gain_reward_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "lexical",
+      "alias_of": ""
+    },
+    {
+      "name": "lex_gain_reward_present",
+      "decision": "DETERMINISTIC",
+      "reason": "Boolean derivable exactly from the retained lexicon count (>0).",
+      "original_family": "lexical",
+      "alias_of": ""
+    },
+    {
+      "name": "lex_promotion_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "lexical",
+      "alias_of": ""
+    },
+    {
+      "name": "lex_promotion_present",
+      "decision": "DETERMINISTIC",
+      "reason": "Boolean derivable exactly from the retained lexicon count (>0).",
+      "original_family": "lexical",
+      "alias_of": ""
+    },
+    {
+      "name": "lex_workflow_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "lexical",
+      "alias_of": ""
+    },
+    {
+      "name": "lex_workflow_present",
+      "decision": "DETERMINISTIC",
+      "reason": "Boolean derivable exactly from the retained lexicon count (>0).",
+      "original_family": "lexical",
+      "alias_of": ""
+    },
+    {
+      "name": "lex_internal_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "lexical",
+      "alias_of": ""
+    },
+    {
+      "name": "lex_internal_present",
+      "decision": "DETERMINISTIC",
+      "reason": "Boolean derivable exactly from the retained lexicon count (>0).",
+      "original_family": "lexical",
+      "alias_of": ""
+    },
+    {
+      "name": "lex_employment_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "lexical",
+      "alias_of": ""
+    },
+    {
+      "name": "lex_employment_present",
+      "decision": "DETERMINISTIC",
+      "reason": "Boolean derivable exactly from the retained lexicon count (>0).",
+      "original_family": "lexical",
+      "alias_of": ""
+    },
+    {
+      "name": "lex_security_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "lexical",
+      "alias_of": ""
+    },
+    {
+      "name": "lex_security_present",
+      "decision": "DETERMINISTIC",
+      "reason": "Boolean derivable exactly from the retained lexicon count (>0).",
+      "original_family": "lexical",
+      "alias_of": ""
+    },
+    {
+      "name": "lex_financial_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "lexical",
+      "alias_of": ""
+    },
+    {
+      "name": "lex_financial_present",
+      "decision": "DETERMINISTIC",
+      "reason": "Boolean derivable exactly from the retained lexicon count (>0).",
+      "original_family": "lexical",
+      "alias_of": ""
+    },
+    {
+      "name": "lex_action_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "lexical",
+      "alias_of": ""
+    },
+    {
+      "name": "lex_action_present",
+      "decision": "DETERMINISTIC",
+      "reason": "Boolean derivable exactly from the retained lexicon count (>0).",
+      "original_family": "lexical",
+      "alias_of": ""
+    },
+    {
+      "name": "flesch_reading_ease",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "readability",
+      "alias_of": ""
+    },
+    {
+      "name": "flesch_kincaid_grade",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "readability",
+      "alias_of": ""
+    },
+    {
+      "name": "smog",
+      "decision": "INVALID_OR_OUT_OF_SCOPE",
+      "reason": "Standard SMOG unavailable for texts under 30 sentences; extrapolated SMOG not validated here; Flesch-Vacca not validated for English.",
+      "original_family": "readability",
+      "alias_of": ""
+    },
+    {
+      "name": "smog_extrapolated",
+      "decision": "INVALID_OR_OUT_OF_SCOPE",
+      "reason": "Standard SMOG unavailable for texts under 30 sentences; extrapolated SMOG not validated here; Flesch-Vacca not validated for English.",
+      "original_family": "readability",
+      "alias_of": ""
+    },
+    {
+      "name": "automated_readability_index",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "readability",
+      "alias_of": ""
+    },
+    {
+      "name": "reading_syllable_mean",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "readability",
+      "alias_of": ""
+    },
+    {
+      "name": "reading_syllable_count",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "readability",
+      "alias_of": ""
+    },
+    {
+      "name": "reading_polysyllabic_count",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "readability",
+      "alias_of": ""
+    },
+    {
+      "name": "reading_syllable_fallback_ratio",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "readability",
+      "alias_of": ""
+    },
+    {
+      "name": "flesch_vacca",
+      "decision": "INVALID_OR_OUT_OF_SCOPE",
+      "reason": "Standard SMOG unavailable for texts under 30 sentences; extrapolated SMOG not validated here; Flesch-Vacca not validated for English.",
+      "original_family": "readability",
+      "alias_of": ""
+    },
+    {
+      "name": "reading_smog_30_sentences",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "readability",
+      "alias_of": ""
+    },
+    {
+      "name": "spelling_unknown_unique_count",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "spelling",
+      "alias_of": ""
+    },
+    {
+      "name": "spelling_unknown_token_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "spelling",
+      "alias_of": ""
+    },
+    {
+      "name": "spelling_checked_token_count",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "spelling",
+      "alias_of": ""
+    },
+    {
+      "name": "no_misspelled_words",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Explicit alias of spelling_unknown_unique_count",
+      "original_family": "spelling",
+      "alias_of": "spelling_unknown_unique_count"
+    },
+    {
+      "name": "body_account_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "greco_base",
+      "alias_of": ""
+    },
+    {
+      "name": "body_bank_count",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "greco_base",
+      "alias_of": ""
+    },
+    {
+      "name": "body_outbound_count",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "greco_base",
+      "alias_of": ""
+    },
+    {
+      "name": "body_no_vowel_ratio",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "greco_base",
+      "alias_of": ""
+    },
+    {
+      "name": "body_upper_lower_ratio",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "greco_base",
+      "alias_of": ""
+    },
+    {
+      "name": "special_chars_body",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "greco_base",
+      "alias_of": ""
+    },
+    {
+      "name": "sus_words_body",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "greco_base",
+      "alias_of": ""
+    },
+    {
+      "name": "greco_phishy_examples_count",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_base",
+      "alias_of": ""
+    },
+    {
+      "name": "img_in_body",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "greco_base",
+      "alias_of": ""
+    },
+    {
+      "name": "links_present_mail",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Explicit alias of link_count",
+      "original_family": "greco_base",
+      "alias_of": "link_count"
+    },
+    {
+      "name": "url_exe_code",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "greco_base",
+      "alias_of": ""
+    },
+    {
+      "name": "url_dash_any",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "greco_base",
+      "alias_of": ""
+    },
+    {
+      "name": "url_tld_path_any",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "greco_base",
+      "alias_of": ""
+    },
+    {
+      "name": "body_tfidf_unsubscribe",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "corpus_tfidf",
+      "alias_of": ""
+    },
+    {
+      "name": "body_tfidf_wrote",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "corpus_tfidf",
+      "alias_of": ""
+    },
+    {
+      "name": "body_tfidf_click",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "corpus_tfidf",
+      "alias_of": ""
+    },
+    {
+      "name": "body_tfidf_pm",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "corpus_tfidf",
+      "alias_of": ""
+    },
+    {
+      "name": "body_tfidf_dear",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "corpus_tfidf",
+      "alias_of": ""
+    },
+    {
+      "name": "body_tfidf_remove",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "corpus_tfidf",
+      "alias_of": ""
+    },
+    {
+      "name": "body_tfidf_contribution",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "corpus_tfidf",
+      "alias_of": ""
+    },
+    {
+      "name": "body_tfidf_mailbox",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "corpus_tfidf",
+      "alias_of": ""
+    },
+    {
+      "name": "body_tfidf_receive",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "corpus_tfidf",
+      "alias_of": ""
+    },
+    {
+      "name": "greco_004_number_of_html_comments_tag",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "html_comment_count"
+    },
+    {
+      "name": "greco_005_number_of_words_body",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "body_words"
+    },
+    {
+      "name": "greco_006_body_size",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "html_source_kib"
+    },
+    {
+      "name": "greco_007_account_count_in_body",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "body_account_count"
+    },
+    {
+      "name": "greco_008_protocol_port_match_binary",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_port_mismatch_any"
+    },
+    {
+      "name": "greco_009_binary_url_bag_of_words",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_action_word_present_any"
+    },
+    {
+      "name": "greco_010_binary_img_links",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "img_in_body"
+    },
+    {
+      "name": "greco_011_binary_differ_display_link",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_link_mismatch"
+    },
+    {
+      "name": "greco_012_proportion_words_no_vowels",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "body_no_vowel_ratio"
+    },
+    {
+      "name": "greco_013_automated_readability_index",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "automated_readability_index"
+    },
+    {
+      "name": "greco_014_count_href_tag",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "html_href_attribute_count"
+    },
+    {
+      "name": "greco_015_number_of_special_characters_body",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "special_chars_body"
+    },
+    {
+      "name": "greco_016_bank_count_in_body",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "body_bank_count"
+    },
+    {
+      "name": "greco_017_outbound_count_average",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "body_outbound_count"
+    },
+    {
+      "name": "greco_018_table_tag_count",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "table_count_html"
+    },
+    {
+      "name": "greco_022_has_https_httpstoken_https_port_number",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_is_https_any"
+    },
+    {
+      "name": "greco_024_of_dashes",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_dash_count_max"
+    },
+    {
+      "name": "greco_028_of_slashes_pathlevl",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_slash_count_max"
+    },
+    {
+      "name": "greco_030_tld_edu",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_tld_edu_any"
+    },
+    {
+      "name": "greco_031_tld_org",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_tld_org_any"
+    },
+    {
+      "name": "greco_032_url_length_urllen",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_length_max"
+    },
+    {
+      "name": "greco_034_domain_length",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_domain_length_max"
+    },
+    {
+      "name": "greco_036_average_domain_token_length",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_domain_token_mean_chars_max"
+    },
+    {
+      "name": "greco_039_of_digits",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_digit_count_max"
+    },
+    {
+      "name": "greco_040_digit_letter_ratio",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_digit_letter_ratio_max"
+    },
+    {
+      "name": "greco_042_unsubscribe",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "body_tfidf_unsubscribe"
+    },
+    {
+      "name": "greco_043_wrote",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "body_tfidf_wrote"
+    },
+    {
+      "name": "greco_044_click",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "body_tfidf_click"
+    },
+    {
+      "name": "greco_045_pm",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "body_tfidf_pm"
+    },
+    {
+      "name": "greco_046_dear",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "body_tfidf_dear"
+    },
+    {
+      "name": "greco_047_remove",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "body_tfidf_remove"
+    },
+    {
+      "name": "greco_048_contribution",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "body_tfidf_contribution"
+    },
+    {
+      "name": "greco_049_mailbox",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "body_tfidf_mailbox"
+    },
+    {
+      "name": "greco_050_receive",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "body_tfidf_receive"
+    },
+    {
+      "name": "greco_051_ipaddress",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_is_ip_any"
+    },
+    {
+      "name": "greco_052_numdots_subdomainlevl",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_dot_count_max"
+    },
+    {
+      "name": "greco_053_shortservice",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_is_shortener_any"
+    },
+    {
+      "name": "greco_055_atsymbol",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_has_at_any"
+    },
+    {
+      "name": "greco_057_prefsuff",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_dash_any"
+    },
+    {
+      "name": "greco_059_havesubdomain",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_has_subdomain_any"
+    },
+    {
+      "name": "greco_060_numunderscore",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_underscore_count_max"
+    },
+    {
+      "name": "greco_062_numquerycomp",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_query_component_count_max"
+    },
+    {
+      "name": "greco_065_numnumcchars",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_digit_count_max"
+    },
+    {
+      "name": "greco_069_domaininpaths",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_tld_path_any"
+    },
+    {
+      "name": "greco_070_hostnamelen",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_hostname_length_max"
+    },
+    {
+      "name": "greco_071_pathlen_number_of_url_path",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_path_length_max"
+    },
+    {
+      "name": "greco_090_numsensitivewords",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_sensitive_word_count_max"
+    },
+    {
+      "name": "greco_091_exe_file",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_exe_code"
+    },
+    {
+      "name": "greco_092_redirect",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_path_double_slash_any"
+    },
+    {
+      "name": "greco_093_internal_link",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_nested_link_present_any"
+    },
+    {
+      "name": "greco_094_",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_has_at_any"
+    },
+    {
+      "name": "greco_096_entropy_of_non_alpha_numeric_chars_special_characters",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_special_entropy_max"
+    },
+    {
+      "name": "greco_098_length_of_the_longest_word_in_hostname",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_longest_hostname_word_max"
+    },
+    {
+      "name": "greco_099_longest_number_length_in_hostname",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_longest_hostname_number_max"
+    },
+    {
+      "name": "greco_100_top_level_domains_in_paths",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_tld_path_count_max"
+    },
+    {
+      "name": "greco_101_entropy_in_url_characters",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_entropy_max"
+    },
+    {
+      "name": "greco_128_nolinks",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "link_count"
+    },
+    {
+      "name": "greco_129_capratio",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "body_upper_lower_ratio"
+    },
+    {
+      "name": "greco_130_nolinksip",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_is_ip_count"
+    },
+    {
+      "name": "greco_131_nowords",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "body_words"
+    },
+    {
+      "name": "greco_132_nolinkmismatch",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_display_full_mismatch_count"
+    },
+    {
+      "name": "greco_133_nophishywords",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "greco_phishy_examples_count"
+    },
+    {
+      "name": "greco_135_domain_part_includes_char",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_has_domain_dash_any"
+    },
+    {
+      "name": "greco_141_embedded_domain",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_embedded_domain_path_any"
+    },
+    {
+      "name": "greco_142_out_of_position_tld_top_level_domain",
+      "decision": "GRECO_COMPATIBILITY",
+      "reason": "Duplicate/renamed Greco mapping, partial proxy or externally unsupported; original 148 remain catalogued in source assets.",
+      "original_family": "greco_alias",
+      "alias_of": "url_mispositioned_tld_any"
+    },
+    {
+      "name": "organizational_relevance_lexical",
+      "decision": "SEMANTIC_PROXY",
+      "reason": "Heuristic similarity proxy or lexical score for a construct already represented by a separately sourced contextual rating.",
+      "original_family": "semantic_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "organizational_relevance_tfidf_word",
+      "decision": "SEMANTIC_PROXY",
+      "reason": "Heuristic similarity proxy or lexical score for a construct already represented by a separately sourced contextual rating.",
+      "original_family": "semantic_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "organizational_relevance_tfidf_char",
+      "decision": "SEMANTIC_PROXY",
+      "reason": "Heuristic similarity proxy or lexical score for a construct already represented by a separately sourced contextual rating.",
+      "original_family": "semantic_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "routine_workflow_mimicry_lexical",
+      "decision": "SEMANTIC_PROXY",
+      "reason": "Heuristic similarity proxy or lexical score for a construct already represented by a separately sourced contextual rating.",
+      "original_family": "semantic_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "routine_workflow_mimicry_tfidf_word",
+      "decision": "SEMANTIC_PROXY",
+      "reason": "Heuristic similarity proxy or lexical score for a construct already represented by a separately sourced contextual rating.",
+      "original_family": "semantic_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "routine_workflow_mimicry_tfidf_char",
+      "decision": "SEMANTIC_PROXY",
+      "reason": "Heuristic similarity proxy or lexical score for a construct already represented by a separately sourced contextual rating.",
+      "original_family": "semantic_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "personalization_lexical",
+      "decision": "SEMANTIC_PROXY",
+      "reason": "Heuristic similarity proxy or lexical score for a construct already represented by a separately sourced contextual rating.",
+      "original_family": "semantic_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "personalization_tfidf_word",
+      "decision": "SEMANTIC_PROXY",
+      "reason": "Heuristic similarity proxy or lexical score for a construct already represented by a separately sourced contextual rating.",
+      "original_family": "semantic_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "personalization_tfidf_char",
+      "decision": "SEMANTIC_PROXY",
+      "reason": "Heuristic similarity proxy or lexical score for a construct already represented by a separately sourced contextual rating.",
+      "original_family": "semantic_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "contextual_plausibility_lexical",
+      "decision": "SEMANTIC_PROXY",
+      "reason": "Heuristic similarity proxy or lexical score for a construct already represented by a separately sourced contextual rating.",
+      "original_family": "semantic_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "contextual_plausibility_tfidf_word",
+      "decision": "SEMANTIC_PROXY",
+      "reason": "Heuristic similarity proxy or lexical score for a construct already represented by a separately sourced contextual rating.",
+      "original_family": "semantic_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "contextual_plausibility_tfidf_char",
+      "decision": "SEMANTIC_PROXY",
+      "reason": "Heuristic similarity proxy or lexical score for a construct already represented by a separately sourced contextual rating.",
+      "original_family": "semantic_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "action_specificity_lexical",
+      "decision": "SEMANTIC_PROXY",
+      "reason": "Heuristic similarity proxy or lexical score for a construct already represented by a separately sourced contextual rating.",
+      "original_family": "semantic_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "action_specificity_tfidf_word",
+      "decision": "SEMANTIC_PROXY",
+      "reason": "Heuristic similarity proxy or lexical score for a construct already represented by a separately sourced contextual rating.",
+      "original_family": "semantic_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "action_specificity_tfidf_char",
+      "decision": "SEMANTIC_PROXY",
+      "reason": "Heuristic similarity proxy or lexical score for a construct already represented by a separately sourced contextual rating.",
+      "original_family": "semantic_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "consequence_severity_lexical",
+      "decision": "SEMANTIC_PROXY",
+      "reason": "Heuristic similarity proxy or lexical score for a construct already represented by a separately sourced contextual rating.",
+      "original_family": "semantic_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "consequence_severity_tfidf_word",
+      "decision": "SEMANTIC_PROXY",
+      "reason": "Heuristic similarity proxy or lexical score for a construct already represented by a separately sourced contextual rating.",
+      "original_family": "semantic_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "consequence_severity_tfidf_char",
+      "decision": "SEMANTIC_PROXY",
+      "reason": "Heuristic similarity proxy or lexical score for a construct already represented by a separately sourced contextual rating.",
+      "original_family": "semantic_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "urgency_lexical",
+      "decision": "SEMANTIC_PROXY",
+      "reason": "Heuristic similarity proxy or lexical score for a construct already represented by a separately sourced contextual rating.",
+      "original_family": "semantic_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "urgency_tfidf_word",
+      "decision": "SEMANTIC_PROXY",
+      "reason": "Heuristic similarity proxy or lexical score for a construct already represented by a separately sourced contextual rating.",
+      "original_family": "semantic_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "urgency_tfidf_char",
+      "decision": "SEMANTIC_PROXY",
+      "reason": "Heuristic similarity proxy or lexical score for a construct already represented by a separately sourced contextual rating.",
+      "original_family": "semantic_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "promotional_style_lexical",
+      "decision": "SEMANTIC_PROXY",
+      "reason": "Heuristic similarity proxy or lexical score for a construct already represented by a separately sourced contextual rating.",
+      "original_family": "semantic_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "promotional_style_tfidf_word",
+      "decision": "SEMANTIC_PROXY",
+      "reason": "Heuristic similarity proxy or lexical score for a construct already represented by a separately sourced contextual rating.",
+      "original_family": "semantic_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "promotional_style_tfidf_char",
+      "decision": "SEMANTIC_PROXY",
+      "reason": "Heuristic similarity proxy or lexical score for a construct already represented by a separately sourced contextual rating.",
+      "original_family": "semantic_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "internal_communication_cues_lexical",
+      "decision": "SEMANTIC_PROXY",
+      "reason": "Heuristic similarity proxy or lexical score for a construct already represented by a separately sourced contextual rating.",
+      "original_family": "semantic_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "internal_communication_cues_tfidf_word",
+      "decision": "SEMANTIC_PROXY",
+      "reason": "Heuristic similarity proxy or lexical score for a construct already represented by a separately sourced contextual rating.",
+      "original_family": "semantic_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "internal_communication_cues_tfidf_char",
+      "decision": "SEMANTIC_PROXY",
+      "reason": "Heuristic similarity proxy or lexical score for a construct already represented by a separately sourced contextual rating.",
+      "original_family": "semantic_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "employment_relevance_lexical",
+      "decision": "SEMANTIC_PROXY",
+      "reason": "Heuristic similarity proxy or lexical score for a construct already represented by a separately sourced contextual rating.",
+      "original_family": "semantic_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "employment_relevance_tfidf_word",
+      "decision": "SEMANTIC_PROXY",
+      "reason": "Heuristic similarity proxy or lexical score for a construct already represented by a separately sourced contextual rating.",
+      "original_family": "semantic_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "employment_relevance_tfidf_char",
+      "decision": "SEMANTIC_PROXY",
+      "reason": "Heuristic similarity proxy or lexical score for a construct already represented by a separately sourced contextual rating.",
+      "original_family": "semantic_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "security_relevance_lexical",
+      "decision": "SEMANTIC_PROXY",
+      "reason": "Heuristic similarity proxy or lexical score for a construct already represented by a separately sourced contextual rating.",
+      "original_family": "semantic_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "security_relevance_tfidf_word",
+      "decision": "SEMANTIC_PROXY",
+      "reason": "Heuristic similarity proxy or lexical score for a construct already represented by a separately sourced contextual rating.",
+      "original_family": "semantic_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "security_relevance_tfidf_char",
+      "decision": "SEMANTIC_PROXY",
+      "reason": "Heuristic similarity proxy or lexical score for a construct already represented by a separately sourced contextual rating.",
+      "original_family": "semantic_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "financial_relevance_lexical",
+      "decision": "SEMANTIC_PROXY",
+      "reason": "Heuristic similarity proxy or lexical score for a construct already represented by a separately sourced contextual rating.",
+      "original_family": "semantic_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "financial_relevance_tfidf_word",
+      "decision": "SEMANTIC_PROXY",
+      "reason": "Heuristic similarity proxy or lexical score for a construct already represented by a separately sourced contextual rating.",
+      "original_family": "semantic_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "financial_relevance_tfidf_char",
+      "decision": "SEMANTIC_PROXY",
+      "reason": "Heuristic similarity proxy or lexical score for a construct already represented by a separately sourced contextual rating.",
+      "original_family": "semantic_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "pp_authority",
+      "decision": "LEXICON_PROXY",
+      "reason": "Rule-based category detection or count, overlapping separately labelled contextual cues; source lexicon counts retained.",
+      "original_family": "psychology_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "pp_authority_cues",
+      "decision": "LEXICON_PROXY",
+      "reason": "Rule-based category detection or count, overlapping separately labelled contextual cues; source lexicon counts retained.",
+      "original_family": "psychology_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "pp_commitment_consistency",
+      "decision": "LEXICON_PROXY",
+      "reason": "Rule-based category detection or count, overlapping separately labelled contextual cues; source lexicon counts retained.",
+      "original_family": "psychology_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "pp_commitment_consistency_cues",
+      "decision": "LEXICON_PROXY",
+      "reason": "Rule-based category detection or count, overlapping separately labelled contextual cues; source lexicon counts retained.",
+      "original_family": "psychology_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "pp_liking",
+      "decision": "LEXICON_PROXY",
+      "reason": "Rule-based category detection or count, overlapping separately labelled contextual cues; source lexicon counts retained.",
+      "original_family": "psychology_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "pp_liking_cues",
+      "decision": "LEXICON_PROXY",
+      "reason": "Rule-based category detection or count, overlapping separately labelled contextual cues; source lexicon counts retained.",
+      "original_family": "psychology_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "pp_reciprocity",
+      "decision": "LEXICON_PROXY",
+      "reason": "Rule-based category detection or count, overlapping separately labelled contextual cues; source lexicon counts retained.",
+      "original_family": "psychology_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "pp_reciprocity_cues",
+      "decision": "LEXICON_PROXY",
+      "reason": "Rule-based category detection or count, overlapping separately labelled contextual cues; source lexicon counts retained.",
+      "original_family": "psychology_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "pp_scarcity",
+      "decision": "LEXICON_PROXY",
+      "reason": "Rule-based category detection or count, overlapping separately labelled contextual cues; source lexicon counts retained.",
+      "original_family": "psychology_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "pp_scarcity_cues",
+      "decision": "LEXICON_PROXY",
+      "reason": "Rule-based category detection or count, overlapping separately labelled contextual cues; source lexicon counts retained.",
+      "original_family": "psychology_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "pp_social_proof",
+      "decision": "LEXICON_PROXY",
+      "reason": "Rule-based category detection or count, overlapping separately labelled contextual cues; source lexicon counts retained.",
+      "original_family": "psychology_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "pp_social_proof_cues",
+      "decision": "LEXICON_PROXY",
+      "reason": "Rule-based category detection or count, overlapping separately labelled contextual cues; source lexicon counts retained.",
+      "original_family": "psychology_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "et_anger",
+      "decision": "LEXICON_PROXY",
+      "reason": "Rule-based category detection or count, overlapping separately labelled contextual cues; source lexicon counts retained.",
+      "original_family": "psychology_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "et_anger_cues",
+      "decision": "LEXICON_PROXY",
+      "reason": "Rule-based category detection or count, overlapping separately labelled contextual cues; source lexicon counts retained.",
+      "original_family": "psychology_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "et_fear",
+      "decision": "LEXICON_PROXY",
+      "reason": "Rule-based category detection or count, overlapping separately labelled contextual cues; source lexicon counts retained.",
+      "original_family": "psychology_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "et_fear_cues",
+      "decision": "LEXICON_PROXY",
+      "reason": "Rule-based category detection or count, overlapping separately labelled contextual cues; source lexicon counts retained.",
+      "original_family": "psychology_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "et_happiness",
+      "decision": "LEXICON_PROXY",
+      "reason": "Rule-based category detection or count, overlapping separately labelled contextual cues; source lexicon counts retained.",
+      "original_family": "psychology_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "et_happiness_cues",
+      "decision": "LEXICON_PROXY",
+      "reason": "Rule-based category detection or count, overlapping separately labelled contextual cues; source lexicon counts retained.",
+      "original_family": "psychology_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "et_surprise",
+      "decision": "LEXICON_PROXY",
+      "reason": "Rule-based category detection or count, overlapping separately labelled contextual cues; source lexicon counts retained.",
+      "original_family": "psychology_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "et_surprise_cues",
+      "decision": "LEXICON_PROXY",
+      "reason": "Rule-based category detection or count, overlapping separately labelled contextual cues; source lexicon counts retained.",
+      "original_family": "psychology_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "pp_count",
+      "decision": "LEXICON_PROXY",
+      "reason": "Rule-based category detection or count, overlapping separately labelled contextual cues; source lexicon counts retained.",
+      "original_family": "psychology_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "et_count",
+      "decision": "LEXICON_PROXY",
+      "reason": "Rule-based category detection or count, overlapping separately labelled contextual cues; source lexicon counts retained.",
+      "original_family": "psychology_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "total_cue_count",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "psychology_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "main_persuasion",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "original_label_derived",
+      "alias_of": ""
+    },
+    {
+      "name": "main_emotion",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "original_label_derived",
+      "alias_of": ""
+    },
+    {
+      "name": "persuasion_emotion_configuration",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "original_label_derived",
+      "alias_of": ""
+    },
+    {
+      "name": "main_persuasion_auto",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "psychology_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "main_emotion_auto",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "psychology_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "persuasion_emotion_configuration_auto",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "psychology_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "main_persuasion_auto_tied_labels",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "psychology_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "main_emotion_auto_tied_labels",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "psychology_proxy",
+      "alias_of": ""
+    },
+    {
+      "name": "sentiment_valence",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "sentiment",
+      "alias_of": ""
+    },
+    {
+      "name": "sentiment_subjectivity",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "sentiment",
+      "alias_of": ""
+    },
+    {
+      "name": "sentiment_label_lexicon",
+      "decision": "ALTERNATIVE_OR_QA",
+      "reason": "Alternative aggregation/indicator, fit-dependent lexical proxy, auxiliary statistic, or diagnostic; no sufficiently distinct information to require in compact matrix.",
+      "original_family": "sentiment",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_organizational_relevance_vote1",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_organizational_relevance_vote2",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_organizational_relevance_vote3",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_organizational_relevance_final",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_organizational_relevance_vote_agreement",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_organizational_relevance_majority_exists",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_routine_workflow_mimicry_vote1",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_routine_workflow_mimicry_vote2",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_routine_workflow_mimicry_vote3",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_routine_workflow_mimicry_final",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_routine_workflow_mimicry_vote_agreement",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_routine_workflow_mimicry_majority_exists",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_personalization_vote1",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_personalization_vote2",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_personalization_vote3",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_personalization_final",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_personalization_vote_agreement",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_personalization_majority_exists",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_contextual_plausibility_vote1",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_contextual_plausibility_vote2",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_contextual_plausibility_vote3",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_contextual_plausibility_final",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_contextual_plausibility_vote_agreement",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_contextual_plausibility_majority_exists",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_action_specificity_vote1",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_action_specificity_vote2",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_action_specificity_vote3",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_action_specificity_final",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_action_specificity_vote_agreement",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_action_specificity_majority_exists",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_consequence_severity_vote1",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_consequence_severity_vote2",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_consequence_severity_vote3",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_consequence_severity_final",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_consequence_severity_vote_agreement",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_consequence_severity_majority_exists",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_urgency_vote1",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_urgency_vote2",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_urgency_vote3",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_urgency_final",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_urgency_vote_agreement",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_urgency_majority_exists",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_promotional_style_vote1",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_promotional_style_vote2",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_promotional_style_vote3",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_promotional_style_final",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_promotional_style_vote_agreement",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_promotional_style_majority_exists",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_internal_communication_cues_vote1",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_internal_communication_cues_vote2",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_internal_communication_cues_vote3",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_internal_communication_cues_final",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_internal_communication_cues_vote_agreement",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_internal_communication_cues_majority_exists",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_employment_relevance_vote1",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_employment_relevance_vote2",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_employment_relevance_vote3",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_employment_relevance_final",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_employment_relevance_vote_agreement",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_employment_relevance_majority_exists",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_security_relevance_vote1",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_security_relevance_vote2",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_security_relevance_vote3",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_security_relevance_final",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_security_relevance_vote_agreement",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_security_relevance_majority_exists",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_financial_relevance_vote1",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_financial_relevance_vote2",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_financial_relevance_vote3",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_financial_relevance_final",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_financial_relevance_vote_agreement",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_financial_relevance_majority_exists",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_pp_authority_vote1",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_pp_authority_vote2",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_pp_authority_vote3",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_pp_authority_final",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_pp_authority_vote_agreement",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_pp_authority_majority_exists",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_pp_commitment_consistency_vote1",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_pp_commitment_consistency_vote2",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_pp_commitment_consistency_vote3",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_pp_commitment_consistency_final",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_pp_commitment_consistency_vote_agreement",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_pp_commitment_consistency_majority_exists",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_pp_liking_vote1",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_pp_liking_vote2",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_pp_liking_vote3",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_pp_liking_final",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_pp_liking_vote_agreement",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_pp_liking_majority_exists",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_pp_reciprocity_vote1",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_pp_reciprocity_vote2",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_pp_reciprocity_vote3",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_pp_reciprocity_final",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_pp_reciprocity_vote_agreement",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_pp_reciprocity_majority_exists",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_pp_scarcity_vote1",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_pp_scarcity_vote2",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_pp_scarcity_vote3",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_pp_scarcity_final",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_pp_scarcity_vote_agreement",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_pp_scarcity_majority_exists",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_pp_social_proof_vote1",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_pp_social_proof_vote2",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_pp_social_proof_vote3",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_pp_social_proof_final",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_pp_social_proof_vote_agreement",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_pp_social_proof_majority_exists",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_et_anger_vote1",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_et_anger_vote2",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_et_anger_vote3",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_et_anger_final",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_et_anger_vote_agreement",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_et_anger_majority_exists",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_et_fear_vote1",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_et_fear_vote2",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_et_fear_vote3",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_et_fear_final",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_et_fear_vote_agreement",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_et_fear_majority_exists",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_et_happiness_vote1",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_et_happiness_vote2",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_et_happiness_vote3",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_et_happiness_final",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_et_happiness_vote_agreement",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_et_happiness_majority_exists",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_et_surprise_vote1",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_et_surprise_vote2",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_et_surprise_vote3",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_et_surprise_final",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_et_surprise_vote_agreement",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_et_surprise_majority_exists",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_sentiment_vote1",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_sentiment_vote2",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_sentiment_vote3",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_sentiment_final",
+      "decision": "INCLUDED",
+      "reason": "Complementary, interpretable construct or study-provided coding retained with explicit provenance.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_sentiment_vote_agreement",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_sentiment_majority_exists",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_main_persuasion_derived_vote1",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_main_persuasion_derived_vote2",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_main_persuasion_derived_vote3",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_main_persuasion_derived_final",
+      "decision": "DERIVED_SEMANTIC",
+      "reason": "Derived main category, cue total, vote/agreement or provenance; not an independent construct.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_main_persuasion_derived_vote_agreement",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_main_persuasion_derived_majority_exists",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_main_emotion_derived_vote1",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_main_emotion_derived_vote2",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_main_emotion_derived_vote3",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_main_emotion_derived_final",
+      "decision": "DERIVED_SEMANTIC",
+      "reason": "Derived main category, cue total, vote/agreement or provenance; not an independent construct.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_main_emotion_derived_vote_agreement",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_main_emotion_derived_majority_exists",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "contextual_semantic_votes",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_pp_count",
+      "decision": "DERIVED_SEMANTIC",
+      "reason": "Derived main category, cue total, vote/agreement or provenance; not an independent construct.",
+      "original_family": "semantic_summary_audit",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_et_count",
+      "decision": "DERIVED_SEMANTIC",
+      "reason": "Derived main category, cue total, vote/agreement or provenance; not an independent construct.",
+      "original_family": "semantic_summary_audit",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_total_cue_count",
+      "decision": "DERIVED_SEMANTIC",
+      "reason": "Derived main category, cue total, vote/agreement or provenance; not an independent construct.",
+      "original_family": "semantic_summary_audit",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_persuasion_emotion_configuration",
+      "decision": "DERIVED_SEMANTIC",
+      "reason": "Derived main category, cue total, vote/agreement or provenance; not an independent construct.",
+      "original_family": "semantic_summary_audit",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_sentiment_valence_ordinal",
+      "decision": "DERIVED_SEMANTIC",
+      "reason": "Derived main category, cue total, vote/agreement or provenance; not an independent construct.",
+      "original_family": "semantic_summary_audit",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_evidence_excerpt",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "semantic_summary_audit",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_review_note",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "semantic_summary_audit",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_annotation_method",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "semantic_summary_audit",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_annotation_model",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "semantic_summary_audit",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_review_count",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "semantic_summary_audit",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_source_text_sha256",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "semantic_summary_audit",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_no_majority_count",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "semantic_summary_audit",
+      "alias_of": ""
+    },
+    {
+      "name": "sem_unanimity_fraction",
+      "decision": "AUDIT",
+      "reason": "Processing trace or individual repeated AI judgments; retain in reproducibility archive, not the main feature matrix.",
+      "original_family": "semantic_summary_audit",
+      "alias_of": ""
+    }
+  ]
+}

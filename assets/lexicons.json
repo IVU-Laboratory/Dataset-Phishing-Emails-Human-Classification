@@ -1,0 +1,347 @@
+{
+  "LEXICONS": {
+    "urgency": [
+      "urgent",
+      "immediately",
+      "as soon as possible",
+      "act now",
+      "within 24 hours",
+      "within 48 hours",
+      "deadline",
+      "today",
+      "last chance",
+      "expires",
+      "expire",
+      "final notice",
+      "time sensitive",
+      "right away",
+      "hurry",
+      "before it is too late"
+    ],
+    "threat_loss": [
+      "suspended",
+      "blocked",
+      "locked",
+      "terminated",
+      "penalty",
+      "risk losing",
+      "restricted",
+      "disabled",
+      "unauthorized",
+      "deactivated",
+      "failure to",
+      "account closure",
+      "avoid losing",
+      "confiscated",
+      "legal action"
+    ],
+    "gain_reward": [
+      "reward",
+      "prize",
+      "won",
+      "winner",
+      "congratulations",
+      "bonus",
+      "gift card",
+      "cashback",
+      "free gift",
+      "exclusive access",
+      "benefit",
+      "receive a gift",
+      "special reward"
+    ],
+    "promotion": [
+      "discount",
+      "sale",
+      "offer",
+      "deal",
+      "coupon",
+      "save",
+      "promotion",
+      "special price",
+      "limited offer",
+      "voucher",
+      "free shipping",
+      "black friday",
+      "exclusive offer"
+    ],
+    "workflow": [
+      "invoice",
+      "approve",
+      "approval",
+      "review",
+      "complete the form",
+      "submit",
+      "update your details",
+      "documentation",
+      "confirm details",
+      "registration",
+      "schedule",
+      "verify information",
+      "required action",
+      "follow up"
+    ],
+    "internal": [
+      "colleague",
+      "team",
+      "department",
+      "manager",
+      "internal",
+      "staff",
+      "company policy",
+      "hr department",
+      "employee portal",
+      "intranet",
+      "corporate",
+      "office",
+      "administrator"
+    ],
+    "employment": [
+      "payroll",
+      "salary",
+      "job",
+      "recruitment",
+      "candidate",
+      "employment",
+      "employee",
+      "benefits",
+      "leave request",
+      "vacation",
+      "performance review",
+      "timesheet",
+      "hiring"
+    ],
+    "security": [
+      "password",
+      "verify your account",
+      "security alert",
+      "suspicious activity",
+      "sign-in",
+      "login",
+      "authentication",
+      "two-factor",
+      "account verification",
+      "unauthorized access",
+      "credential",
+      "reset",
+      "account compromised"
+    ],
+    "financial": [
+      "payment",
+      "pay",
+      "invoice",
+      "bank",
+      "refund",
+      "transaction",
+      "card",
+      "billing",
+      "fee",
+      "account balance",
+      "purchase",
+      "charge",
+      "credit",
+      "debit",
+      "funds",
+      "transfer"
+    ],
+    "action": [
+      "click here",
+      "click the link",
+      "verify",
+      "confirm",
+      "update",
+      "download",
+      "open",
+      "pay now",
+      "submit",
+      "reset",
+      "sign in",
+      "log in",
+      "contact us",
+      "complete",
+      "activate",
+      "claim",
+      "visit",
+      "follow the link"
+    ]
+  },
+  "DESCRIPTIONS": {
+    "organizational_relevance": "business organization professional workplace official company department employee business operations",
+    "routine_workflow_mimicry": "routine business process review approve confirm update submit workflow complete request internal procedure form",
+    "personalization": "personalized greeting first name last name your account order reference number customer details unique identifier",
+    "contextual_plausibility": "plausible real world transaction notification context specific service order purchase invoice shipment tracking",
+    "action_specificity": "explicit concrete instruction click the link verify account confirm payment fill in form enter your details",
+    "consequence_severity": "serious loss account suspended terminated financial penalties security breach legal consequences",
+    "urgency": "immediate urgent limited time deadline within hours act quickly final notice expire today",
+    "promotional_style": "advertising promotional sale special discount reward voucher bonus offer exclusive deal",
+    "internal_communication_cues": "internal company communication team colleague manager human resources employee policy corporate office",
+    "employment_relevance": "employee job hiring staff salary payroll timesheet vacation benefits recruitment work",
+    "security_relevance": "security account access password verify login suspicious activity credential unauthorized authentication",
+    "financial_relevance": "money payment invoice transaction bank card charge refund billing credit debit funds"
+  },
+  "LEX_MAP": {
+    "organizational_relevance": [
+      "workflow",
+      "internal",
+      "employment"
+    ],
+    "routine_workflow_mimicry": [
+      "workflow",
+      "action"
+    ],
+    "personalization": [],
+    "contextual_plausibility": [
+      "workflow",
+      "financial"
+    ],
+    "action_specificity": [
+      "action"
+    ],
+    "consequence_severity": [
+      "threat_loss"
+    ],
+    "urgency": [
+      "urgency"
+    ],
+    "promotional_style": [
+      "promotion",
+      "gain_reward"
+    ],
+    "internal_communication_cues": [
+      "internal"
+    ],
+    "employment_relevance": [
+      "employment"
+    ],
+    "security_relevance": [
+      "security"
+    ],
+    "financial_relevance": [
+      "financial"
+    ]
+  },
+  "PERSUASION": {
+    "authority": [
+      "official",
+      "authorized",
+      "security team",
+      "customer service",
+      "department",
+      "manager",
+      "administration",
+      "compliance",
+      "legal department",
+      "government",
+      "support team",
+      "verification team",
+      "account team"
+    ],
+    "commitment_consistency": [
+      "as requested",
+      "you agreed",
+      "your subscription",
+      "your existing",
+      "continue",
+      "as promised",
+      "as previously",
+      "complete your",
+      "finish your",
+      "your order",
+      "confirm your"
+    ],
+    "liking": [
+      "dear friend",
+      "we appreciate",
+      "thank you for",
+      "valued customer",
+      "we care",
+      "welcome back",
+      "we hope",
+      "personal invitation"
+    ],
+    "reciprocity": [
+      "as a thank you",
+      "in return",
+      "free gift",
+      "complimentary",
+      "reward for",
+      "your reward",
+      "we offer you",
+      "exclusive gift",
+      "gift for you"
+    ],
+    "scarcity": [
+      "limited time",
+      "last chance",
+      "only today",
+      "expires",
+      "expire soon",
+      "limited availability",
+      "act now",
+      "before it is too late",
+      "only few",
+      "final hours"
+    ],
+    "social_proof": [
+      "others have",
+      "many customers",
+      "join millions",
+      "popular",
+      "most people",
+      "our community",
+      "trusted by",
+      "millions of users",
+      "everyone is"
+    ]
+  },
+  "EMOTIONS": {
+    "anger": [
+      "unacceptable",
+      "outrageous",
+      "angry",
+      "frustrated",
+      "fraud",
+      "unfair",
+      "unjust",
+      "disappointed"
+    ],
+    "fear": [
+      "suspended",
+      "blocked",
+      "fraud",
+      "security alert",
+      "unauthorized",
+      "warning",
+      "at risk",
+      "lose access",
+      "urgent",
+      "suspicious",
+      "compromised",
+      "penalty",
+      "terminated"
+    ],
+    "happiness": [
+      "congratulations",
+      "great news",
+      "reward",
+      "winner",
+      "gift",
+      "bonus",
+      "thank you",
+      "free",
+      "exclusive offer",
+      "delighted"
+    ],
+    "surprise": [
+      "surprise",
+      "unexpected",
+      "suddenly",
+      "wow",
+      "just discovered",
+      "amazing",
+      "unbelievable",
+      "breaking",
+      "did you know"
+    ]
+  }
+}

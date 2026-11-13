@@ -1,0 +1,6 @@
+Source: system IO::Socket::SSL::PublicSuffix bundled Public Suffix List.
+Upstream: https://publicsuffix.org/list/public_suffix_list.dat
+License: Mozilla Public License 2.0, original notice retained.
+Snapshot publication date: not supplied by the installed package; not claimed current.
+Extraction date: 2026-11-12. Fixed snapshot for reproducibility, ICANN and PRIVATE sections.
+SHA256: 921f7ab81ce97fdcc05ca277c88d42f8bcb5187786a3f0ef7734bdfa61bee35a

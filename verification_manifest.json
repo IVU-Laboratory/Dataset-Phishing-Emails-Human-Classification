@@ -1,0 +1,30 @@
+{
+  "dataset_name": "Curated Scientific Data email stimulus features",
+  "source_rows": 36,
+  "column_count": 142,
+  "input_column_count": 47,
+  "feature_groups": {
+    "Study identifiers and metadata": 11,
+    "Study-provided content annotations": 27,
+    "Linguistic and personal-reference features": 18,
+    "Email HTML and interaction affordances": 15,
+    "Static URL structure and lexical features": 28,
+    "English thematic lexical counts": 10,
+    "Readability, spelling, and Greco-derived body cues": 8,
+    "Lexicon-based tone": 2,
+    "Contextual semantic dimensions (exploratory AI ratings)": 12,
+    "Persuasion cues (exploratory AI ratings)": 6,
+    "Emotional cues and tone (exploratory AI ratings)": 5
+  },
+  "source_mode": "zip",
+  "semantic_method": "recorded",
+  "model": null,
+  "semantic_caveat": "Repeated readings from one ChatGPT assistant; NOT human validation or independent raters.",
+  "input_sha256": "39454de7f5728ce1455733509674ce09b76bc809b873bea3e1cb951ef2f3edfd",
+  "html_zip_sha256": "4ece631c9cdf6586c87a74d781e8622717e0d6439f5693697a5812f9e60145f4",
+  "votes_sha256": "196f4b13fd0dbac58c38027e70eb987d9cef84dc3bf6516f926a876094382eec",
+  "excel_sha256": "1f743b35b7bb500849aa157b280887594cbeb3429db745890f976d08cb603496",
+  "python_version": "3.13.5",
+  "no_network_requests": true,
+  "unavailable_fields_policy": "Missing values are blank, NEVER imputed as 0."
+}
