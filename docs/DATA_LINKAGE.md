@@ -13,14 +13,14 @@ The email stimulus feature table and participant-response table are **separate d
 ## Validate first
 
 ```bash
-python tools/validate_participant_join.py release/EmailFeatures.csv /secure/location/participant_responses.csv \
+uv run python -m email_features.tools.validate_participant_join data/processed/EmailFeatures.csv /secure/location/participant_responses.csv \
   --response-key email_id --report /secure/location/join_qa.json
 ```
 
 Optional materialized join (only in an authorized, controlled environment):
 
 ```bash
-python tools/validate_participant_join.py release/EmailFeatures.csv /secure/location/participant_responses.csv \
+uv run python -m email_features.tools.validate_participant_join data/processed/EmailFeatures.csv /secure/location/participant_responses.csv \
   --response-key email_id --report /secure/location/join_qa.json \
   --join-output /secure/location/analysis_join.csv
 ```

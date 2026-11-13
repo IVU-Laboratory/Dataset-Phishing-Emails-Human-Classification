@@ -1,10 +1,10 @@
 # Contextual semantic annotation: definitions and provenance
 
-The 36 HTML email stimuli are annotated along 23 dimensions. The controlled vocabulary, meanings and score interpretation are maintained in `semantic_prompts.py` and `FEATURE_DICTIONARY.md`.
+The 36 HTML email stimuli are annotated along 23 dimensions. The controlled vocabulary, meanings and score interpretation are maintained in `src/email_features/semantic_prompts.py` and `docs/FEATURE_DICTIONARY.md`.
 
 ## Automated annotation
 
-The automatic labeling workflow supports three complementary reading lenses—Holistic, Conservative, and Contextual—over the same email text. When invoked through the API, three *separate requests to the same configured model* are made for each email. These are not independent models or human annotators. The code is in `semantic_engine.py`, `semantic_prompts.py`, and the three `features/` contextual modules.
+The automatic labeling workflow supports three complementary reading lenses—Holistic, Conservative, and Contextual—over the same email text. When invoked through the API, three *separate requests to the same configured model* are made for each email. These are not independent models or human annotators. The code is in `src/email_features/semantic_engine.py`, `src/email_features/semantic_prompts.py`, and the three contextual modules in `src/email_features/features/`.
 
 Each reading assigns 12 ordinal dimension values (0–4), six persuasive-cue and four emotional-cue binary values (0/1), and one overall sentiment label (`neg`, `neu`, or `pos`). The per-category majority of three forms the output; all three different values produce a missing value rather than an arbitrary tie break.
 
@@ -14,9 +14,9 @@ The current recorded annotations were generated in an earlier ChatGPT session th
 
 The planned protocol requires two human evaluators to inspect all 23 annotations independently, recording values *before* discussion. After disagreements are identified, evaluators discuss them and establish a consensus label. For each category, Cohen's kappa is calculated from the two pre-discussion human judgment series (quadratic weights for ordinal 0–4 categories; unweighted for binary and nominal labels). Where both evaluators always use a single category, kappa may be undefined despite complete observed agreement.
 
-A verbal report of **eight discrepancies** is not enough to compute Cohen's kappa or verify the final consensus values. Reviewer-specific data and adjudications have not been included in this release. Therefore the current `release/EmailFeatures.*` files retain the majority labels of the *automatic* readings and **must not** be described as a completed human-validated dataset.
+A verbal report of **eight discrepancies** is not enough to compute Cohen's kappa or verify the final consensus values. Reviewer-specific data and adjudications have not been included in this release. Therefore the current `data/processed/EmailFeatures.*` files retain the majority labels of the *automatic* readings and **must not** be described as a completed human-validated dataset.
 
-The 828-row template `templates/human_annotation_ratings_template.csv` contains the model's proposed labels and **empty** reviewer/consensus fields. Its blank fields are intentional; do not fabricate entries. Use `tools/human_annotation_review.py` to validate the review grid, compute per-category agreement, and create a new CSV only when every human value is available. The validated Excel can then be created by `tools/export_validated_excel.py` without changing any non-semantic features.
+The 828-row template `references/human_annotation_ratings_template.csv` contains the model's proposed labels and **empty** reviewer/consensus fields. Its blank fields are intentional; do not fabricate entries. Use `email_features.tools.human_annotation_review` to validate the review grid, compute per-category agreement, and create a new CSV only when every human value is available. The validated Excel can then be created by `email_features.tools.export_validated_excel` without changing any non-semantic features.
 
 ## Distinctions important for reuse
 
