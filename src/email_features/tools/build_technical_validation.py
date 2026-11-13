@@ -4,13 +4,14 @@ from __future__ import annotations
 import argparse,csv,hashlib,json,sys
 from pathlib import Path
 from collections import Counter,defaultdict
+from email_features.core import CSV_DELIMITER
 from email_features.paths import DATA_RAW,DATA_EXTERNAL,DATA_PROCESSED,REPORTS
 
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def compute_stats(csvfile,source_csv,source_zip,votes_file):
     csvfile=Path(csvfile);source_csv=Path(source_csv)
     with csvfile.open(encoding='utf-8-sig',newline='') as handle:
-        reader=csv.DictReader(handle,delimiter=';');fields=reader.fieldnames;rows=list(reader)
+        reader=csv.DictReader(handle,delimiter=CSV_DELIMITER);fields=reader.fieldnames;rows=list(reader)
     ids=[r['id'] for r in rows]
     from email_features.feature_spec import COLUMNS,FAMILIES
     if fields!=COLUMNS:
@@ -22,7 +23,7 @@ def compute_stats(csvfile,source_csv,source_zip,votes_file):
     patterns=defaultdict(list)
     for key in fields:patterns[tuple(r[key] for r in rows)].append(key)
     duplicates=[names for names in patterns.values() if len(names)>1]
-    rawrows=list(csv.DictReader(source_csv.open(encoding='utf-8-sig'),delimiter=';'))
+    rawrows=list(csv.DictReader(source_csv.open(encoding='utf-8-sig'),delimiter=CSV_DELIMITER))
     if [x['id'] for x in rawrows]!=ids:
         raise ValueError('Raw IDs differ from published IDs')
     pairs={r['id']:r['counterpart_email_id'] for r in rows if r['counterpart']=='1'}
@@ -74,7 +75,7 @@ def render_markdown(stats):
         '# Technical validation report', '',
         'This document reports only checks supported by the distributed files and code.', '',
         f'- **Stimuli:** {stats['row_count']} HTML emails ({stats["class_counts"].get("0",0)} genuine; {stats["class_counts"].get("1",0)} phishing).',
-        f'- **Feature matrix:** {stats['row_count']} rows, {stats['field_count']} columns (semicolon-delimited UTF-8 CSV).',
+        f'- **Feature matrix:** {stats['row_count']} rows, {stats['field_count']} columns (comma-delimited UTF-8 CSV).',
         f'- **Email identifiers:** unique; {stats["reciprocal_pairs"]} reciprocal counterpart pairs.',
         '- **Schema:** CSV headers match the machine-readable feature catalog exactly.',
         f'- **Constant columns in this sample:** {len(zeros)}: '+(', '.join('`'+a+'`' for a in zeros) or 'none')+'.',

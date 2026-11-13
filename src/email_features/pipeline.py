@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Extract documented features from HTML email stimuli into a single semicolon-delimited UTF-8 CSV."""
+"""Extract documented features from HTML email stimuli into a single comma-delimited UTF-8 CSV."""
 from __future__ import annotations
 import argparse,csv,hashlib,importlib,json,math,os,platform
 from pathlib import Path
-from email_features.core import Config,FLOAT_PRECISION,read_csv,sha256
+from email_features.core import Config,CSV_DELIMITER,FLOAT_PRECISION,read_csv,sha256
 from email_features.input_sources import resolve_explicit_sources
 from email_features.feature_spec import COLUMNS,FAMILIES,MODULES
 
@@ -40,7 +40,7 @@ def arguments(argv=None):
 def export_csv(data,path,precision=FLOAT_PRECISION):
     p=Path(path);p.parent.mkdir(parents=True,exist_ok=True)
     with p.open('w',encoding='utf-8-sig',newline='') as f:
-        w=csv.DictWriter(f,fieldnames=COLUMNS,delimiter=';',extrasaction='raise')
+        w=csv.DictWriter(f,fieldnames=COLUMNS,delimiter=CSV_DELIMITER,extrasaction='raise')
         w.writeheader()
         for row in data:
             w.writerow({k:round(v,precision) if isinstance(v,float) else ('' if v is None else v) for k,v in row.items()})

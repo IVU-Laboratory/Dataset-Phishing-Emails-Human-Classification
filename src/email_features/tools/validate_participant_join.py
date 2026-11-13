@@ -8,14 +8,13 @@ from __future__ import annotations
 import argparse, csv, json
 from pathlib import Path
 
+from email_features.core import CSV_DELIMITER
+
 
 def read_table(path):
     path = Path(path)
     with path.open(encoding='utf-8-sig', newline='') as handle:
-        first = handle.readline()
-        handle.seek(0)
-        delim = ';' if first.count(';') >= first.count(',') and ';' in first else ','
-        reader = csv.DictReader(handle, delimiter=delim)
+        reader = csv.DictReader(handle, delimiter=CSV_DELIMITER)
         fields = reader.fieldnames or []
         if not fields or len(fields) != len(set(fields)):
             raise ValueError(f'Invalid/duplicate headers in {path}')
@@ -92,7 +91,7 @@ def main(argv=None):
         target = Path(a.join_output)
         target.parent.mkdir(parents=True, exist_ok=True)
         with target.open('w', encoding='utf-8-sig', newline='') as handle:
-            writer = csv.DictWriter(handle, fieldnames=fields, delimiter=';')
+            writer = csv.DictWriter(handle, fieldnames=fields, delimiter=CSV_DELIMITER)
             writer.writeheader()
             writer.writerows(joined)
     print(json.dumps(report, indent=2))

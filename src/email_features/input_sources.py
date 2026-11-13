@@ -4,7 +4,7 @@ from functools import lru_cache
 from pathlib import Path,PurePosixPath
 from bs4 import BeautifulSoup
 from sklearn.feature_extraction.text import TfidfVectorizer
-from email_features.core import clean_text,flat_text
+from email_features.core import CSV_DELIMITER,clean_text,flat_text
 
 def archive(args):
     items={}
@@ -70,7 +70,7 @@ def resolve_explicit_sources(rows,args):
     # Mapping files are not dataset CSVs and need no content column.
     import csv
     with open(args.html_map,encoding='utf-8-sig',newline='') as f:
-        sample=f.readline();f.seek(0);d=';' if ';' in sample else ',';r=csv.DictReader(f,delimiter=d);maps=list(r)
+        maps=list(csv.DictReader(f,delimiter=CSV_DELIMITER))
     if not maps or not {'id','html_file'}<=set(maps[0]):raise ValueError('Mapping requires id,html_file')
     if len({x['id'] for x in maps})!=len(maps) or len({x['html_file'] for x in maps})!=len(maps):raise ValueError('Mapping must be one-to-one')
     mapping={x['id']:x['html_file'] for x in maps}

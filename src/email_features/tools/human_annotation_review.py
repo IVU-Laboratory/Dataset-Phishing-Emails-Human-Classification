@@ -8,6 +8,7 @@ import argparse, csv, json, warnings
 from pathlib import Path
 import sys
 
+from email_features.core import CSV_DELIMITER
 from email_features.semantic_prompts import FEATURES, DIMENSIONS, BINARY
 from email_features.tools.validate_participant_join import read_table
 
@@ -127,7 +128,7 @@ def main(argv=None):
         target = Path(a.validated_output)
         target.parent.mkdir(parents=True, exist_ok=True)
         with target.open('w', encoding='utf-8-sig', newline='') as f:
-            writer = csv.DictWriter(f, fieldnames=feature_fields, delimiter=';')
+            writer = csv.DictWriter(f, fieldnames=feature_fields, delimiter=CSV_DELIMITER)
             writer.writeheader()
             writer.writerows(reviewed)
     print(json.dumps({'status':report['status'], 'independent_pairs':report['n_independently_double_coded'],

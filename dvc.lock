@@ -25,28 +25,32 @@ stages:
       md5: bd7173b5dda49accfcdc86cbba661360
       size: 25244
   prepare:
-    cmd: python -m email_features.stages.prepare data/raw/emails.csv data/interim/emails.json --source zip --html-zip data/raw/emails.zip --html-map data/external/html_mapping.csv --mapping-min-similarity 0.8 --mapping-ngram-min 3 --mapping-ngram-max 5 --wrapper-slack-chars 150 --max-html-bytes 10000000 --max-archive-bytes 100000000
+    cmd: python -m email_features.stages.prepare data/raw/emails.csv 
+      data/interim/emails.json --source zip --html-zip data/raw/emails.zip 
+      --html-map data/external/html_mapping.csv --mapping-min-similarity 0.8 
+      --mapping-ngram-min 3 --mapping-ngram-max 5 --wrapper-slack-chars 150 
+      --max-html-bytes 10000000 --max-archive-bytes 100000000
     deps:
     - path: data/external/html_mapping.csv
       hash: md5
-      md5: 5a07ac18b8602b9d6cbd0869907507a0
+      md5: 5e413163cd176d97fc30c9111fb4aa9e
       size: 906
     - path: data/raw/emails.csv
       hash: md5
-      md5: 7003244b75b4d5a098434c63cf8b4ded
-      size: 320884
+      md5: 114fa1ecc4fd505d635719284f4693e6
+      size: 320938
     - path: data/raw/emails.zip
       hash: md5
       md5: 38a9ab52282340caf5f00aaebada6638
       size: 501189
     - path: src/email_features/core.py
       hash: md5
-      md5: 5e11bb108f7514085ea3303f6b18c388
-      size: 11279
+      md5: de8817a737c654aeb6fa61c38c3db4af
+      size: 11324
     - path: src/email_features/input_sources.py
       hash: md5
-      md5: afa8dbf4bdc726105eb4bd49be9f9eae
-      size: 5260
+      md5: b7e210011601fcd2159cd69f986de966
+      size: 5220
     - path: src/email_features/paths.py
       hash: md5
       md5: 0276982922b2f90eec9e82e8e66b07a7
@@ -75,7 +79,10 @@ stages:
       md5: 30006222cd60fea6488e49280329cd10
       size: 768776
   annotate:
-    cmd: python -m email_features.stages.annotate data/interim/emails.json data/interim/semantic_labels.json --method recorded --votes-file data/external/semantic_votes.json --model "" --timeout 120.0 --retries 2 --max-characters 30000
+    cmd: python -m email_features.stages.annotate data/interim/emails.json 
+      data/interim/semantic_labels.json --method recorded --votes-file 
+      data/external/semantic_votes.json --model "" --timeout 120.0 --retries 2 
+      --max-characters 30000
     deps:
     - path: data/external/semantic_votes.json
       hash: md5
@@ -87,8 +94,8 @@ stages:
       size: 768776
     - path: src/email_features/core.py
       hash: md5
-      md5: 5e11bb108f7514085ea3303f6b18c388
-      size: 11279
+      md5: de8817a737c654aeb6fa61c38c3db4af
+      size: 11324
     - path: src/email_features/paths.py
       hash: md5
       md5: 0276982922b2f90eec9e82e8e66b07a7
@@ -127,7 +134,8 @@ stages:
       md5: 96d1a8442be2c3fbda5ae81d58bfd8af
       size: 29235
   features@context:
-    cmd: python -m email_features.stages.family context data/interim/emails.json data/interim/features/context.json
+    cmd: python -m email_features.stages.family context data/interim/emails.json
+      data/interim/features/context.json
     deps:
     - path: data/external/public_suffix_list.dat
       hash: md5
@@ -139,8 +147,8 @@ stages:
       size: 768776
     - path: src/email_features/core.py
       hash: md5
-      md5: 5e11bb108f7514085ea3303f6b18c388
-      size: 11279
+      md5: de8817a737c654aeb6fa61c38c3db4af
+      size: 11324
     - path: src/email_features/feature_spec.py
       hash: md5
       md5: 2322b557ab6fbed3f938151d28c87a2d
@@ -175,7 +183,8 @@ stages:
       md5: bfaf0270d011deccd4e7c3ca44e7d802
       size: 14502
   features@annotated_cues:
-    cmd: python -m email_features.stages.family annotated_cues data/interim/emails.json data/interim/features/annotated_cues.json
+    cmd: python -m email_features.stages.family annotated_cues 
+      data/interim/emails.json data/interim/features/annotated_cues.json
     deps:
     - path: data/external/public_suffix_list.dat
       hash: md5
@@ -187,8 +196,8 @@ stages:
       size: 768776
     - path: src/email_features/core.py
       hash: md5
-      md5: 5e11bb108f7514085ea3303f6b18c388
-      size: 11279
+      md5: de8817a737c654aeb6fa61c38c3db4af
+      size: 11324
     - path: src/email_features/feature_spec.py
       hash: md5
       md5: 2322b557ab6fbed3f938151d28c87a2d
@@ -223,7 +232,8 @@ stages:
       md5: e93dc20c00ab607cb00e71735d26dda1
       size: 34137
   features@text:
-    cmd: python -m email_features.stages.family text data/interim/emails.json data/interim/features/text.json
+    cmd: python -m email_features.stages.family text data/interim/emails.json 
+      data/interim/features/text.json
     deps:
     - path: data/external/public_suffix_list.dat
       hash: md5
@@ -235,8 +245,8 @@ stages:
       size: 768776
     - path: src/email_features/core.py
       hash: md5
-      md5: 5e11bb108f7514085ea3303f6b18c388
-      size: 11279
+      md5: de8817a737c654aeb6fa61c38c3db4af
+      size: 11324
     - path: src/email_features/feature_spec.py
       hash: md5
       md5: 2322b557ab6fbed3f938151d28c87a2d
@@ -271,7 +281,8 @@ stages:
       md5: 02619048e5e4a320ced7900e75384371
       size: 23620
   features@html:
-    cmd: python -m email_features.stages.family html data/interim/emails.json data/interim/features/html.json
+    cmd: python -m email_features.stages.family html data/interim/emails.json 
+      data/interim/features/html.json
     deps:
     - path: data/external/public_suffix_list.dat
       hash: md5
@@ -283,8 +294,8 @@ stages:
       size: 768776
     - path: src/email_features/core.py
       hash: md5
-      md5: 5e11bb108f7514085ea3303f6b18c388
-      size: 11279
+      md5: de8817a737c654aeb6fa61c38c3db4af
+      size: 11324
     - path: src/email_features/feature_spec.py
       hash: md5
       md5: 2322b557ab6fbed3f938151d28c87a2d
@@ -319,7 +330,8 @@ stages:
       md5: e7f46c5a160b59432d6cbcc1bb2c322b
       size: 14758
   features@urls:
-    cmd: python -m email_features.stages.family urls data/interim/emails.json data/interim/features/urls.json
+    cmd: python -m email_features.stages.family urls data/interim/emails.json 
+      data/interim/features/urls.json
     deps:
     - path: data/external/public_suffix_list.dat
       hash: md5
@@ -331,8 +343,8 @@ stages:
       size: 768776
     - path: src/email_features/core.py
       hash: md5
-      md5: 5e11bb108f7514085ea3303f6b18c388
-      size: 11279
+      md5: de8817a737c654aeb6fa61c38c3db4af
+      size: 11324
     - path: src/email_features/feature_spec.py
       hash: md5
       md5: 2322b557ab6fbed3f938151d28c87a2d
@@ -367,7 +379,8 @@ stages:
       md5: 2b53ddcdd515841ab182c31b556bc18f
       size: 38497
   features@lexical:
-    cmd: python -m email_features.stages.family lexical data/interim/emails.json data/interim/features/lexical.json
+    cmd: python -m email_features.stages.family lexical data/interim/emails.json
+      data/interim/features/lexical.json
     deps:
     - path: data/external/public_suffix_list.dat
       hash: md5
@@ -379,8 +392,8 @@ stages:
       size: 768776
     - path: src/email_features/core.py
       hash: md5
-      md5: 5e11bb108f7514085ea3303f6b18c388
-      size: 11279
+      md5: de8817a737c654aeb6fa61c38c3db4af
+      size: 11324
     - path: src/email_features/feature_spec.py
       hash: md5
       md5: 2322b557ab6fbed3f938151d28c87a2d
@@ -415,7 +428,8 @@ stages:
       md5: bcfefaf698b7d351a2febf96240c15e2
       size: 11697
   features@readability:
-    cmd: python -m email_features.stages.family readability data/interim/emails.json data/interim/features/readability.json
+    cmd: python -m email_features.stages.family readability 
+      data/interim/emails.json data/interim/features/readability.json
     deps:
     - path: data/external/public_suffix_list.dat
       hash: md5
@@ -427,8 +441,8 @@ stages:
       size: 768776
     - path: src/email_features/core.py
       hash: md5
-      md5: 5e11bb108f7514085ea3303f6b18c388
-      size: 11279
+      md5: de8817a737c654aeb6fa61c38c3db4af
+      size: 11324
     - path: src/email_features/feature_spec.py
       hash: md5
       md5: 2322b557ab6fbed3f938151d28c87a2d
@@ -463,7 +477,8 @@ stages:
       md5: 80ee34b91b25768fe7cbf356468cbb8e
       size: 7921
   features@sentiment:
-    cmd: python -m email_features.stages.family sentiment data/interim/emails.json data/interim/features/sentiment.json
+    cmd: python -m email_features.stages.family sentiment 
+      data/interim/emails.json data/interim/features/sentiment.json
     deps:
     - path: data/external/public_suffix_list.dat
       hash: md5
@@ -475,8 +490,8 @@ stages:
       size: 768776
     - path: src/email_features/core.py
       hash: md5
-      md5: 5e11bb108f7514085ea3303f6b18c388
-      size: 11279
+      md5: de8817a737c654aeb6fa61c38c3db4af
+      size: 11324
     - path: src/email_features/feature_spec.py
       hash: md5
       md5: 2322b557ab6fbed3f938151d28c87a2d
@@ -511,7 +526,9 @@ stages:
       md5: 9bb9301685d21460a625c86f697a069e
       size: 4446
   semantic_features@semantic_dimensions:
-    cmd: python -m email_features.stages.family semantic_dimensions data/interim/emails.json data/interim/features/semantic_dimensions.json --semantic-labels data/interim/semantic_labels.json
+    cmd: python -m email_features.stages.family semantic_dimensions 
+      data/interim/emails.json data/interim/features/semantic_dimensions.json 
+      --semantic-labels data/interim/semantic_labels.json
     deps:
     - path: data/interim/emails.json
       hash: md5
@@ -523,8 +540,8 @@ stages:
       size: 29235
     - path: src/email_features/core.py
       hash: md5
-      md5: 5e11bb108f7514085ea3303f6b18c388
-      size: 11279
+      md5: de8817a737c654aeb6fa61c38c3db4af
+      size: 11324
     - path: src/email_features/feature_spec.py
       hash: md5
       md5: 2322b557ab6fbed3f938151d28c87a2d
@@ -559,7 +576,9 @@ stages:
       md5: 37178dedd23e445517239e19acd1cf10
       size: 18354
   semantic_features@persuasion:
-    cmd: python -m email_features.stages.family persuasion data/interim/emails.json data/interim/features/persuasion.json --semantic-labels data/interim/semantic_labels.json
+    cmd: python -m email_features.stages.family persuasion 
+      data/interim/emails.json data/interim/features/persuasion.json 
+      --semantic-labels data/interim/semantic_labels.json
     deps:
     - path: data/interim/emails.json
       hash: md5
@@ -571,8 +590,8 @@ stages:
       size: 29235
     - path: src/email_features/core.py
       hash: md5
-      md5: 5e11bb108f7514085ea3303f6b18c388
-      size: 11279
+      md5: de8817a737c654aeb6fa61c38c3db4af
+      size: 11324
     - path: src/email_features/feature_spec.py
       hash: md5
       md5: 2322b557ab6fbed3f938151d28c87a2d
@@ -607,7 +626,9 @@ stages:
       md5: 6c106de9123059be35cab7d86733a075
       size: 8778
   semantic_features@emotions:
-    cmd: python -m email_features.stages.family emotions data/interim/emails.json data/interim/features/emotions.json --semantic-labels data/interim/semantic_labels.json
+    cmd: python -m email_features.stages.family emotions 
+      data/interim/emails.json data/interim/features/emotions.json 
+      --semantic-labels data/interim/semantic_labels.json
     deps:
     - path: data/interim/emails.json
       hash: md5
@@ -619,8 +640,8 @@ stages:
       size: 29235
     - path: src/email_features/core.py
       hash: md5
-      md5: 5e11bb108f7514085ea3303f6b18c388
-      size: 11279
+      md5: de8817a737c654aeb6fa61c38c3db4af
+      size: 11324
     - path: src/email_features/feature_spec.py
       hash: md5
       md5: 2322b557ab6fbed3f938151d28c87a2d
@@ -655,7 +676,8 @@ stages:
       md5: 268f805f4c3ad7d593c53957a2984be0
       size: 6798
   assemble:
-    cmd: python -m email_features.stages.assemble data/interim/emails.json data/interim/features data/processed/EmailFeatures.csv --float-precision 8
+    cmd: python -m email_features.stages.assemble data/interim/emails.json 
+      data/interim/features data/processed/EmailFeatures.csv --float-precision 8
     deps:
     - path: data/interim/emails.json
       hash: md5
@@ -707,8 +729,8 @@ stages:
       size: 38497
     - path: src/email_features/core.py
       hash: md5
-      md5: 5e11bb108f7514085ea3303f6b18c388
-      size: 11279
+      md5: de8817a737c654aeb6fa61c38c3db4af
+      size: 11324
     - path: src/email_features/feature_spec.py
       hash: md5
       md5: 2322b557ab6fbed3f938151d28c87a2d
@@ -719,8 +741,8 @@ stages:
       size: 427
     - path: src/email_features/pipeline.py
       hash: md5
-      md5: 42563273e1829d647af0bd760b18c6fa
-      size: 5970
+      md5: 960952135c588ae00f7052ccd523b414
+      size: 5990
     - path: src/email_features/resources/feature_catalog.json
       hash: md5
       md5: cc5c9ebd59b2ed336bcc27fafac62ac9
@@ -744,10 +766,14 @@ stages:
     outs:
     - path: data/processed/EmailFeatures.csv
       hash: md5
-      md5: ec026cea1bc24ac640e2ab31d75a049c
+      md5: 578acefb16aaaedea206395c97fbf814
       size: 22909
   validate:
-    cmd: python -m email_features.tools.build_technical_validation stats reports/TECHNICAL_VALIDATION.json --processed-csv data/processed/EmailFeatures.csv --source-csv data/raw/emails.csv --source-zip data/raw/emails.zip --votes-file data/external/semantic_votes.json
+    cmd: python -m email_features.tools.build_technical_validation stats 
+      reports/TECHNICAL_VALIDATION.json --processed-csv 
+      data/processed/EmailFeatures.csv --source-csv data/raw/emails.csv 
+      --source-zip data/raw/emails.zip --votes-file 
+      data/external/semantic_votes.json
     deps:
     - path: data/external/semantic_votes.json
       hash: md5
@@ -755,12 +781,12 @@ stages:
       size: 100071
     - path: data/processed/EmailFeatures.csv
       hash: md5
-      md5: ec026cea1bc24ac640e2ab31d75a049c
+      md5: 578acefb16aaaedea206395c97fbf814
       size: 22909
     - path: data/raw/emails.csv
       hash: md5
-      md5: 7003244b75b4d5a098434c63cf8b4ded
-      size: 320884
+      md5: 114fa1ecc4fd505d635719284f4693e6
+      size: 320938
     - path: data/raw/emails.zip
       hash: md5
       md5: 38a9ab52282340caf5f00aaebada6638
@@ -783,26 +809,27 @@ stages:
       size: 4348
     - path: src/email_features/tools/build_technical_validation.py
       hash: md5
-      md5: f8b720143e90091b50f29d59e2c7c500
-      size: 8204
+      md5: aacedac45e9ae2e9273f61c04ba1d645
+      size: 8266
     outs:
     - path: reports/TECHNICAL_VALIDATION.json
       hash: md5
-      md5: 5cea81bae510281695f409d661e559db
+      md5: 94880d5c7eccbb6f02b1f00fdec0cbe0
       size: 3123
   validation_report:
-    cmd: python -m email_features.tools.build_technical_validation report reports/TECHNICAL_VALIDATION.json reports/TECHNICAL_VALIDATION.md
+    cmd: python -m email_features.tools.build_technical_validation report 
+      reports/TECHNICAL_VALIDATION.json reports/TECHNICAL_VALIDATION.md
     deps:
     - path: reports/TECHNICAL_VALIDATION.json
       hash: md5
-      md5: 5cea81bae510281695f409d661e559db
+      md5: 94880d5c7eccbb6f02b1f00fdec0cbe0
       size: 3123
     - path: src/email_features/tools/build_technical_validation.py
       hash: md5
-      md5: f8b720143e90091b50f29d59e2c7c500
-      size: 8204
+      md5: aacedac45e9ae2e9273f61c04ba1d645
+      size: 8266
     outs:
     - path: reports/TECHNICAL_VALIDATION.md
       hash: md5
-      md5: fa6daa46b47d1572b5cfcf2903b6e0b3
-      size: 3044
+      md5: 54db58e0e41ec9b102d8c0cb7fd464f0
+      size: 3040

@@ -49,7 +49,7 @@ class EmailFeatureTests(unittest.TestCase):
                 '--html-map',str(ROOT/'data/external/html_mapping.csv'),
                 '--semantic-method','recorded'])
             with csvfile.open(encoding='utf-8-sig',newline='') as f:
-                reader=csv.DictReader(f,delimiter=';')
+                reader=csv.DictReader(f,delimiter=',')
                 self.assertEqual(reader.fieldnames,COLUMNS)
                 self.assertEqual(len(list(reader)),36)
             expected=(ROOT/'tests/fixtures/expected_csv_sha256.txt').read_text().strip()
@@ -91,8 +91,8 @@ class EmailFeatureTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             default=Path(tmp)/'default.csv';short=Path(tmp)/'short.csv'
             export_csv([row],default);export_csv([row],short,precision=3)
-            with default.open(encoding='utf-8-sig',newline='') as f:self.assertEqual(next(csv.DictReader(f,delimiter=';'))['sentiment_valence'],'0.12345679')
-            with short.open(encoding='utf-8-sig',newline='') as f:self.assertEqual(next(csv.DictReader(f,delimiter=';'))['sentiment_valence'],'0.123')
+            with default.open(encoding='utf-8-sig',newline='') as f:self.assertEqual(next(csv.DictReader(f,delimiter=','))['sentiment_valence'],'0.12345679')
+            with short.open(encoding='utf-8-sig',newline='') as f:self.assertEqual(next(csv.DictReader(f,delimiter=','))['sentiment_valence'],'0.123')
 
     def test_source_size_limits_come_from_config(self):
         for field,message in (('max_html_bytes','HTML file too large'),('max_archive_bytes','uncompressed limit')):
@@ -109,7 +109,7 @@ class EmailFeatureTests(unittest.TestCase):
                 '--html-map',str(ROOT/'data/external/html_mapping.csv')],cwd=ROOT,capture_output=True,text=True)
             self.assertEqual(job.returncode,0,msg=job.stdout+'\n'+job.stderr)
             with outfile.open(encoding='utf-8-sig',newline='') as f:
-                data=list(csv.DictReader(f,delimiter=';'))
+                data=list(csv.DictReader(f,delimiter=','))
             self.assertEqual(len(data),36)
             self.assertEqual(list(data[0]),['id']+FAMILIES['URL syntax and destination cues'])
 
@@ -117,11 +117,11 @@ class EmailFeatureTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             inp=Path(tmp)/'a.csv';out=Path(tmp)/'out.csv'
             with inp.open('w',encoding='utf-8',newline='') as f:
-                w=csv.DictWriter(f,fieldnames=['id','subject','content','from_email'],delimiter=';')
+                w=csv.DictWriter(f,fieldnames=['id','subject','content','from_email'],delimiter=',')
                 w.writeheader();w.writerow({'id':'new-1','subject':'Hello','content':'<html><body>Hi there.</body></html>','from_email':'a@example.test'})
             main([str(inp),str(out),'--source','csv','--semantic-method','static'])
             with out.open(encoding='utf-8-sig',newline='') as f:
-                data=next(csv.DictReader(f,delimiter=';'))
+                data=next(csv.DictReader(f,delimiter=','))
             self.assertEqual(data['link_count'],'0')
             self.assertEqual(data['url_length_max'],'')
             self.assertEqual(data['sem_urgency_final'],'')

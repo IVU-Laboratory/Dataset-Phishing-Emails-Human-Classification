@@ -2,7 +2,7 @@
 
 A reproducible, offline-first Python pipeline for extracting linguistic, HTML, URL, lexical, readability, and sentiment descriptors from **simulated HTML email stimuli**, and for attaching contextual semantic, persuasion and emotion labels. The release contains 36 email stimuli (18 genuine and 18 phishing). **There are no EML/MIME files or verified domain/website properties.**
 
-The dataset has **142 fields in one semicolon-delimited UTF-8 CSV file** (`EmailFeatures.csv`): 11 email context/label fields, 27 coded message cues, and 104 additional computational and contextual annotation fields. Each email is one row. The field names, order, definitions and interpretation are in [FEATURE_DICTIONARY.md](docs/FEATURE_DICTIONARY.md).
+The dataset has **142 fields in one comma-delimited UTF-8 CSV file** (`EmailFeatures.csv`): 11 email context/label fields, 27 coded message cues, and 104 additional computational and contextual annotation fields. Each email is one row. The field names, order, definitions and interpretation are in [FEATURE_DICTIONARY.md](docs/FEATURE_DICTIONARY.md).
 
 ## Repository structure
 
@@ -50,7 +50,7 @@ The three contextual categories have separate modules but share a single annotat
 
 Other components (all under `src/email_features/`):
 
-- `pipeline.py`: assembles the families in published order and writes a single semicolon-delimited UTF-8 `.csv`.
+- `pipeline.py`: assembles the families in published order and writes a single comma-delimited UTF-8 `.csv`.
 - `resources/feature_catalog.json`: one authoritative, ordered schema containing **only published fields**, their definitions and value interpretations.
 - `feature_spec.py`: small loader for the feature catalog.
 - `core.py`: shared normalization, HTML and URL parsing, domain suffix parsing, CSV I/O.
@@ -113,7 +113,7 @@ uv run email-features data/raw/emails.csv data/processed/EmailFeatures.csv \
   --manifest run_manifest.json
 ```
 
-The output is a plain-text CSV: semicolon-delimited, UTF-8 with a byte-order mark, one row per email, only the published fields in catalog order. Blank cells mean missing, inapplicable or undefined values, not zero. The optional run manifest is a separate JSON file. Existing targets are protected unless `--overwrite` is specified.
+The output is a plain-text CSV: comma-delimited, UTF-8 with a byte-order mark, one row per email, only the published fields in catalog order. Blank cells mean missing, inapplicable or undefined values, not zero. The optional run manifest is a separate JSON file. Existing targets are protected unless `--overwrite` is specified.
 
 For different HTML email collections, provide a compatible CSV (minimum: unique `id`, `subject`, `content`, optional `from_email`) and either `--source csv` or a new explicit HTML mapping. When creating a new dataset, contextual ratings must be provided through `--semantic-method openai` or left blank by choosing `static`/`none`.
 

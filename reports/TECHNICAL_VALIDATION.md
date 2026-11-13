@@ -3,7 +3,7 @@
 This document reports only checks supported by the distributed files and code.
 
 - **Stimuli:** 36 HTML emails (18 genuine; 18 phishing).
-- **Feature matrix:** 36 rows, 142 columns (semicolon-delimited UTF-8 CSV).
+- **Feature matrix:** 36 rows, 142 columns (comma-delimited UTF-8 CSV).
 - **Email identifiers:** unique; 12 reciprocal counterpart pairs.
 - **Schema:** CSV headers match the machine-readable feature catalog exactly.
 - **Constant columns in this sample:** 3: `sem_internal_communication_cues_final`, `sem_pp_social_proof_final`, `sem_et_anger_final`.

@@ -16,6 +16,7 @@ EMAIL_RE=re.compile(r'\b[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}\b')
 BLOCKS={'p','div','li','ul','ol','table','tr','td','th','h1','h2','h3','h4','h5','h6','section','article','blockquote','footer','header','hr','br'}
 SKIP={'head','script','style','template','noscript','title'}
 FLOAT_PRECISION=8
+CSV_DELIMITER=','
 @dataclass
 class Config:
     source:str='csv'
@@ -35,12 +36,12 @@ class Config:
     retries:int=2
     max_characters:int=30000
 
-def read_csv(path,delimiter='auto'):
+def read_csv(path,delimiter=CSV_DELIMITER):
     with Path(path).open(encoding='utf-8-sig',newline='') as f:
         if delimiter=='auto':
             header=f.readline();f.seek(0)
             try:delimiter=csv.Sniffer().sniff(header,delimiters=';,\t').delimiter
-            except csv.Error:delimiter=';'
+            except csv.Error:delimiter=CSV_DELIMITER
         r=csv.DictReader(f,delimiter=delimiter);columns=r.fieldnames or []
         if not columns or len(columns)!=len(set(columns)):raise ValueError('Missing or duplicated CSV headers')
         rows=[]
@@ -51,7 +52,7 @@ def read_csv(path,delimiter='auto'):
     if 'content' not in columns:raise ValueError('Required input field: content')
     return rows,columns,delimiter
 
-def write_csv(path,rows,columns,delimiter=';',overwrite=False,precision=FLOAT_PRECISION):
+def write_csv(path,rows,columns,delimiter=CSV_DELIMITER,overwrite=False,precision=FLOAT_PRECISION):
     p=Path(path);p.parent.mkdir(parents=True,exist_ok=True)
     if p.exists() and not overwrite:raise FileExistsError(f'Refusing to overwrite {p}; use --overwrite')
     if len(columns)!=len(set(columns)):raise ValueError('Duplicate output headers')

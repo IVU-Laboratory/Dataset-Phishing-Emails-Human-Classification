@@ -33,5 +33,5 @@ def main(module_name=None):
     fieldnames=['id']+[name for name in names if name!='id']
     if len(fieldnames)!=len(set(fieldnames)):raise ValueError('Duplicate fields in module output')
     output_rows=[{'id':row.get('id'),**values} for row,values in zip(rows,output,strict=True)]
-    write_csv(a.output_csv,output_rows,fieldnames,';',overwrite=a.overwrite)
+    write_csv(a.output_csv,output_rows,fieldnames,overwrite=a.overwrite)
     print(f'{len(rows)} rows; exported {len(fieldnames)-1} category values and email ID from {module_name}')
