@@ -1,12 +1,12 @@
 # Email Feature Dictionary
 
-Each row represents one email. Feature names are given exactly as they appear in the `EmailFeatures` worksheet.
+One row in the dataset represents one HTML email stimulus. The fields below are listed in exactly the same order as the dataset columns and feature modules.
 
-**Value conventions:** A blank value means missing, unavailable, or undefined; it is not equivalent to zero. Counts are non-negative unless noted. Binary annotations may be written as `True`/`False`, whereas computational indicators use `1`/`0`. Contextual scores describe textual evidence, not verified recipient reactions or the authenticity of a sender.
+**Missing values:** a blank cell means unavailable, undefined or not recorded; it is not equivalent to zero. Cues refer to text in the email, not to observed participant emotions or verified sender authenticity.
 
-## Email identification and context
+## Email context and experimental labels
 
-| Feature | Definition | Values / interpretation |
+| Field | Definition | Value / interpretation |
 |---|---|---|
 | `id` | Unique identifier of an email stimulus. | Identifier; one value per email. |
 | `phishing` | Email class label. | 1 = phishing; 0 = genuine. |
@@ -20,9 +20,9 @@ Each row represents one email. Feature names are given exactly as they appear in
 | `emotional_trigger` | Single categorical label describing the emotional theme assigned to the message. | Fear / Happiness / Surprise in this dataset. |
 | `persuasion_principle` | Single categorical label describing the main persuasion principle assigned to the message. | Authority / Scarcity / Reciprocity in this dataset. |
 
-## Annotated message characteristics
+## Annotated message cues
 
-| Feature | Definition | Values / interpretation |
+| Field | Definition | Value / interpretation |
 |---|---|---|
 | `sender_name_unrelated` | Flags a sender display name that does not fit the represented sender or message context. | Boolean: True = flagged; False = not flagged. |
 | `similar_domain_used` | Flags use of a domain resembling another expected or recognized domain. | Boolean: True = flagged; False = not flagged. |
@@ -52,9 +52,9 @@ Each row represents one email. Feature names are given exactly as they appear in
 | `personalized_offer` | Indicates an offer framed as tailored to a recipient. | Boolean: True = present; False = absent. |
 | `limited_time_offer_count` | Number of annotated offers restricted by a stated time limit. | Non-negative integer count. |
 
-## Text, typography, and personal references
+## Text composition, style, and references
 
-| Feature | Definition | Values / interpretation |
+| Field | Definition | Value / interpretation |
 |---|---|---|
 | `subject_chars` | Number of characters in the subject. | len(subject), Unicode code points; no trimming. |
 | `subject_words` | Number of word tokens in the subject. | Number of Unicode alphabetic tokens; internal apostrophe/hyphen retained. |
@@ -74,10 +74,14 @@ Each row represents one email. Feature names are given exactly as they appear in
 | `reference_count` | Count of alphanumeric identifiers or reference codes matching defined patterns. | Tokens >=7 chars with at least one letter AND one digit; URLs, emails and date spans removed. |
 | `placeholder_single_brace_count` | Count of single-brace template variables. | Occurrences of {USER NAME}, etc., excluding {{...}}; extra measure, not placeholder_count. |
 | `named_greeting` | Indicator for an apparent personal-name greeting. | 1 = possible personal-name greeting; 0 = no matching greeting (heuristic). |
+| `body_no_vowel_ratio` | Ratio of alphabetic tokens containing no characters from the configured vowel set. | Alphabetic word tokens without a/e/i/o/u/y / alphabetic words; empty: blank. |
+| `special_chars_body` | Count of selected special or non-ASCII characters in visible body text. | Each character matching [.,!?@\:GBP$EUR/-;*%+_] OR non-ASCII counted once; actual ASCII set in code. |
+| `body_account_count` | Whole-word occurrences of account in the body. | Whole-word occurrences of account. |
+| `body_bank_count` | Whole-word occurrences of bank in the body. | Whole-word occurrences of bank. |
 
 ## HTML structure and interactive elements
 
-| Feature | Definition | Values / interpretation |
+| Field | Definition | Value / interpretation |
 |---|---|---|
 | `image_count_html` | Number of HTML img elements in the rendered-message source. | Count img tags; excludes CSS backgrounds and SVG; raw HTML, not loaded images. |
 | `table_count_html` | Number of HTML table elements. | Count table tags in body. |
@@ -92,13 +96,13 @@ Each row represents one email. Feature names are given exactly as they appear in
 | `html_button_like_count` | Number of buttons or visually button-like anchor elements. | Explicit buttons plus CSS/class/role heuristic on anchors; not browser-rendered. |
 | `html_comment_count` | Number of HTML comment nodes. | Count Comment nodes in body; does not count DOCTYPE. |
 | `html_source_chars` | Length of the HTML source in Unicode code points. | Number of Unicode code points of canonical markup. |
+
+## URL syntax and destination cues
+
+| Field | Definition | Value / interpretation |
+|---|---|---|
 | `url_display_comparable_count` | Number of anchors whose visible text is a comparable web URL. | Count parsed URL occurrences / comparable visible URLs; domain and full URL comparisons kept separate. |
 | `url_display_full_mismatch_count` | Number of comparable anchors where the shown full URL differs from the destination href. | Count parsed URL occurrences / comparable visible URLs; domain and full URL comparisons kept separate. |
-
-## URL structure and content
-
-| Feature | Definition | Values / interpretation |
-|---|---|---|
 | `url_unique_count` | Number of distinct normalized URL strings. | Count parsed URL occurrences / comparable visible URLs; domain and full URL comparisons kept separate. |
 | `url_length_max` | Maximum of length of the URL string across extracted web links. | Unicode code points of href/visible URL, no trailing-punctuation changes to href; max across valid web URL occurrences. |
 | `url_length_mean` | Mean of length of the URL string across extracted web links. | Unicode code points of href/visible URL, no trailing-punctuation changes to href; mean across valid web URL occurrences. |
@@ -128,9 +132,9 @@ Each row represents one email. Feature names are given exactly as they appear in
 | `url_mispositioned_tld_any` | Any-occurrence indicator of top-level-domain cue appearing in an unexpected location across extracted web links. | 1 = condition observed in at least one parsed URL; 0 = not observed when assessable; blank = indeterminate. |
 | `url_scheme_unknown_any` | Any-occurrence indicator of URL with an unknown or unstated scheme across extracted web links. | 1 = condition observed in at least one parsed URL; 0 = not observed when assessable; blank = indeterminate. |
 
-## Thematic lexical counts
+## Thematic lexical signals
 
-| Feature | Definition | Values / interpretation |
+| Field | Definition | Value / interpretation |
 |---|---|---|
 | `lex_urgency_count` | Number of recognized phrase matches related to urgency, deadlines and time pressure. | Non-negative integer; longest non-overlapping phrase matches in subject + visible body. |
 | `lex_threat_loss_count` | Number of recognized phrase matches related to threats, penalties or loss. | Non-negative integer; longest non-overlapping phrase matches in subject + visible body. |
@@ -143,29 +147,25 @@ Each row represents one email. Feature names are given exactly as they appear in
 | `lex_financial_count` | Number of recognized phrase matches related to financial transactions and money. | Non-negative integer; longest non-overlapping phrase matches in subject + visible body. |
 | `lex_action_count` | Number of recognized phrase matches related to explicit action requests. | Non-negative integer; longest non-overlapping phrase matches in subject + visible body. |
 
-## Readability and additional body-text indicators
+## Readability and orthography
 
-| Feature | Definition | Values / interpretation |
+| Field | Definition | Value / interpretation |
 |---|---|---|
 | `flesch_reading_ease` | English Flesch Reading Ease score; larger values conventionally indicate easier text. | English readability score: higher usually means easier text; 206.835 - 1.015*(words/sentences) - 84.6*(syllables/words). |
 | `flesch_kincaid_grade` | English Flesch–Kincaid approximate US grade level. | Approximate US grade level: 0.39*(words/sentences) + 11.8*(syllables/words) - 15.59. |
 | `automated_readability_index` | Automated Readability Index (ARI) grade estimate. | Approximate grade level based on characters per word and words per sentence. |
 | `spelling_unknown_token_count` | Number of word token occurrences not found in the selected English dictionaries. | English CMU or TextBlob dictionary membership; >=3-letter non-allcaps tokens; excludes URLs/email addresses and frozen brand list. |
-| `body_no_vowel_ratio` | Ratio of alphabetic tokens containing no characters from the configured vowel set. | Alphabetic word tokens without a/e/i/o/u/y / alphabetic words; empty: blank. |
-| `special_chars_body` | Count of selected special or non-ASCII characters in visible body text. | Each character matching [.,!?@\:GBP$EUR/-;*%+_] OR non-ASCII counted once; actual ASCII set in code. |
-| `body_account_count` | Whole-word occurrences of account in the body. | Whole-word occurrences of account. |
-| `body_bank_count` | Whole-word occurrences of bank in the body. | Whole-word occurrences of bank. |
 
 ## Lexicon-based sentiment
 
-| Feature | Definition | Values / interpretation |
+| Field | Definition | Value / interpretation |
 |---|---|---|
 | `sentiment_valence` | Lexicon-derived TextBlob sentiment polarity; -1 (negative) to +1 (positive). | TextBlob(text).sentiment.polarity. |
 | `sentiment_subjectivity` | Lexicon-derived TextBlob subjectivity estimate on 0–1 scale. | TextBlob(text).sentiment.subjectivity. |
 
 ## Contextual semantic dimensions
 
-| Feature | Definition | Values / interpretation |
+| Field | Definition | Value / interpretation |
 |---|---|---|
 | `sem_organizational_relevance_final` | Workplace/organization relevance (not just brand presence). | Ordinal rating: 0 = absent; 1 = weak; 2 = moderate; 3 = strong; 4 = very strong. |
 | `sem_routine_workflow_mimicry_final` | Similarity to a routine procedural transaction or work/service task. | Ordinal rating: 0 = absent; 1 = weak; 2 = moderate; 3 = strong; 4 = very strong. |
@@ -182,7 +182,7 @@ Each row represents one email. Feature names are given exactly as they appear in
 
 ## Persuasion cues
 
-| Feature | Definition | Values / interpretation |
+| Field | Definition | Value / interpretation |
 |---|---|---|
 | `sem_pp_authority_final` | An explicit appeal to institutional/official expertise, duty, regulation, or commanding authority; sender brand alone is not enough. | Binary rating: 1 = cue evidenced in the message; 0 = not evidenced. |
 | `sem_pp_commitment_consistency_final` | Invokes a past commitment, previous behavior or established identity to motivate compliance, not just a greeting. | Binary rating: 1 = cue evidenced in the message; 0 = not evidenced. |
@@ -191,12 +191,13 @@ Each row represents one email. Feature names are given exactly as they appear in
 | `sem_pp_scarcity_final` | Explicitly limited availability, quantity, or offer window. A penalty deadline alone is urgency, NOT scarcity. | Binary rating: 1 = cue evidenced in the message; 0 = not evidenced. |
 | `sem_pp_social_proof_final` | Explicitly states that other people/groups adopt, recommend or approve the action; “all customers are eligible” is not proof. | Binary rating: 1 = cue evidenced in the message; 0 = not evidenced. |
 
-## Emotional cues and contextual sentiment
+## Emotional cues and overall tone
 
-| Feature | Definition | Values / interpretation |
+| Field | Definition | Value / interpretation |
 |---|---|---|
 | `sem_et_anger_final` | Textual cues that evoke anger, blame, indignation or accusation (not a prediction of the recipient’s actual emotions). | Binary rating: 1 = cue evidenced in the message; 0 = not evidenced. |
 | `sem_et_fear_final` | Textual cues of threats, account compromise, losses or insecurity (not the recipient’s observed emotional response). | Binary rating: 1 = cue evidenced in the message; 0 = not evidenced. |
 | `sem_et_happiness_final` | Textual cues of joy, pleasant reward, success, benefit or relief. | Binary rating: 1 = cue evidenced in the message; 0 = not evidenced. |
 | `sem_et_surprise_final` | Textual cues of unexpected events, sudden gifts, or unfamiliar logins (can co-occur with fear or happiness). | Binary rating: 1 = cue evidenced in the message; 0 = not evidenced. |
 | `sem_sentiment_final` | Overall valence of the message. | neg = negative; neu = neutral; pos = positive. |
+

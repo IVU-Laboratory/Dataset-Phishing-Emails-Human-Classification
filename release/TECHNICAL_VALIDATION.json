@@ -1,0 +1,91 @@
+{
+  "release_status": "automatic-annotation release candidate; independent human adjudication NOT yet evidenced",
+  "row_count": 36,
+  "field_count": 142,
+  "column_groups": {
+    "Email context and experimental labels": 11,
+    "Annotated message cues": 27,
+    "Text composition, style, and references": 22,
+    "HTML structure and interactive elements": 13,
+    "URL syntax and destination cues": 30,
+    "Thematic lexical signals": 10,
+    "Readability and orthography": 4,
+    "Lexicon-based sentiment": 2,
+    "Contextual semantic dimensions": 12,
+    "Persuasion cues": 6,
+    "Emotional cues and overall tone": 5
+  },
+  "class_counts": {
+    "0": 18,
+    "1": 18
+  },
+  "email_id_unique": true,
+  "reciprocal_paired_stimuli": 24,
+  "reciprocal_pairs": 12,
+  "csv_xlsx_schema_identical": true,
+  "excel_sheet_names": [
+    "EmailFeatures"
+  ],
+  "constant_fields": [
+    "sem_internal_communication_cues_final",
+    "sem_pp_social_proof_final",
+    "sem_et_anger_final"
+  ],
+  "identical_value_pattern_groups": [
+    [
+      "sem_internal_communication_cues_final",
+      "sem_pp_social_proof_final",
+      "sem_et_anger_final"
+    ],
+    [
+      "sem_pp_commitment_consistency_final",
+      "sem_pp_liking_final",
+      "sem_pp_scarcity_final"
+    ]
+  ],
+  "fields_with_missing_values": {
+    "counterpart_email_id": 12,
+    "sender_link_domain_mismatch": 2,
+    "url_length_max": 2,
+    "url_length_mean": 2,
+    "url_hostname_length_max": 2,
+    "url_domain_length_max": 2,
+    "url_path_length_max": 2,
+    "url_domain_token_mean_chars_max": 2,
+    "url_subdomain_count_max": 2,
+    "url_digit_count_max": 2,
+    "url_digit_letter_ratio_max": 2,
+    "url_dash_count_max": 2,
+    "url_underscore_count_max": 2,
+    "url_at_count_max": 2,
+    "url_special_count_max": 2,
+    "url_sensitive_word_count_max": 2,
+    "url_query_component_count_max": 2,
+    "url_entropy_max": 2,
+    "url_special_entropy_max": 2,
+    "url_longest_hostname_word_max": 2,
+    "url_longest_hostname_number_max": 2,
+    "url_is_http_any": 3,
+    "url_is_https_any": 3,
+    "url_is_ip_any": 2,
+    "url_has_domain_dash_any": 2,
+    "url_action_word_present_any": 2,
+    "url_nested_link_present_any": 2,
+    "url_mispositioned_tld_any": 2,
+    "url_scheme_unknown_any": 2
+  },
+  "recorded_semantic_lenses": 3,
+  "recorded_semantic_categories": 23,
+  "recorded_semantic_votes": 2484,
+  "recorded_semantic_unanimous_categories": 808,
+  "recorded_semantic_2_of_3_categories": 20,
+  "recorded_semantic_no_majority_categories": 0,
+  "annotator_independence": "Three repeated readings by one assistant; not three independent annotators",
+  "independent_human_reviewer_labels_supplied": false,
+  "human_kappa": "not computable without paired human ratings",
+  "participant_responses_supplied": false,
+  "participant_join_key": "id on email side; expected email_id or configured equivalent on responses side",
+  "published_csv_sha256": "77c6ca6dd6221ca3b4c04c3d32d9fe6239534de2bd3f0468c2819543f57f0280",
+  "source_html_archive_sha256": "4ece631c9cdf6586c87a74d781e8622717e0d6439f5693697a5812f9e60145f4",
+  "source_csv_sha256": "39454de7f5728ce1455733509674ce09b76bc809b873bea3e1cb951ef2f3edfd"
+}

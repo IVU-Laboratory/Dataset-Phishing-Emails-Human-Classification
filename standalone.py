@@ -1,37 +1,36 @@
-"""Shared CLI for independent category modules: INPUT.csv OUTPUT.csv [--options]."""
-import argparse
+"""Uniform command-line runner for a single feature module (input CSV, output CSV)."""
+import argparse,importlib
 from pathlib import Path
-from core import read_csv,write_csv,Config
-from prepare_sources import resolve_explicit_sources
-ROOT=Path(__file__).resolve().parent
+from core import Config,read_csv,write_csv
+from input_sources import resolve_explicit_sources
+from feature_spec import FAMILIES,MODULES
 
-def main(compute):
-    p=argparse.ArgumentParser(description=f'Independent curated feature stage {compute.__module__}: first input CSV, then output CSV')
+def main(module_name=None):
+    p=argparse.ArgumentParser(description='Add exactly one conceptual feature family to a CSV')
     p.add_argument('input_csv');p.add_argument('output_csv')
-    p.add_argument('--source',choices=['csv','zip'],default='csv')
-    p.add_argument('--html-zip');p.add_argument('--html-dir');p.add_argument('--html-map',default=str(ROOT/'assets/study_html_mapping.csv'))
-    p.add_argument('--semantic-method',choices=['recorded','openai','static','none'],default='none')
-    p.add_argument('--votes-file',default=str(ROOT/'assets/recorded_semantic_votes.json'))
-    p.add_argument('--model',default=None)
-    p.add_argument('--timeout',type=float,default=120)
-    p.add_argument('--retries',type=int,default=2)
-    p.add_argument('--max-characters',type=int,default=30000)
-    p.add_argument('--seed',type=int,default=42)
+    p.add_argument('--source',choices=('csv','zip'),default='csv')
+    source=p.add_mutually_exclusive_group();source.add_argument('--html-zip');source.add_argument('--html-dir')
+    p.add_argument('--html-map',default=str(Path(__file__).resolve().parent/'assets/html_mapping.csv'))
+    p.add_argument('--semantic-method',choices=('none','static','recorded','openai'),default='static')
+    p.add_argument('--votes-file',default=str(Path(__file__).resolve().parent/'assets/semantic_votes.json'))
+    p.add_argument('--model');p.add_argument('--timeout',type=float,default=120)
+    p.add_argument('--retries',type=int,default=2);p.add_argument('--max-characters',type=int,default=30000)
     p.add_argument('--overwrite',action='store_true')
-    args=p.parse_args()
-    if args.source=='zip' and not args.html_dir and not args.html_zip:args.html_zip=str(ROOT/'data/emails.zip')
-    if args.source=='zip' and args.html_dir and args.html_zip:p.error('Use either --html-dir or --html-zip')
-    if args.semantic_method=='openai' and not args.model:p.error('--model is required with OpenAI')
-    if Path(args.input_csv).resolve()==Path(args.output_csv).resolve():p.error('Input/output CSV paths must differ')
-    rows,columns,delimiter=read_csv(args.input_csv)
-    cfg=Config(seed=args.seed,source=args.source,html_zip=args.html_zip,html_dir=args.html_dir,html_map=args.html_map)
-    for field in ['semantic_method','votes_file','model','timeout','retries','max_characters']:
-        setattr(cfg,field,getattr(args,field))
-    if args.source=='zip':resolve_explicit_sources(rows,cfg)
-    values=compute(rows,cfg)
-    if len(values)!=len(rows):raise AssertionError('Stage changed row count')
-    keys=list(values[0]);overlap=set(keys)&set(columns)
-    if overlap:raise ValueError('Stage would overwrite existing CSV columns '+str(sorted(overlap)))
-    for r,v in zip(rows,values,strict=True):r.update(v)
-    write_csv(args.output_csv,rows,columns+keys,delimiter,overwrite=args.overwrite)
-    print('Wrote',args.output_csv,'input columns:',len(columns),'new curated columns:',len(keys),'rows:',len(rows))
+    a=p.parse_args()
+    if not module_name:raise ValueError('Module name required')
+    if a.source=='zip' and not (a.html_zip or a.html_dir):p.error('Provide --html-zip or --html-dir for --source zip')
+    if a.semantic_method=='openai' and not a.model:p.error('An API model is required for --semantic-method openai')
+    if Path(a.input_csv).resolve()==Path(a.output_csv).resolve():p.error('Input and output must differ')
+    rows,columns,delimiter=read_csv(a.input_csv)
+    cfg=Config(source=a.source,html_zip=a.html_zip,html_dir=a.html_dir,html_map=a.html_map,source_mapping_min_similarity=.80)
+    for key in ('semantic_method','votes_file','model','timeout','retries','max_characters'):setattr(cfg,key,getattr(a,key))
+    if a.source=='zip':resolve_explicit_sources(rows,cfg)
+    mod=importlib.import_module(module_name)
+    output=mod.compute(rows,cfg)
+    names=[n for f in FAMILIES if MODULES[f]==module_name for n in FAMILIES[f]]
+    if len(output)!=len(rows) or any(set(x)!=set(names) for x in output):raise ValueError('Invalid feature extraction schema')
+    fieldnames=['id']+[name for name in names if name!='id']
+    if len(fieldnames)!=len(set(fieldnames)):raise ValueError('Duplicate fields in module output')
+    output_rows=[{'id':row.get('id'),**values} for row,values in zip(rows,output,strict=True)]
+    write_csv(a.output_csv,output_rows,fieldnames,';',overwrite=a.overwrite)
+    print(f'{len(rows)} rows; exported {len(fieldnames)-1} category values and email ID from {module_name}')

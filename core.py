@@ -1,6 +1,6 @@
 """Deterministic offline HTML/email utilities. Never fetch URLs or execute HTML/JS."""
 from __future__ import annotations
-import argparse,csv,hashlib,html,ipaddress,json,math,re,unicodedata,warnings
+import csv,hashlib,html,ipaddress,json,math,re,unicodedata,warnings
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -17,50 +17,18 @@ BLOCKS={'p','div','li','ul','ol','table','tr','td','th','h1','h2','h3','h4','h5'
 SKIP={'head','script','style','template','noscript','title'}
 @dataclass
 class Config:
-    seed:int=42
+    source:str='csv'
     html_zip:str|None=None
     html_dir:str|None=None
     html_map:str|None=None
-    source:str='csv'
-    delimiter:str='auto'
-    overwrite:bool=False
-    reference_csv:str|None=None
-    tfidf_state_in:str|None=None
-    tfidf_state_out:str|None=None
-    lexical_saturation:float=3.0
-    sentiment_threshold:float=0.05
-    source_similarity:float=0.85
-    source_margin:float=0.10
-    source_mapping_min_similarity:float=0.80
-    output_dir:str|None=None
-
-
-def parser(description:str)->argparse.ArgumentParser:
-    p=argparse.ArgumentParser(description=description)
-    p.add_argument('input_csv');p.add_argument('output_csv')
-    p.add_argument('--seed',type=int,default=42,help='Recorded for provenance; current algorithms are deterministic.')
-    source=p.add_mutually_exclusive_group();source.add_argument('--html-zip');source.add_argument('--html-dir')
-    p.add_argument('--html-map',help='Explicit CSV with id,html_file; required for --source zip.')
-    p.add_argument('--source',choices=['csv','zip'],default='csv',help='Default: content from CSV; archive used only for auditing.')
-    p.add_argument('--delimiter',choices=['auto',';',',','\t'],default='auto')
-    p.add_argument('--overwrite',action='store_true')
-    p.add_argument('--reference-csv',help='Training/reference corpus used only to fit body TF-IDF (content field).')
-    p.add_argument('--tfidf-state-in',help='Frozen JSON TF-IDF state; never load untrusted pickle files.')
-    p.add_argument('--tfidf-state-out',help='Write fitted TF-IDF state to JSON.')
-    p.add_argument('--lexical-saturation',type=float,default=3.0)
-    p.add_argument('--sentiment-threshold',type=float,default=.05)
-    p.add_argument('--source-similarity',type=float,default=.85)
-    p.add_argument('--source-margin',type=float,default=.10)
-    p.add_argument('--source-mapping-min-similarity',type=float,default=.80)
-    return p
-
-def validate_config(a)->None:
-    if a.lexical_saturation<=0:raise ValueError('lexical-saturation must be > 0')
-    for k in ['sentiment_threshold','source_similarity','source_margin','source_mapping_min_similarity']:
-        if not 0<=getattr(a,k)<=1:raise ValueError(k+' must be in [0,1]')
-    if a.reference_csv and a.tfidf_state_in:raise ValueError('Choose reference-csv OR tfidf-state-in')
-    if a.source=='zip' and not (a.html_map and (a.html_zip or a.html_dir)):
-        raise ValueError('--source zip requires --html-map and --html-zip/--html-dir')
+    seed:int=42
+    source_mapping_min_similarity:float=.80
+    semantic_method:str='none'
+    votes_file:str|None=None
+    model:str|None=None
+    timeout:float=120.0
+    retries:int=2
+    max_characters:int=30000
 
 def read_csv(path,delimiter='auto'):
     with Path(path).open(encoding='utf-8-sig',newline='') as f:
@@ -252,18 +220,3 @@ def normalized_url_key(u,ignore_scheme=False):
     p=u['parsed'];port=u['port'];scheme=u['scheme']
     if (scheme=='https' and port==443) or (scheme=='http' and port==80):port=None
     return (None if ignore_scheme else scheme,u['host'],port,p.path or '/',p.query,p.fragment)
-
-def slug(text):return re.sub('[^a-z0-9]+','_',text.lower()).strip('_')
-
-def run_module(fn,description):
-    p=parser(description);a=p.parse_args();validate_config(a)
-    if Path(a.input_csv).resolve()==Path(a.output_csv).resolve():p.error('Input and output must differ')
-    rows,cols,d=read_csv(a.input_csv,a.delimiter)
-    if a.source=='zip':
-        from prepare_sources import resolve_explicit_sources
-        resolve_explicit_sources(rows,a)
-    values=fn(rows,a);fields=list(values[0]) if values else []
-    if set(fields)&set(cols):raise ValueError('Output columns already exist: '+str(sorted(set(fields)&set(cols))))
-    for r,v in zip(rows,values):r.update(v)
-    write_csv(a.output_csv,rows,cols+fields,d,a.overwrite)
-    print(f'{len(rows)} rows; {len(fields)} new columns -> {a.output_csv}')

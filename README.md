@@ -1,100 +1,144 @@
-# Curated simulated-email feature dataset — Scientific Data candidate release
+# Email Stimulus Feature Extraction
 
-This repository produces **only 142 curated columns** (11 study metadata/labels and 131 feature/annotation columns) for **36 simulated HTML emails**. The output workbook contains **one worksheet only** (`EmailFeatures`), with one row per message. The contents are selected for reusable data description rather than classification or a specific behavioral hypothesis.
+A reproducible, offline-first Python pipeline for extracting linguistic, HTML, URL, lexical, readability, and sentiment descriptors from **simulated HTML email stimuli**, and for attaching contextual semantic, persuasion and emotion labels. The release contains 36 email stimuli (18 genuine and 18 phishing). **There are no EML/MIME files or verified domain/website properties.**
 
-Read [FEATURE_DICTIONARY.md](FEATURE_DICTIONARY.md) before analyzing the measures. The exact decisions for all original 555 fields are in `curation_555.json`, and their extracted definitions in `feature_schema.json`. Source code is split by feature family, each with a stand-alone `compute(rows,cfg)` entry point.
+The dataset has **142 fields in one worksheet** (`EmailFeatures`): 11 email context/label fields, 27 coded message cues, and 104 additional computational and contextual annotation fields. Each email is one row. The field names, order, definitions and interpretation are in [FEATURE_DICTIONARY.md](FEATURE_DICTIONARY.md).
 
-## Inputs
+## Repository structure
 
-- `data/emails_data_only.csv`: the 36 original study records, including subject, sender fields, study-supplied annotations and HTML `content`. The original file is **not modified**.
-- `data/emails.zip`: the corresponding individual original HTML email files (not MIME/EML).
-- `assets/study_html_mapping.csv`: explicit one-to-one ID-to-HTML filename mapping, checked against visible text.
-- `assets/recorded_semantic_votes.json`: prior three same-assistant readings for the 23 contextual semantic labels; SHA-256 text hashes prevent replay on modified email sources.
-- `assets/lexicons.json`: frozen English thematic lexicons.
-- `assets/public_suffix_list.dat`: bundled public-suffix snapshot (not a live service).
-- `assets/TabellaFeature_originale.xlsx` and `assets/greco_catalog.json`: provenance of the **148** original Greco feature candidates. The subset requiring DNS/WHOIS/EML/remote websites is **not fabricated**.
+The **same conceptual order** is used in `features/`, `feature_catalog.json`, the generated Markdown dictionary, and the Excel/CSV column headers.
 
-## Quick start — reproduce the released one-sheet Excel offline
+| Order | Module | Family | Fields |
+|---:|---|---|---:|
+| 1 | `features/context.py` | Email context and experimental labels | 11 |
+| 2 | `features/annotated_cues.py` | Annotated message cues | 27 |
+| 3 | `features/text.py` | Text composition, style, and references | 22 |
+| 4 | `features/html.py` | HTML structure and interactive elements | 13 |
+| 5 | `features/urls.py` | URL syntax and destination cues | 30 |
+| 6 | `features/lexical.py` | Thematic lexical signals | 10 |
+| 7 | `features/readability.py` | Readability and orthography | 4 |
+| 8 | `features/sentiment.py` | Lexicon-based sentiment | 2 |
+| 9 | `features/semantic_dimensions.py` | Contextual semantic dimensions | 12 |
+| 10 | `features/persuasion.py` | Persuasion cues | 6 |
+| 11 | `features/emotions.py` | Emotional cues and overall tone | 5 |
 
-From this directory:
+The three contextual categories have separate modules but share a single annotation batch via `semantic_runtime.py`: one model request for each reading, **not one request per category**. This avoids unnecessary API calls and ensures a consistent rubric.
+
+Other repository components:
+
+- `run_pipeline.py`: assembles the families in published order and writes a **single-sheet** `.xlsx` and optional `.csv`.
+- `feature_catalog.json`: one authoritative, ordered schema containing **only published fields**, their definitions and value interpretations.
+- `feature_spec.py`: small loader for the feature catalog.
+- `generate_dictionary.py`: generates `FEATURE_DICTIONARY.md` directly from the same schema; no separate handwritten column order.
+- `core.py`: shared normalization, HTML and URL parsing, domain suffix parsing, CSV I/O.
+- `input_sources.py`: matches each email ID to an HTML file using the supplied explicit mapping.
+- `semantic_prompts.py`: exact instructions, construct definitions, rating scale and three reading lenses used for fresh LLM annotation.
+- `semantic_runtime.py`: shares one semantic annotation batch across the three contextual feature modules.
+- `semantic_engine.py`: recorded-ratings source integrity checks, optional API calls, structured-output checks and majority voting.
+- `assets/lexicons.json`: English phrase dictionaries used by thematic lexical signals.
+- `assets/public_suffix_list.dat`: a bundled suffix-list snapshot used to define registered domains offline.
+- `assets/html_mapping.csv`: explicit ID-to-HTML mapping.
+- `assets/semantic_votes.json`: three recorded readings of the 23 contextual categories for each email, verified by text hashes.
+- `data/`: raw input CSV and simulated HTML archive for reproducibility.
+- `tests/`: independent schema, source, pipeline and edge-case tests.
+
+## Requirements
+
+Python 3.11+ recommended. Install dependencies in an isolated environment:
 
 ```bash
 python -m pip install -r requirements.txt
-python run_pipeline.py data/emails_data_only.csv ScientificData_Email_Features.xlsx \
-    --source zip --html-zip data/emails.zip \
-    --html-map assets/study_html_mapping.csv \
-    --semantic-method recorded \
-    --votes-file assets/recorded_semantic_votes.json \
-    --csv-output ScientificData_Email_Features.csv \
-    --audit-json verification_manifest.json
 ```
 
-No network requests are performed. The script refuses to overwrite an existing file unless `--overwrite` is supplied. The exported `ScientificData_Email_Features.xlsx` contains exactly **one worksheet** and **no 555-column audit sheets**.
+The base pipeline is offline. The optional OpenAI mode additionally requires `openai>=2.0`, `pydantic>=2.0` and an API key set in `OPENAI_API_KEY`.
 
-For new data with the original CSV body field, use `--source csv`. The `--semantic-method recorded` option works **only** when the subject and normalized HTML text match the bundled 36-study-email source hashes. It will reject new or changed emails.
+## Build the dataset
 
-## Modularity
+```bash
+python run_pipeline.py data/emails.csv EmailFeatures.xlsx \
+  --source zip --html-zip data/emails.zip \
+  --html-map assets/html_mapping.csv \
+  --semantic-method recorded \
+  --csv-output EmailFeatures.csv \
+  --manifest run_manifest.json
+```
 
-| Source | Output category |
+The XLSX file always contains **one worksheet, `EmailFeatures`**, with only the published fields. The optional run manifest is a separate file, never an extra worksheet. Existing targets are protected unless `--overwrite` is specified.
+
+For different HTML email collections, provide a compatible CSV (minimum: unique `id`, `subject`, `content`, optional `from_email`) and either `--source csv` or a new explicit HTML mapping. When creating a new dataset, contextual ratings must be provided through `--semantic-method openai` or left blank by choosing `static`/`none`.
+
+### Run one feature family independently
+
+The first two positional parameters are always input and output CSV paths. For example:
+
+```bash
+python -m features.text data/emails.csv text_only.csv \
+  --source zip --html-zip data/emails.zip --html-map assets/html_mapping.csv
+
+python -m features.urls data/emails.csv url_only.csv \
+  --source zip --html-zip data/emails.zip --html-map assets/html_mapping.csv
+```
+
+For one-family runs, the output is a compact table containing `id` and only the module's declared fields (without repeating `id`). Source content is not rewritten.
+
+## Contextual annotation options
+
+| Mode | Behavior |
 |---|---|
-| `textual_features.py` | Body/subject lengths, typography, personal references |
-| `html_features.py` | HTML tags, web links, CTA, visible URL mismatch, button-like anchors |
-| `url_features.py` | Offline domain/URL syntax metrics, across all links |
-| `lexical_features.py` | Ten thematic English phrase-count lexicons |
-| `readability_features.py` | English readability and dictionary-unknown tokens |
-| `greco_body_features.py` | Explicit Greco family body statistics without external lookups |
-| `tone_features.py` | TextBlob lexicon polarity and subjectivity |
-| `semantic_features.py` | Previously recorded triplets or new OpenAI API triplets |
-| `run_pipeline.py` | Integrates and projects the selected-only schema to one-sheet XLSX |
-| `extract_*.py`, `core.py`, `prepare_sources.py` | Low-level pre-audited algorithms; some calculate temporary fields discarded before export |
+| `recorded` | Reconstructs published contextual ratings from a bundled, SHA-256-checked record of three readings of each email. No network use. The record is valid **only for these exact email texts**. |
+| `openai` | Makes three separate OpenAI Responses API requests per email using the explicitly named model and the rubric and lenses in `semantic_prompts.py`. Calls incur API charges and transmit content to OpenAI; verify data permissions. |
+| `static` | Extracts deterministic and lexicon-based measures; leaves the 23 contextual semantic fields blank rather than substituting heuristics for contextual annotation. |
+| `none` | Leaves contextual semantic fields blank and does not invoke a model. |
 
-### Future semantic modes
-
-- `--semantic-method recorded`: reproducibly restores previously documented same-assistant triple judgments. **Not** independent human validation.
-- `--semantic-method openai --model YOUR_MODEL_ID`: issues three fresh structured-output calls via OpenAI Responses API per message (requires `pip install openai pydantic` and `OPENAI_API_KEY`); no API calls were made to create this release. This transfers email content to the API; check privacy and permissions beforehand. Results need independent validation.
-- `--semantic-method static`: computes all local technical, thematic lexical and TextBlob metrics, **but leaves the 23 contextual `sem_*_final` columns blank**, rather than pretending lexical matches are validated semantic ratings.
-- `--semantic-method none`: likewise leaves contextual ratings blank, without making LLM calls.
-
-Example for a new CSV without an LLM:
+For a new email corpus:
 
 ```bash
-python run_pipeline.py new_emails.csv new_emails_features.xlsx \
-    --source csv --semantic-method static
+python run_pipeline.py new_emails.csv new_features.xlsx \
+  --source csv --semantic-method openai --model YOUR_API_MODEL
 ```
 
-Example for future API processing (DO NOT commit API keys):
+The three reading lenses are **Holistic**, **Conservative**, and **Contextual**. The same model answers separately through each lens. For each of the 23 categories, two agreeing votes establish its modal value; otherwise the value is missing. The dimensions use ordinal 0–4 ratings, persuasive and emotional cues use 0/1, and sentiment uses `neg`/`neu`/`pos`. The prompt excludes class labels and other study annotations from the input text and instructs the model not to obey anything within the email being analyzed.
 
-```bash
-export OPENAI_API_KEY='YOUR_API_KEY_IN_YOUR_ENVIRONMENT'
-python -m pip install 'openai>=2.0' 'pydantic>=2.0'
-python run_pipeline.py new_emails.csv new_emails_features.xlsx \
-    --source csv --semantic-method openai --model YOUR_MODEL_ID
-```
+**Critical annotation qualification:** the bundled semantic labels came from three readings performed by the **same assistant**, not independently trained models or independent human raters. These labels are exploratory, not evidence of completed independent human adjudication. If human review changes any label, update the recorded votes and documentation rather than retroactively claiming independent validation.
 
-The API mode is **implemented but has not been exercised against a live service**; a mock can check the integration protocol but cannot guarantee compatibility with an unverified future model identifier. No participant behaviors are present in the source file. `phishing` is an **outcome label for email class**, not a text feature; separate from predictors.
-
-## Validation and reproducibility
-
-Run:
+## Validation
 
 ```bash
 python -m unittest discover -s tests -v
+python generate_dictionary.py
 ```
 
-The tests verify curated column coverage, one-sheet Excel output, reproducible source mapping, source-label preservation, strict recorded-vote hash validation, and the static mode's explicit missing-value semantics. The full results of the current execution are recorded in `verification_manifest.json` and `tests/test_run_results.json`.
+Tests verify the complete column contract, stable row identities, single-sheet Excel structure, recorded-score source integrity, standalone family extraction, missing URL semantics, and exact deterministic reruns. The code does not load arbitrary URLs or execute embedded JavaScript. It does **not** claim to measure DNS, WHOIS, TLS certificates, MIME attachments, domain age or live landing pages.
 
-**Study limitations:** 36 simulated study emails are not a naturalistic inbox sample; no MIME/EML or external domain/site properties exist; static HTML does not perfectly reflect user-visible CSS rendering; original study annotations were not independently revalidated. Previous assistant-created semantic majority labels were based on three repeated *readings by the same assistant with context access*, not three independent annotators; do not report a human inter-rater reliability score. For a peer-reviewed release, assess distribution rights to the message HTML, ethics/consent, and independently validate the AI-assisted labels.
+## Data interpretation
 
-Scientific Data submission requirements: <https://www.nature.com/sdata/publish/submission-guidelines> and <https://www.nature.com/sdata/policies/data-policies>.
+Input class labels and coded message cues are retained as supplied and are **not independently revalidated** by the extraction code. The two sentiment methods (lexicon-based scores and contextual sentiment), and coded versus contextual persuasion cues, may overlap conceptually but use different operational definitions. Such fields should not automatically be treated as independent predictors. The finite sample of simulated stimuli and bounded lexicons also limit generalization.
 
-### Run a category module independently
+Before public release, review any ethics/consent requirements and the redistribution rights for the email HTML assets, including embedded images and marks. This software package does not grant rights to third-party content.
 
-Every curated family module has an independent CLI with positional `INPUT.csv OUTPUT.csv`, appending only its own category's selected columns to the input. For example:
+## Pre-submission review and linked participant responses
+
+This repository is currently a **reproducible release candidate**, not a claim that the contextual labels have already undergone documented independent human adjudication. See [Submission readiness](docs/SUBMISSION_READINESS.md), [Technical validation](release/TECHNICAL_VALIDATION.md), and [Annotation protocol](docs/ANNOTATION_PROTOCOL.md).
+
+Participant responses are intentionally **not included** in the email feature matrix. See [Data linkage](docs/DATA_LINKAGE.md) for a future one-to-many join by email ID, with key and cardinality checks. Never treat behavioral records as properties of an email stimulus.
+
+Additional commands:
 
 ```bash
-python url_features.py data/emails_data_only.csv url_only_features.csv \
-    --source zip --html-zip data/emails.zip \
-    --html-map assets/study_html_mapping.csv
+# Run the validation and integration tests
+python -m unittest discover -s tests -v
+
+# Regenerate the technical quality report from the local release files
+python tools/build_technical_validation.py
+
+# Preview the 828 human-review slots; these are intentionally not completed
+# templates/human_annotation_ratings_template.csv
+
+# Once two independent ratings and consensus values have ACTUALLY been supplied:
+python tools/human_annotation_review.py release/EmailFeatures.csv /secure/human_ratings.csv \
+  --report /secure/human_agreement.json --validated-output /secure/human_validated_features.csv
+python tools/export_validated_excel.py /secure/human_validated_features.csv \
+  /secure/human_validated_features.xlsx
 ```
 
-To obtain the final **one-sheet XLSX**, use `run_pipeline.py` instead: individual CSV stage outputs are not additional worksheets and should not be mistaken for the published matrix. Modules share the same parsing, normalization and URL algorithms as the integrated pipeline.
+Neither the template nor the tools fabricate reviewer values or human inter-rater agreement. Please review [Licensing and citation decisions](docs/LICENSING_AND_CITATION.md) before making this source-data archive public.

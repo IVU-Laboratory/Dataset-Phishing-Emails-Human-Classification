@@ -1,6 +1,11 @@
-"""Versioned, manually curated feature-name schema. The master list is feature_groups.json."""
+"""Authoritative ordered schema for the published email-feature table."""
 import json
 from pathlib import Path
-GROUPS=json.loads((Path(__file__).parent/'feature_groups.json').read_text(encoding='utf-8'))
-NAMES=[c for items in GROUPS.values() for c in items]
-assert len(NAMES)==len(set(NAMES))
+ENTRIES=json.loads((Path(__file__).resolve().parent/'feature_catalog.json').read_text('utf-8'))
+COLUMNS=[f['name'] for f in ENTRIES]
+FAMILIES={}
+MODULES={}
+for f in ENTRIES:
+    FAMILIES.setdefault(f['family'],[]).append(f['name'])
+    MODULES[f['family']]=f['module']
+assert len(COLUMNS)==len(set(COLUMNS))

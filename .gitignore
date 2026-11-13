@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.DS_Store
+run_manifest.json
+EmailFeatures.xlsx
+EmailFeatures.csv
+*.tmp
+
+# Human response data and potentially identifying joined tables
+participant_responses*.csv
+analysis_join*.csv
+human_ratings*.csv
+human_validated_features*.csv
+*.env
+.env
