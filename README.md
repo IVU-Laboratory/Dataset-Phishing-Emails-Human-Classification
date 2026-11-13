@@ -2,7 +2,7 @@
 
 A reproducible, offline-first Python pipeline for extracting linguistic, HTML, URL, lexical, readability, and sentiment descriptors from **simulated HTML email stimuli**, and for attaching contextual semantic, persuasion and emotion labels. The release contains 36 email stimuli (18 genuine and 18 phishing). **There are no EML/MIME files or verified domain/website properties.**
 
-The dataset has **142 fields in one worksheet** (`EmailFeatures`): 11 email context/label fields, 27 coded message cues, and 104 additional computational and contextual annotation fields. Each email is one row. The field names, order, definitions and interpretation are in [FEATURE_DICTIONARY.md](docs/FEATURE_DICTIONARY.md).
+The dataset has **142 fields in one semicolon-delimited UTF-8 CSV file** (`EmailFeatures.csv`): 11 email context/label fields, 27 coded message cues, and 104 additional computational and contextual annotation fields. Each email is one row. The field names, order, definitions and interpretation are in [FEATURE_DICTIONARY.md](docs/FEATURE_DICTIONARY.md).
 
 ## Repository structure
 
@@ -10,7 +10,7 @@ The dataset has **142 fields in one worksheet** (`EmailFeatures`): 11 email cont
 ├── data
 │   ├── raw/            <- Original, immutable input (emails.csv, emails.zip). Tracked by DVC.
 │   ├── external/       <- Third-party and recorded resources (public suffix list, HTML mapping, recorded semantic votes). Tracked by DVC.
-│   └── processed/      <- Final feature matrix (EmailFeatures.csv / .xlsx). Output of the DVC pipeline.
+│   └── processed/      <- Final feature matrix (EmailFeatures.csv). Output of the DVC pipeline.
 ├── docs                <- Feature dictionary, annotation protocol, data linkage, licensing and submission notes
 ├── references          <- Templates, e.g. the human annotation grid
 ├── reports             <- Technical validation and release status
@@ -18,7 +18,7 @@ The dataset has **142 fields in one worksheet** (`EmailFeatures`): 11 email cont
 │   ├── features/       <- One module per feature family
 │   ├── resources/      <- feature_catalog.json and lexicons.json
 │   ├── tools/          <- Validation and human-review utilities
-│   ├── pipeline.py     <- Assembles the families and writes the CSV/XLSX
+│   ├── pipeline.py     <- Assembles the families and writes the CSV
 │   ├── dictionary.py   <- Generates docs/FEATURE_DICTIONARY.md from the catalog
 │   └── paths.py        <- Canonical project paths
 ├── tests               <- Unit and integration tests
@@ -28,7 +28,7 @@ The dataset has **142 fields in one worksheet** (`EmailFeatures`): 11 email cont
 └── Makefile            <- Common commands
 ```
 
-The **same conceptual order** is used in `src/email_features/features/`, `resources/feature_catalog.json`, the generated Markdown dictionary, and the Excel/CSV column headers.
+The **same conceptual order** is used in `src/email_features/features/`, `resources/feature_catalog.json`, the generated Markdown dictionary, and the CSV column headers.
 
 | Order | Module | Family | Fields |
 |---:|---|---|---:|
@@ -48,7 +48,7 @@ The three contextual categories have separate modules but share a single annotat
 
 Other components (all under `src/email_features/`):
 
-- `pipeline.py`: assembles the families in published order and writes a **single-sheet** `.xlsx` and optional `.csv`.
+- `pipeline.py`: assembles the families in published order and writes a single semicolon-delimited UTF-8 `.csv`.
 - `resources/feature_catalog.json`: one authoritative, ordered schema containing **only published fields**, their definitions and value interpretations.
 - `feature_spec.py`: small loader for the feature catalog.
 - `core.py`: shared normalization, HTML and URL parsing, domain suffix parsing, CSV I/O.
@@ -86,20 +86,19 @@ uv run dvc push    # upload data to the remote
 uv run dvc repro
 ```
 
-This runs three stages defined in `dvc.yaml`: `extract` (raw data to `data/processed/EmailFeatures.{csv,xlsx}`), `dictionary` (`docs/FEATURE_DICTIONARY.md`) and `validation` (`reports/TECHNICAL_VALIDATION.{json,md}`). Parameters (`source`, `semantic_method`, `seed`, `model`, and API settings) live in `params.yaml`; re-run `uv run dvc repro` after changing them, or use `uv run dvc params diff` to inspect changes.
+This runs three stages defined in `dvc.yaml`: `extract` (raw data to `data/processed/EmailFeatures.csv`), `dictionary` (`docs/FEATURE_DICTIONARY.md`) and `validation` (`reports/TECHNICAL_VALIDATION.{json,md}`). Parameters (`source`, `semantic_method`, `seed`, `model`, and API settings) live in `params.yaml`; re-run `uv run dvc repro` after changing them, or use `uv run dvc params diff` to inspect changes.
 
 The extraction step can also be run directly:
 
 ```bash
-uv run email-features data/raw/emails.csv data/processed/EmailFeatures.xlsx \
+uv run email-features data/raw/emails.csv data/processed/EmailFeatures.csv \
   --source zip --html-zip data/raw/emails.zip \
   --html-map data/external/html_mapping.csv \
   --semantic-method recorded \
-  --csv-output data/processed/EmailFeatures.csv \
   --manifest run_manifest.json
 ```
 
-The XLSX file always contains **one worksheet, `EmailFeatures`**, with only the published fields. The optional run manifest is a separate file, never an extra worksheet. Existing targets are protected unless `--overwrite` is specified.
+The output is a plain-text CSV: semicolon-delimited, UTF-8 with a byte-order mark, one row per email, only the published fields in catalog order. Blank cells mean missing, inapplicable or undefined values, not zero. The optional run manifest is a separate JSON file. Existing targets are protected unless `--overwrite` is specified.
 
 For different HTML email collections, provide a compatible CSV (minimum: unique `id`, `subject`, `content`, optional `from_email`) and either `--source csv` or a new explicit HTML mapping. When creating a new dataset, contextual ratings must be provided through `--semantic-method openai` or left blank by choosing `static`/`none`.
 
@@ -129,7 +128,7 @@ For one-family runs, the output is a compact table containing `id` and only the 
 For a new email corpus:
 
 ```bash
-uv run email-features new_emails.csv new_features.xlsx \
+uv run email-features new_emails.csv new_features.csv \
   --source csv --semantic-method openai --model YOUR_API_MODEL
 ```
 
@@ -144,7 +143,7 @@ uv run python -m unittest discover -s tests -v
 uv run python -m email_features.dictionary
 ```
 
-Tests verify the complete column contract, stable row identities, single-sheet Excel structure, recorded-score source integrity, standalone family extraction, missing URL semantics, and exact deterministic reruns. The code does not load arbitrary URLs or execute embedded JavaScript. It does **not** claim to measure DNS, WHOIS, TLS certificates, MIME attachments, domain age or live landing pages.
+Tests verify the complete column contract, stable row identities, CSV schema and reference hash, recorded-score source integrity, standalone family extraction, missing URL semantics, and exact deterministic reruns. The code does not load arbitrary URLs or execute embedded JavaScript. It does **not** claim to measure DNS, WHOIS, TLS certificates, MIME attachments, domain age or live landing pages.
 
 ## Data interpretation
 
@@ -173,8 +172,6 @@ uv run python -m email_features.tools.build_technical_validation
 # Once two independent ratings and consensus values have ACTUALLY been supplied:
 uv run python -m email_features.tools.human_annotation_review data/processed/EmailFeatures.csv /secure/human_ratings.csv \
   --report /secure/human_agreement.json --validated-output /secure/human_validated_features.csv
-uv run python -m email_features.tools.export_validated_excel /secure/human_validated_features.csv \
-  /secure/human_validated_features.xlsx
 ```
 
 Neither the template nor the tools fabricate reviewer values or human inter-rater agreement. Please review [Licensing and citation decisions](docs/LICENSING_AND_CITATION.md) before making this source-data archive public.

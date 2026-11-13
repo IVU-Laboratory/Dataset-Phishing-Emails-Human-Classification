@@ -2,7 +2,6 @@ schema: '2.0'
 stages:
   extract:
     cmd: python -m email_features.pipeline data/raw/emails.csv 
-      data/processed/EmailFeatures.xlsx --csv-output 
       data/processed/EmailFeatures.csv --source zip --html-zip 
       data/raw/emails.zip --html-map data/external/html_mapping.csv --votes-file
       data/external/semantic_votes.json --semantic-method recorded --seed 42 
@@ -30,9 +29,9 @@ stages:
       size: 501189
     - path: src/email_features
       hash: md5
-      md5: a3282a47ced0ad94e314b700e46284d8.dir
-      size: 133171
-      nfiles: 30
+      md5: fb4eda33af4456b1ad5a98f5790bf8eb.dir
+      size: 128032
+      nfiles: 29
     params:
       params.yaml:
         extract:
@@ -48,10 +47,6 @@ stages:
       hash: md5
       md5: ec026cea1bc24ac640e2ab31d75a049c
       size: 22909
-    - path: data/processed/EmailFeatures.xlsx
-      hash: md5
-      md5: 476aa69fc6e27660e2b2e76fec5de2db
-      size: 32516
   dictionary:
     cmd: python -m email_features.dictionary
     deps:
@@ -83,10 +78,6 @@ stages:
       hash: md5
       md5: ec026cea1bc24ac640e2ab31d75a049c
       size: 22909
-    - path: data/processed/EmailFeatures.xlsx
-      hash: md5
-      md5: 476aa69fc6e27660e2b2e76fec5de2db
-      size: 32516
     - path: data/raw/emails.csv
       hash: md5
       md5: 7003244b75b4d5a098434c63cf8b4ded
@@ -109,14 +100,14 @@ stages:
       size: 4348
     - path: src/email_features/tools/build_technical_validation.py
       hash: md5
-      md5: 496386f5c1aff277d4923e27af972af9
-      size: 7126
+      md5: e877148087401acc309d8ae114d92278
+      size: 6722
     outs:
     - path: reports/TECHNICAL_VALIDATION.json
       hash: md5
-      md5: 4c83d36f7484d1b2ef6d0d2cbc92569f
-      size: 3172
+      md5: 5cea81bae510281695f409d661e559db
+      size: 3123
     - path: reports/TECHNICAL_VALIDATION.md
       hash: md5
-      md5: 43eedac7cd742f8fd08c2313cee54936
-      size: 3038
+      md5: fa6daa46b47d1572b5cfcf2903b6e0b3
+      size: 3044

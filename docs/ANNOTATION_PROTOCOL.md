@@ -16,7 +16,7 @@ The planned protocol requires two human evaluators to inspect all 23 annotations
 
 A verbal report of **eight discrepancies** is not enough to compute Cohen's kappa or verify the final consensus values. Reviewer-specific data and adjudications have not been included in this release. Therefore the current `data/processed/EmailFeatures.*` files retain the majority labels of the *automatic* readings and **must not** be described as a completed human-validated dataset.
 
-The 828-row template `references/human_annotation_ratings_template.csv` contains the model's proposed labels and **empty** reviewer/consensus fields. Its blank fields are intentional; do not fabricate entries. Use `email_features.tools.human_annotation_review` to validate the review grid, compute per-category agreement, and create a new CSV only when every human value is available. The validated Excel can then be created by `email_features.tools.export_validated_excel` without changing any non-semantic features.
+The 828-row template `references/human_annotation_ratings_template.csv` contains the model's proposed labels and **empty** reviewer/consensus fields. Its blank fields are intentional; do not fabricate entries. Use `email_features.tools.human_annotation_review` to validate the review grid, compute per-category agreement, and create a new validated CSV (`--validated-output`) only when every human value is available. Non-semantic features are never changed.
 
 ## Distinctions important for reuse
 

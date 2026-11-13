@@ -5,7 +5,6 @@
   "dataset": "EmailFeatures",
   "email_stimuli": 36,
   "columns": 142,
-  "excel_worksheets": 1,
   "semantic_labels": "three recorded readings by one assistant, majority-aggregated",
   "human_review_status": "independent reviewer judgments and adjudicated labels not supplied; pending",
   "participant_data_status": "separate CSV not supplied and not merged",

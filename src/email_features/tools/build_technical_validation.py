@@ -11,16 +11,11 @@ def main():
     csvfile=DATA_PROCESSED/'EmailFeatures.csv'
     with csvfile.open(encoding='utf-8-sig',newline='') as handle:
         reader=csv.DictReader(handle,delimiter=';');fields=reader.fieldnames;rows=list(reader)
-    from openpyxl import load_workbook
-    x=load_workbook(DATA_PROCESSED/'EmailFeatures.xlsx',read_only=True,data_only=True)
-    sheets=x.sheetnames;ws=x.active; shape=[ws.max_row-1,ws.max_column]
-    excel_fields=[c.value for c in next(ws.iter_rows(min_row=1,max_row=1))]
-    x.close()
     ids=[r['id'] for r in rows]
     from email_features.feature_spec import COLUMNS,FAMILIES
-    if fields!=COLUMNS or excel_fields!=fields or sheets!=['EmailFeatures']:
-        raise ValueError('Feature catalog, CSV, and XLSX are not aligned')
-    if shape != [len(rows),len(fields)] or len(set(ids))!=len(ids):
+    if fields!=COLUMNS:
+        raise ValueError('Feature catalog and CSV are not aligned')
+    if len(set(ids))!=len(ids):
         raise ValueError('Missing or duplicate email rows')
     zeros=[x for x in fields if len(set(r[x] for r in rows))==1]
     missing={f:sum(r[f].strip() in ('','NULL','null','NaN') for r in rows) for f in fields}
@@ -53,7 +48,7 @@ def main():
         'class_counts':dict(Counter(r['phishing'] for r in rows)),
         'email_id_unique':len(set(ids))==len(ids),'reciprocal_paired_stimuli':len(pairs),
         'reciprocal_pairs':len(pairs)//2,
-        'csv_xlsx_schema_identical':True,'excel_sheet_names':sheets,
+        'csv_schema_matches_catalog':True,
         'constant_fields':zeros,
         'identical_value_pattern_groups':duplicates,
         'fields_with_missing_values':{n:v for n,v in missing.items() if v>0},
@@ -76,9 +71,9 @@ def main():
         '# Technical validation report', '',
         'This document reports only checks supported by the distributed files and code.', '',
         f'- **Stimuli:** {len(rows)} HTML emails ({stats["class_counts"].get("0",0)} genuine; {stats["class_counts"].get("1",0)} phishing).',
-        f'- **Feature matrix:** {len(rows)} rows, {len(fields)} columns, one Excel worksheet.',
+        f'- **Feature matrix:** {len(rows)} rows, {len(fields)} columns (semicolon-delimited UTF-8 CSV).',
         f'- **Email identifiers:** unique; {len(pairs)//2} reciprocal counterpart pairs.',
-        '- **Schema:** CSV/XLSX headers match the machine-readable feature catalog exactly.',
+        '- **Schema:** CSV headers match the machine-readable feature catalog exactly.',
         f'- **Constant columns in this sample:** {len(zeros)}: '+(', '.join('`'+a+'`' for a in zeros) or 'none')+'.',
         f'- **Identical value-pattern groups in this sample:** {len(duplicates)}. This is not evidence of conceptual equivalence.',
         f'- **Recorded contextual judgments:** {stats["recorded_semantic_votes"]} individual votes; {unanimity} unanimous final categories, {majority} two-of-three, {no_majority} without a majority.',

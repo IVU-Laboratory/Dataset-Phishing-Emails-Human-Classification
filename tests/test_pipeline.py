@@ -3,7 +3,6 @@ import csv,hashlib,importlib,json,subprocess,sys,tempfile,unittest
 from pathlib import Path
 from unittest.mock import patch
 from types import SimpleNamespace
-from openpyxl import load_workbook
 
 ROOT=Path(__file__).resolve().parents[1]
 from email_features.core import Config,read_csv
@@ -42,18 +41,17 @@ class EmailFeatureTests(unittest.TestCase):
                 self.assertEqual(len(values),36)
                 self.assertTrue(all(set(v)==set(names) for v in values))
 
-    def test_single_sheet_and_reference_hash(self):
+    def test_csv_schema_and_reference_hash(self):
         with tempfile.TemporaryDirectory() as tmp:
-            xlsx=Path(tmp)/'feature_matrix.xlsx';csvfile=Path(tmp)/'feature_matrix.csv'
-            main([str(ROOT/'data/raw/emails.csv'),str(xlsx),
+            csvfile=Path(tmp)/'feature_matrix.csv'
+            main([str(ROOT/'data/raw/emails.csv'),str(csvfile),
                 '--source','zip','--html-zip',str(ROOT/'data/raw/emails.zip'),
                 '--html-map',str(ROOT/'data/external/html_mapping.csv'),
-                '--semantic-method','recorded','--csv-output',str(csvfile)])
-            x=load_workbook(xlsx,read_only=True,data_only=True)
-            self.assertEqual(x.sheetnames,['EmailFeatures'])
-            self.assertEqual((x.active.max_row,x.active.max_column),(37,142))
-            self.assertEqual([cell.value for cell in next(x.active.iter_rows(max_row=1))],COLUMNS)
-            x.close()
+                '--semantic-method','recorded'])
+            with csvfile.open(encoding='utf-8-sig',newline='') as f:
+                reader=csv.DictReader(f,delimiter=';')
+                self.assertEqual(reader.fieldnames,COLUMNS)
+                self.assertEqual(len(list(reader)),36)
             expected=(ROOT/'tests/fixtures/expected_csv_sha256.txt').read_text().strip()
             self.assertEqual(hashlib.sha256(csvfile.read_bytes()).hexdigest(),expected)
 
@@ -71,17 +69,16 @@ class EmailFeatureTests(unittest.TestCase):
 
     def test_no_links_have_missing_url_lengths(self):
         with tempfile.TemporaryDirectory() as tmp:
-            inp=Path(tmp)/'a.csv';out=Path(tmp)/'a.xlsx'
+            inp=Path(tmp)/'a.csv';out=Path(tmp)/'out.csv'
             with inp.open('w',encoding='utf-8',newline='') as f:
                 w=csv.DictWriter(f,fieldnames=['id','subject','content','from_email'],delimiter=';')
                 w.writeheader();w.writerow({'id':'new-1','subject':'Hello','content':'<html><body>Hi there.</body></html>','from_email':'a@example.test'})
             main([str(inp),str(out),'--source','csv','--semantic-method','static'])
-            workbook=load_workbook(out,read_only=True,data_only=True)
-            data=next(workbook.active.iter_rows(min_row=2,values_only=True))
-            self.assertEqual(data[COLUMNS.index('link_count')],0)
-            self.assertIsNone(data[COLUMNS.index('url_length_max')])
-            self.assertIsNone(data[COLUMNS.index('sem_urgency_final')])
-            workbook.close()
+            with out.open(encoding='utf-8-sig',newline='') as f:
+                data=next(csv.DictReader(f,delimiter=';'))
+            self.assertEqual(data['link_count'],'0')
+            self.assertEqual(data['url_length_max'],'')
+            self.assertEqual(data['sem_urgency_final'],'')
 
     def test_modified_email_refuses_recorded_annotations(self):
         rows=[r.copy() for r in self.rows]

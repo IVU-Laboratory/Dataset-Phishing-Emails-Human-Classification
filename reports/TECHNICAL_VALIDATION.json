@@ -22,10 +22,7 @@
   "email_id_unique": true,
   "reciprocal_paired_stimuli": 24,
   "reciprocal_pairs": 12,
-  "csv_xlsx_schema_identical": true,
-  "excel_sheet_names": [
-    "EmailFeatures"
-  ],
+  "csv_schema_matches_catalog": true,
   "constant_fields": [
     "sem_internal_communication_cues_final",
     "sem_pp_social_proof_final",

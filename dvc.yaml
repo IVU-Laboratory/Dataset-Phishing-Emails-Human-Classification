@@ -2,8 +2,7 @@ stages:
   extract:
     cmd: >-
       python -m email_features.pipeline
-      data/raw/emails.csv data/processed/EmailFeatures.xlsx
-      --csv-output data/processed/EmailFeatures.csv
+      data/raw/emails.csv data/processed/EmailFeatures.csv
       --source ${extract.source}
       --html-zip data/raw/emails.zip
       --html-map data/external/html_mapping.csv
@@ -26,7 +25,6 @@ stages:
       - extract
     outs:
       - data/processed/EmailFeatures.csv
-      - data/processed/EmailFeatures.xlsx
 
   dictionary:
     cmd: python -m email_features.dictionary
@@ -42,7 +40,6 @@ stages:
     cmd: python -m email_features.tools.build_technical_validation
     deps:
       - data/processed/EmailFeatures.csv
-      - data/processed/EmailFeatures.xlsx
       - data/raw/emails.csv
       - data/raw/emails.zip
       - data/external/semantic_votes.json
