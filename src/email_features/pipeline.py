@@ -46,6 +46,22 @@ def export_csv(data,path):
         for row in data:
             w.writerow({k:round(v,8) if isinstance(v,float) else ('' if v is None else v) for k,v in row.items()})
 
+def merge_family(output,rows,results,path):
+    """Validate one family's results and merge them into the per-row output."""
+    if len(results)!=len(rows):raise AssertionError('Module changed row count: '+path)
+    declared=[field for f in FAMILIES if MODULES[f]==path for field in FAMILIES[f]]
+    for i,values in enumerate(results):
+        if set(values)!=set(declared):raise AssertionError(f'Unexpected fields from {path}: {set(values)^set(declared)}')
+        if set(values)&set(output[i]):raise AssertionError('Feature overlap: '+path)
+        output[i].update(values)
+    return declared
+
+def check_complete(output):
+    for i,row in enumerate(output):
+        if set(row)!=set(COLUMNS):raise AssertionError('Missing fields: '+str(set(row)^set(COLUMNS)))
+        for key,value in row.items():
+            if isinstance(value,float) and not math.isfinite(value):raise ValueError(f'Non-finite {key} at row {i}')
+
 def extract(rows,cfg):
     output=[{} for _ in rows]
     processed=set()
@@ -55,17 +71,9 @@ def extract(rows,cfg):
         processed.add(path)
         mod=importlib.import_module(path)
         results=mod.compute(rows,cfg)
-        if len(results)!=len(rows):raise AssertionError('Module changed row count: '+path)
-        declared=[field for f in FAMILIES if MODULES[f]==path for field in FAMILIES[f]]
-        for i,values in enumerate(results):
-            if set(values)!=set(declared):raise AssertionError(f'Unexpected fields from {path}: {set(values)^set(declared)}')
-            if set(values)&set(output[i]):raise AssertionError('Feature overlap: '+path)
-            output[i].update(values)
+        declared=merge_family(output,rows,results,path)
         print(f'{family} ({path}): {len(declared)} columns',flush=True)
-    for i,row in enumerate(output):
-        if set(row)!=set(COLUMNS):raise AssertionError('Missing fields: '+str(set(row)^set(COLUMNS)))
-        for key,value in row.items():
-            if isinstance(value,float) and not math.isfinite(value):raise ValueError(f'Non-finite {key} at row {i}')
+    check_complete(output)
     return output
 
 def main(argv=None):

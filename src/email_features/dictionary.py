@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Render the feature dictionary from the ordered, source-neutral feature catalog."""
+from pathlib import Path
 from email_features.paths import DOCS
 from email_features.feature_spec import ENTRIES,FAMILIES,MODULES
 
@@ -16,6 +17,7 @@ def render():
     return '\n'.join(lines)+'\n'
 
 if __name__=='__main__':
-    dest=DOCS/'FEATURE_DICTIONARY.md'
+    import sys
+    dest=Path(sys.argv[1]) if len(sys.argv)>1 else DOCS/'FEATURE_DICTIONARY.md'
     dest.write_text(render(),encoding='utf-8')
     print(dest)

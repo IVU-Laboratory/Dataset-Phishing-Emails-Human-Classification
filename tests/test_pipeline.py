@@ -55,6 +55,36 @@ class EmailFeatureTests(unittest.TestCase):
             expected=(ROOT/'tests/fixtures/expected_csv_sha256.txt').read_text().strip()
             self.assertEqual(hashlib.sha256(csvfile.read_bytes()).hexdigest(),expected)
 
+    def test_staged_pipeline_reproduces_reference_csv(self):
+        from email_features.stages import prepare,annotate,family,assemble
+        from email_features.stages.interim import read_json
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp=Path(tmp);emails=tmp/'emails.json';labels=tmp/'labels.json';feats=tmp/'features'
+            prepare.main([str(ROOT/'data/raw/emails.csv'),str(emails),'--source','zip',
+                '--html-zip',str(ROOT/'data/raw/emails.zip'),
+                '--html-map',str(ROOT/'data/external/html_mapping.csv')])
+            annotate.main([str(emails),str(labels),'--method','recorded',
+                '--votes-file',str(ROOT/'data/external/semantic_votes.json')])
+            for name in family.module_names():
+                extra=['--semantic-labels',str(labels)] if name in family.SEMANTIC else []
+                family.main([name,str(emails),str(feats/(name+'.json')),*extra])
+            # Interim files are lossless: what is stored equals what was computed in memory.
+            self.assertEqual(read_json(emails)['rows'],self.rows)
+            direct=extract(self.rows,Config(semantic_method='recorded',
+                votes_file=str(ROOT/'data/external/semantic_votes.json')))
+            stored=assemble.assemble(read_json(emails)['rows'],feats)
+            self.assertEqual(stored,direct)
+            for a,b in zip(stored,direct):self.assertEqual(list(a),list(b))
+            out=tmp/'EmailFeatures.csv'
+            assemble.main([str(emails),str(feats),str(out)])
+            expected=(ROOT/'tests/fixtures/expected_csv_sha256.txt').read_text().strip()
+            self.assertEqual(hashlib.sha256(out.read_bytes()).hexdigest(),expected)
+
+    def test_contextual_family_requires_annotation_labels(self):
+        from email_features.stages import family
+        with self.assertRaises(SystemExit):
+            family.main(['persuasion','unused.json','unused_out.json'])
+
     def test_standalone_command_line(self):
         with tempfile.TemporaryDirectory() as tmp:
             outfile=Path(tmp)/'urls.csv'

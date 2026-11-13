@@ -1,43 +1,150 @@
 stages:
-  extract:
+  prepare:
     cmd: >-
-      python -m email_features.pipeline
-      data/raw/emails.csv data/processed/EmailFeatures.csv
-      --source ${extract.source}
+      python -m email_features.stages.prepare
+      data/raw/emails.csv data/interim/emails.json
+      --source ${prepare.source}
       --html-zip data/raw/emails.zip
       --html-map data/external/html_mapping.csv
-      --votes-file data/external/semantic_votes.json
-      --semantic-method ${extract.semantic_method}
-      --seed ${extract.seed}
-      --model "${extract.model}"
-      --timeout ${extract.timeout}
-      --retries ${extract.retries}
-      --max-characters ${extract.max_characters}
-      --overwrite
+      --mapping-min-similarity ${prepare.mapping_min_similarity}
     deps:
       - data/raw/emails.csv
       - data/raw/emails.zip
       - data/external/html_mapping.csv
-      - data/external/public_suffix_list.dat
-      - data/external/semantic_votes.json
-      - src/email_features
+      - src/email_features/stages/prepare.py
+      - src/email_features/stages/interim.py
+      - src/email_features/core.py
+      - src/email_features/input_sources.py
+      - src/email_features/paths.py
     params:
-      - extract
+      - prepare
+    outs:
+      - data/interim/emails.json
+
+  annotate:
+    cmd: >-
+      python -m email_features.stages.annotate
+      data/interim/emails.json data/interim/semantic_labels.json
+      --method ${annotate.method}
+      --votes-file data/external/semantic_votes.json
+      --model "${annotate.model}"
+      --timeout ${annotate.timeout}
+      --retries ${annotate.retries}
+      --max-characters ${annotate.max_characters}
+    deps:
+      - data/interim/emails.json
+      - data/external/semantic_votes.json
+      - src/email_features/stages/annotate.py
+      - src/email_features/stages/interim.py
+      - src/email_features/core.py
+      - src/email_features/paths.py
+      - src/email_features/semantic_runtime.py
+      - src/email_features/semantic_engine.py
+      - src/email_features/semantic_prompts.py
+    params:
+      - annotate
+    outs:
+      - data/interim/semantic_labels.json
+
+  features:
+    foreach:
+      - context
+      - annotated_cues
+      - text
+      - html
+      - urls
+      - lexical
+      - readability
+      - sentiment
+    do:
+      cmd: >-
+        python -m email_features.stages.family ${item}
+        data/interim/emails.json data/interim/features/${item}.json
+      deps:
+        - data/interim/emails.json
+        - data/external/public_suffix_list.dat
+        - src/email_features/stages/family.py
+        - src/email_features/stages/interim.py
+        - src/email_features/features/${item}.py
+        - src/email_features/core.py
+        - src/email_features/feature_spec.py
+        - src/email_features/paths.py
+        - src/email_features/resources/feature_catalog.json
+        - src/email_features/resources/lexicons.json
+      outs:
+        - data/interim/features/${item}.json
+
+  semantic_features:
+    foreach:
+      - semantic_dimensions
+      - persuasion
+      - emotions
+    do:
+      cmd: >-
+        python -m email_features.stages.family ${item}
+        data/interim/emails.json data/interim/features/${item}.json
+        --semantic-labels data/interim/semantic_labels.json
+      deps:
+        - data/interim/emails.json
+        - data/interim/semantic_labels.json
+        - src/email_features/stages/family.py
+        - src/email_features/stages/interim.py
+        - src/email_features/features/${item}.py
+        - src/email_features/semantic_runtime.py
+        - src/email_features/core.py
+        - src/email_features/feature_spec.py
+        - src/email_features/paths.py
+        - src/email_features/resources/feature_catalog.json
+      outs:
+        - data/interim/features/${item}.json
+
+  assemble:
+    cmd: >-
+      python -m email_features.stages.assemble
+      data/interim/emails.json data/interim/features
+      data/processed/EmailFeatures.csv
+    deps:
+      - data/interim/emails.json
+      - data/interim/features/context.json
+      - data/interim/features/annotated_cues.json
+      - data/interim/features/text.json
+      - data/interim/features/html.json
+      - data/interim/features/urls.json
+      - data/interim/features/lexical.json
+      - data/interim/features/readability.json
+      - data/interim/features/sentiment.json
+      - data/interim/features/semantic_dimensions.json
+      - data/interim/features/persuasion.json
+      - data/interim/features/emotions.json
+      - src/email_features/stages/assemble.py
+      - src/email_features/stages/family.py
+      - src/email_features/stages/interim.py
+      - src/email_features/pipeline.py
+      - src/email_features/feature_spec.py
+      - src/email_features/paths.py
+      - src/email_features/resources/feature_catalog.json
     outs:
       - data/processed/EmailFeatures.csv
 
   dictionary:
-    cmd: python -m email_features.dictionary
+    cmd: python -m email_features.dictionary docs/FEATURE_DICTIONARY.md
     deps:
       - src/email_features/dictionary.py
       - src/email_features/feature_spec.py
+      - src/email_features/paths.py
       - src/email_features/resources/feature_catalog.json
     outs:
       - docs/FEATURE_DICTIONARY.md:
           cache: false
 
-  validation:
-    cmd: python -m email_features.tools.build_technical_validation
+  validate:
+    cmd: >-
+      python -m email_features.tools.build_technical_validation stats
+      reports/TECHNICAL_VALIDATION.json
+      --processed-csv data/processed/EmailFeatures.csv
+      --source-csv data/raw/emails.csv
+      --source-zip data/raw/emails.zip
+      --votes-file data/external/semantic_votes.json
     deps:
       - data/processed/EmailFeatures.csv
       - data/raw/emails.csv
@@ -45,10 +152,20 @@ stages:
       - data/external/semantic_votes.json
       - src/email_features/tools/build_technical_validation.py
       - src/email_features/feature_spec.py
+      - src/email_features/paths.py
       - src/email_features/semantic_prompts.py
       - src/email_features/resources/feature_catalog.json
     outs:
       - reports/TECHNICAL_VALIDATION.json:
           cache: false
+
+  validation_report:
+    cmd: >-
+      python -m email_features.tools.build_technical_validation report
+      reports/TECHNICAL_VALIDATION.json reports/TECHNICAL_VALIDATION.md
+    deps:
+      - reports/TECHNICAL_VALIDATION.json
+      - src/email_features/tools/build_technical_validation.py
+    outs:
       - reports/TECHNICAL_VALIDATION.md:
           cache: false

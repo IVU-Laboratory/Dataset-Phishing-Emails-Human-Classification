@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Generate an evidence-based, non-inferential QA report from the release files."""
 from __future__ import annotations
-import csv,hashlib,json,sys
+import argparse,csv,hashlib,json,sys
 from pathlib import Path
 from collections import Counter,defaultdict
 from email_features.paths import DATA_RAW,DATA_EXTERNAL,DATA_PROCESSED,REPORTS
 
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
-def main():
-    csvfile=DATA_PROCESSED/'EmailFeatures.csv'
+def compute_stats(csvfile,source_csv,source_zip,votes_file):
+    csvfile=Path(csvfile);source_csv=Path(source_csv)
     with csvfile.open(encoding='utf-8-sig',newline='') as handle:
         reader=csv.DictReader(handle,delimiter=';');fields=reader.fieldnames;rows=list(reader)
     ids=[r['id'] for r in rows]
@@ -22,14 +22,13 @@ def main():
     patterns=defaultdict(list)
     for key in fields:patterns[tuple(r[key] for r in rows)].append(key)
     duplicates=[names for names in patterns.values() if len(names)>1]
-    source_csv=DATA_RAW/'emails.csv'
     rawrows=list(csv.DictReader(source_csv.open(encoding='utf-8-sig'),delimiter=';'))
     if [x['id'] for x in rawrows]!=ids:
         raise ValueError('Raw IDs differ from published IDs')
     pairs={r['id']:r['counterpart_email_id'] for r in rows if r['counterpart']=='1'}
     for rid,other in pairs.items():
         if pairs.get(other)!=rid:raise ValueError('Counterpart pair not reciprocal: '+rid)
-    votes=json.loads((DATA_EXTERNAL/'semantic_votes.json').read_text(encoding='utf-8'))
+    votes=json.loads(Path(votes_file).read_text(encoding='utf-8'))
     if len(votes['items'])!=len(rows):raise ValueError('Incorrect recorded vote count')
     from email_features.semantic_prompts import FEATURES
     unanimity=0; majority=0; no_majority=0
@@ -63,16 +62,20 @@ def main():
         'participant_responses_supplied':False,
         'participant_join_key':'id on email side; expected email_id or configured equivalent on responses side',
         'published_csv_sha256':sha(csvfile),
-        'source_html_archive_sha256':sha(DATA_RAW/'emails.zip'),
+        'source_html_archive_sha256':sha(source_zip),
         'source_csv_sha256':sha(source_csv),
     }
-    (REPORTS/'TECHNICAL_VALIDATION.json').write_text(json.dumps(stats,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+    return stats
+
+def render_markdown(stats):
+    zeros=stats['constant_fields'];duplicates=stats['identical_value_pattern_groups']
+    unanimity=stats['recorded_semantic_unanimous_categories'];majority=stats['recorded_semantic_2_of_3_categories'];no_majority=stats['recorded_semantic_no_majority_categories']
     lines=[
         '# Technical validation report', '',
         'This document reports only checks supported by the distributed files and code.', '',
-        f'- **Stimuli:** {len(rows)} HTML emails ({stats["class_counts"].get("0",0)} genuine; {stats["class_counts"].get("1",0)} phishing).',
-        f'- **Feature matrix:** {len(rows)} rows, {len(fields)} columns (semicolon-delimited UTF-8 CSV).',
-        f'- **Email identifiers:** unique; {len(pairs)//2} reciprocal counterpart pairs.',
+        f'- **Stimuli:** {stats['row_count']} HTML emails ({stats["class_counts"].get("0",0)} genuine; {stats["class_counts"].get("1",0)} phishing).',
+        f'- **Feature matrix:** {stats['row_count']} rows, {stats['field_count']} columns (semicolon-delimited UTF-8 CSV).',
+        f'- **Email identifiers:** unique; {stats["reciprocal_pairs"]} reciprocal counterpart pairs.',
         '- **Schema:** CSV headers match the machine-readable feature catalog exactly.',
         f'- **Constant columns in this sample:** {len(zeros)}: '+(', '.join('`'+a+'`' for a in zeros) or 'none')+'.',
         f'- **Identical value-pattern groups in this sample:** {len(duplicates)}. This is not evidence of conceptual equivalence.',
@@ -94,7 +97,27 @@ def main():
     ])
     for group in duplicates:lines.append('- '+', '.join(f'`{x}`' for x in group))
     lines.append('')
-    (REPORTS/'TECHNICAL_VALIDATION.md').write_text('\n'.join(lines),encoding='utf-8')
-    print('QA generated:',stats['row_count'],stats['field_count'],'votes',stats['recorded_semantic_votes'])
+    return '\n'.join(lines)
+
+def main(argv=None):
+    p=argparse.ArgumentParser(description=__doc__)
+    sub=p.add_subparsers(dest='command',required=True)
+    s=sub.add_parser('stats',help='Run the integrity checks and write the validation statistics as JSON')
+    s.add_argument('output_json',nargs='?',default=str(REPORTS/'TECHNICAL_VALIDATION.json'))
+    s.add_argument('--processed-csv',default=str(DATA_PROCESSED/'EmailFeatures.csv'))
+    s.add_argument('--source-csv',default=str(DATA_RAW/'emails.csv'))
+    s.add_argument('--source-zip',default=str(DATA_RAW/'emails.zip'))
+    s.add_argument('--votes-file',default=str(DATA_EXTERNAL/'semantic_votes.json'))
+    r=sub.add_parser('report',help='Render the Markdown report from the statistics JSON')
+    r.add_argument('stats_json',nargs='?',default=str(REPORTS/'TECHNICAL_VALIDATION.json'))
+    r.add_argument('output_md',nargs='?',default=str(REPORTS/'TECHNICAL_VALIDATION.md'))
+    a=p.parse_args(argv)
+    if a.command=='stats':
+        stats=compute_stats(a.processed_csv,a.source_csv,a.source_zip,a.votes_file)
+        Path(a.output_json).write_text(json.dumps(stats,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+        print('QA generated:',stats['row_count'],stats['field_count'],'votes',stats['recorded_semantic_votes'])
+    else:
+        stats=json.loads(Path(a.stats_json).read_text(encoding='utf-8'))
+        Path(a.output_md).write_text(render_markdown(stats),encoding='utf-8')
 
 if __name__=='__main__':main()
