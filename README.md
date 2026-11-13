@@ -2,7 +2,7 @@
 
 A reproducible, offline-first Python pipeline for extracting linguistic, HTML, URL, lexical, readability, and sentiment descriptors from **simulated HTML email stimuli**, and for attaching contextual semantic, persuasion and emotion labels. The release contains 36 email stimuli (18 genuine and 18 phishing). **There are no EML/MIME files or verified domain/website properties.**
 
-The dataset has **142 fields in one comma-delimited UTF-8 CSV file** (`EmailFeatures.csv`): 11 email context/label fields, 27 coded message cues, and 104 additional computational and contextual annotation fields. Each email is one row. The field names, order, definitions and interpretation are in [FEATURE_DICTIONARY.md](docs/FEATURE_DICTIONARY.md).
+The dataset has **142 fields in one comma-delimited UTF-8 CSV file** (`EmailFeatures.csv`): 11 email context/label fields, 27 coded message cues, and 104 additional computational and contextual annotation fields. Each email is one row. The field names, order, definitions and interpretation are in [FEATURE_DICTIONARY.md](docs/docs/FEATURE_DICTIONARY.md).
 
 ## Repository structure
 
@@ -21,7 +21,7 @@ The dataset has **142 fields in one comma-delimited UTF-8 CSV file** (`EmailFeat
 │   ├── stages/         <- One module per DVC stage (prepare, annotate, family, assemble)
 │   ├── tools/          <- Validation and human-review utilities
 │   ├── pipeline.py     <- Assembles the families and writes the CSV
-│   ├── dictionary.py   <- Generates docs/FEATURE_DICTIONARY.md from the catalog
+│   ├── dictionary.py   <- Generates docs/docs/FEATURE_DICTIONARY.md from the catalog
 │   └── paths.py        <- Canonical project paths
 ├── tests               <- Unit and integration tests
 ├── dvc.yaml            <- Pipeline stages (see below); each stage performs one action
@@ -106,7 +106,7 @@ Every stage in `dvc.yaml` performs exactly one action and hands its result to th
 | `features@<family>` | Compute one deterministic feature family (`context`, `annotated_cues`, `text`, `html`, `urls`, `lexical`, `readability`, `sentiment`) | `data/interim/features/<family>.json` |
 | `semantic_features@<family>` | Select one contextual family (`semantic_dimensions`, `persuasion`, `emotions`) from the shared labels | `data/interim/features/<family>.json` |
 | `assemble` | Merge the 11 family files in catalog order and write the dataset | `data/processed/EmailFeatures.csv` |
-| `dictionary` | Render the feature dictionary from the catalog | `docs/FEATURE_DICTIONARY.md` |
+| `dictionary` | Render the feature dictionary from the catalog | `docs/docs/FEATURE_DICTIONARY.md` |
 | `join_responses` | Join the response pivot table (`data/raw/emails_users_pivot.csv`) with the users table (`data/raw/users.csv`) and `EmailFeatures.csv`; the pivot table is the base, so there is one row per response | `data/processed/EmailUserResponses.csv`, `reports/RESPONSE_JOIN.json` |
 | `validate` | Run the integrity checks and compute the validation statistics | `reports/TECHNICAL_VALIDATION.json` |
 | `validation_report` | Render the Markdown validation report from the statistics | `reports/TECHNICAL_VALIDATION.md` |
@@ -178,9 +178,9 @@ Before public release, review any ethics/consent requirements and the redistribu
 
 ## Pre-submission review and linked participant responses
 
-This repository is currently a **reproducible release candidate**, not a claim that the contextual labels have already undergone documented independent human adjudication. See [Submission readiness](docs/SUBMISSION_READINESS.md), [Technical validation](reports/TECHNICAL_VALIDATION.md), and [Annotation protocol](docs/ANNOTATION_PROTOCOL.md).
+This repository is currently a **reproducible release candidate**, not a claim that the contextual labels have already undergone documented independent human adjudication. See [Submission readiness](docs/docs/SUBMISSION_READINESS.md), [Technical validation](reports/TECHNICAL_VALIDATION.md), and [Annotation protocol](docs/docs/ANNOTATION_PROTOCOL.md).
 
-`EmailFeatures.csv` itself contains no participant data. The released **`EmailUserResponses.csv`** is built by the final `join_responses` stage: one row per participant response, with the participant's columns from `users.csv` and the stimulus's columns from `EmailFeatures.csv` attached. See [Data linkage](docs/DATA_LINKAGE.md) for the keys, cardinality, column prefixes and duplicate response rows. Never treat behavioral records as properties of an email stimulus.
+`EmailFeatures.csv` itself contains no participant data. The released **`EmailUserResponses.csv`** is built by the final `join_responses` stage: one row per participant response, with the participant's columns from `users.csv` and the stimulus's columns from `EmailFeatures.csv` attached. See [Data linkage](docs/docs/DATA_LINKAGE.md) for the keys, cardinality, column prefixes and duplicate response rows. Never treat behavioral records as properties of an email stimulus.
 
 Additional commands:
 
@@ -200,4 +200,4 @@ uv run python -m email_features.tools.human_annotation_review data/processed/Ema
   --report /secure/human_agreement.json --validated-output /secure/human_validated_features.csv
 ```
 
-Neither the template nor the tools fabricate reviewer values or human inter-rater agreement. Please review [Licensing and citation decisions](docs/LICENSING_AND_CITATION.md) before making this source-data archive public.
+Neither the template nor the tools fabricate reviewer values or human inter-rater agreement. Please review [Licensing and citation decisions](docs/docs/LICENSING_AND_CITATION.md) before making this source-data archive public.

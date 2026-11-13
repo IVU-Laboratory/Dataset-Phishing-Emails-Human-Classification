@@ -1,6 +1,6 @@
 # Contextual semantic annotation: definitions and provenance
 
-The 36 HTML email stimuli are annotated along 23 dimensions. The controlled vocabulary, meanings and score interpretation are maintained in `src/email_features/semantic_prompts.py` and `docs/FEATURE_DICTIONARY.md`.
+The 36 HTML email stimuli are annotated along 23 dimensions. The controlled vocabulary, meanings and score interpretation are maintained in `src/email_features/semantic_prompts.py` and `docs/docs/FEATURE_DICTIONARY.md`.
 
 ## Automated annotation
 

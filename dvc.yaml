@@ -136,14 +136,14 @@ stages:
       - data/processed/EmailFeatures.csv
 
   dictionary:
-    cmd: python -m email_features.dictionary docs/FEATURE_DICTIONARY.md
+    cmd: python -m email_features.dictionary docs/docs/FEATURE_DICTIONARY.md
     deps:
       - src/email_features/dictionary.py
       - src/email_features/feature_spec.py
       - src/email_features/paths.py
       - src/email_features/resources/feature_catalog.json
     outs:
-      - docs/FEATURE_DICTIONARY.md:
+      - docs/docs/FEATURE_DICTIONARY.md:
           cache: false
 
   validate:
