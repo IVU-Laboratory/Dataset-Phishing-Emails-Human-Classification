@@ -6,22 +6,21 @@ from types import SimpleNamespace
 from openpyxl import load_workbook
 
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT))
-from core import Config,read_csv
-from feature_spec import ENTRIES,COLUMNS,FAMILIES,MODULES
-from run_pipeline import main,extract
-from input_sources import resolve_explicit_sources
-from generate_dictionary import render
-from semantic_engine import recorded_votes
-from semantic_prompts import FEATURES,DIMENSIONS,BINARY
+from email_features.core import Config,read_csv
+from email_features.feature_spec import ENTRIES,COLUMNS,FAMILIES,MODULES
+from email_features.pipeline import main,extract
+from email_features.input_sources import resolve_explicit_sources
+from email_features.dictionary import render
+from email_features.semantic_engine import recorded_votes
+from email_features.semantic_prompts import FEATURES,DIMENSIONS,BINARY
 
 class EmailFeatureTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.rows,_,_=read_csv(ROOT/'data/emails.csv')
-        cls.config=Config(source='zip',html_zip=str(ROOT/'data/emails.zip'),
-             html_map=str(ROOT/'assets/html_mapping.csv'),semantic_method='recorded',
-             votes_file=str(ROOT/'assets/semantic_votes.json'))
+        cls.rows,_,_=read_csv(ROOT/'data/raw/emails.csv')
+        cls.config=Config(source='zip',html_zip=str(ROOT/'data/raw/emails.zip'),
+             html_map=str(ROOT/'data/external/html_mapping.csv'),semantic_method='recorded',
+             votes_file=str(ROOT/'data/external/semantic_votes.json'))
         resolve_explicit_sources(cls.rows,cls.config)
 
     def test_schema_and_dictionary_are_one_order(self):
@@ -32,7 +31,7 @@ class EmailFeatureTests(unittest.TestCase):
         dictionary=render()
         documented=[line.split('`')[1] for line in dictionary.splitlines() if line.startswith('| `')]
         self.assertEqual(documented,COLUMNS)
-        self.assertEqual(dictionary,(ROOT/'FEATURE_DICTIONARY.md').read_text('utf-8'))
+        self.assertEqual(dictionary,(ROOT/'docs/FEATURE_DICTIONARY.md').read_text('utf-8'))
 
     def test_module_outputs_are_exactly_declared(self):
         cfg=self.config
@@ -46,24 +45,24 @@ class EmailFeatureTests(unittest.TestCase):
     def test_single_sheet_and_reference_hash(self):
         with tempfile.TemporaryDirectory() as tmp:
             xlsx=Path(tmp)/'feature_matrix.xlsx';csvfile=Path(tmp)/'feature_matrix.csv'
-            main([str(ROOT/'data/emails.csv'),str(xlsx),
-                '--source','zip','--html-zip',str(ROOT/'data/emails.zip'),
-                '--html-map',str(ROOT/'assets/html_mapping.csv'),
+            main([str(ROOT/'data/raw/emails.csv'),str(xlsx),
+                '--source','zip','--html-zip',str(ROOT/'data/raw/emails.zip'),
+                '--html-map',str(ROOT/'data/external/html_mapping.csv'),
                 '--semantic-method','recorded','--csv-output',str(csvfile)])
             x=load_workbook(xlsx,read_only=True,data_only=True)
             self.assertEqual(x.sheetnames,['EmailFeatures'])
             self.assertEqual((x.active.max_row,x.active.max_column),(37,142))
             self.assertEqual([cell.value for cell in next(x.active.iter_rows(max_row=1))],COLUMNS)
             x.close()
-            expected=(ROOT/'assets/expected_csv_sha256.txt').read_text().strip()
+            expected=(ROOT/'tests/fixtures/expected_csv_sha256.txt').read_text().strip()
             self.assertEqual(hashlib.sha256(csvfile.read_bytes()).hexdigest(),expected)
 
     def test_standalone_command_line(self):
         with tempfile.TemporaryDirectory() as tmp:
             outfile=Path(tmp)/'urls.csv'
-            job=subprocess.run([sys.executable,'-m','features.urls',str(ROOT/'data/emails.csv'),str(outfile),
-                '--source','zip','--html-zip',str(ROOT/'data/emails.zip'),
-                '--html-map',str(ROOT/'assets/html_mapping.csv')],cwd=ROOT,capture_output=True,text=True)
+            job=subprocess.run([sys.executable,'-m','email_features.features.urls',str(ROOT/'data/raw/emails.csv'),str(outfile),
+                '--source','zip','--html-zip',str(ROOT/'data/raw/emails.zip'),
+                '--html-map',str(ROOT/'data/external/html_mapping.csv')],cwd=ROOT,capture_output=True,text=True)
             self.assertEqual(job.returncode,0,msg=job.stdout+'\n'+job.stderr)
             with outfile.open(encoding='utf-8-sig',newline='') as f:
                 data=list(csv.DictReader(f,delimiter=';'))
@@ -88,10 +87,10 @@ class EmailFeatureTests(unittest.TestCase):
         rows=[r.copy() for r in self.rows]
         rows[0]['subject']='A changed subject'
         with self.assertRaises(ValueError):
-            recorded_votes(rows,SimpleNamespace(votes_file=str(ROOT/'assets/semantic_votes.json'),votes=3))
+            recorded_votes(rows,SimpleNamespace(votes_file=str(ROOT/'data/external/semantic_votes.json'),votes=3))
 
     def test_semantic_majority_and_missing_tie(self):
-        from semantic_engine import aggregate_semantic_labels
+        from email_features.semantic_engine import aggregate_semantic_labels
         vote={key:(2 if key in DIMENSIONS else 0 if key in BINARY else 'neu') for key in FEATURES}
         second=dict(vote);third=dict(vote)
         third['urgency']=4
@@ -104,14 +103,14 @@ class EmailFeatureTests(unittest.TestCase):
         self.assertIsNone(aggregate_semantic_labels([{'id':'sample'}],[(other,{})])[0]['sem_urgency_final'])
 
     def test_api_interface_mock_no_live_requests(self):
-        import semantic_runtime as semantic
+        import email_features.semantic_runtime as semantic
         fake={key:(2 if key in DIMENSIONS else 0 if key in BINARY else 'neu') for key in FEATURES}
         row={'id':'sample','subject':'An example','content':'<p>Message content.</p>'}
         cfg=Config(semantic_method='openai',model='stub')
         with patch.object(semantic,'openai_votes',return_value=[([fake,fake,fake],{})]) as calls:
-            from features.semantic_dimensions import compute as sem_dim
-            from features.persuasion import compute as sem_pp
-            from features.emotions import compute as sem_et
+            from email_features.features.semantic_dimensions import compute as sem_dim
+            from email_features.features.persuasion import compute as sem_pp
+            from email_features.features.emotions import compute as sem_et
             batch=[row]
             results=sem_dim(batch,cfg)
             _=sem_pp(batch,cfg);_=sem_et(batch,cfg)

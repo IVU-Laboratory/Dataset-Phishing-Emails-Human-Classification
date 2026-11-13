@@ -2,10 +2,9 @@
 import csv,sys,tempfile,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT))
-from tools.validate_participant_join import verify_keys,perform_join
-from tools.human_annotation_review import valid_label,calculate_report,apply_consensus
-from semantic_prompts import DIMENSIONS,BINARY,FEATURES
+from email_features.tools.validate_participant_join import verify_keys,perform_join
+from email_features.tools.human_annotation_review import valid_label,calculate_report,apply_consensus
+from email_features.semantic_prompts import DIMENSIONS,BINARY,FEATURES
 
 class ReleaseSafetyTests(unittest.TestCase):
     def test_many_to_one_participant_join(self):
