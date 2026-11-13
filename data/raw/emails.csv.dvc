@@ -1,0 +1,5 @@
+outs:
+- md5: 7003244b75b4d5a098434c63cf8b4ded
+  size: 320884
+  hash: md5
+  path: emails.csv

@@ -1,0 +1,5 @@
+outs:
+- md5: 3a63fd6854281ed226135185ed1b1827
+  size: 100071
+  hash: md5
+  path: semantic_votes.json
