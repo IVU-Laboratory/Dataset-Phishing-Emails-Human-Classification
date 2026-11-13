@@ -1,0 +1,123 @@
+{
+  "pivot_rows": 6492,
+  "users_rows": 541,
+  "email_rows": 36,
+  "joined_rows": 6492,
+  "joined_columns": 175,
+  "users_without_responses": [],
+  "duplicate_user_email_pairs": [
+    {
+      "user_id": "126",
+      "email_id": "8",
+      "rows": 2,
+      "pivot_ids": [
+        "284",
+        "285"
+      ]
+    },
+    {
+      "user_id": "132",
+      "email_id": "11",
+      "rows": 2,
+      "pivot_ids": [
+        "305",
+        "306"
+      ]
+    },
+    {
+      "user_id": "413",
+      "email_id": "6",
+      "rows": 2,
+      "pivot_ids": [
+        "2396",
+        "2401"
+      ]
+    },
+    {
+      "user_id": "418",
+      "email_id": "2",
+      "rows": 2,
+      "pivot_ids": [
+        "2316",
+        "2317"
+      ]
+    },
+    {
+      "user_id": "431",
+      "email_id": "2",
+      "rows": 3,
+      "pivot_ids": [
+        "2391",
+        "2397",
+        "2403"
+      ]
+    },
+    {
+      "user_id": "461",
+      "email_id": "8",
+      "rows": 3,
+      "pivot_ids": [
+        "2633",
+        "2635",
+        "2636"
+      ]
+    },
+    {
+      "user_id": "473",
+      "email_id": "2",
+      "rows": 3,
+      "pivot_ids": [
+        "2601",
+        "2603",
+        "2605"
+      ]
+    },
+    {
+      "user_id": "474",
+      "email_id": "8",
+      "rows": 3,
+      "pivot_ids": [
+        "2704",
+        "2705",
+        "2706"
+      ]
+    },
+    {
+      "user_id": "1611",
+      "email_id": "3",
+      "rows": 2,
+      "pivot_ids": [
+        "9980",
+        "9981"
+      ]
+    }
+  ],
+  "prefixes": {
+    "pivot": "",
+    "users": "user_",
+    "emails": "stimulus_"
+  },
+  "key_checks": {
+    "users": {
+      "email_stimuli": 541,
+      "participant_records": 6492,
+      "matched_response_records": 6492,
+      "unmatched_response_records": 0,
+      "blank_email_foreign_keys": 0,
+      "unknown_email_ids": [],
+      "email_id_dtype": "string; exact match after trimming external whitespace",
+      "join_cardinality": "many-to-one (responses -> email features)"
+    },
+    "emails": {
+      "email_stimuli": 36,
+      "participant_records": 6492,
+      "matched_response_records": 6492,
+      "unmatched_response_records": 0,
+      "blank_email_foreign_keys": 0,
+      "unknown_email_ids": [],
+      "email_id_dtype": "string; exact match after trimming external whitespace",
+      "join_cardinality": "many-to-one (responses -> email features)"
+    }
+  },
+  "join_cardinality": "many-to-one (pivot -> users) and many-to-one (pivot -> email features)"
+}

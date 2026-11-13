@@ -7,7 +7,7 @@
   "columns": 142,
   "semantic_labels": "three recorded readings by one assistant, majority-aggregated",
   "human_review_status": "independent reviewer judgments and adjudicated labels not supplied; pending",
-  "participant_data_status": "separate CSV not supplied and not merged",
+  "participant_data_status": "responses joined with users and email features in EmailUserResponses.csv (part of the release); ethics, consent and re-identification review pending",
   "publication_status": "not deposited; DOI and license not assigned",
   "rights_and_ethics": "requires author verification before public release"
 }

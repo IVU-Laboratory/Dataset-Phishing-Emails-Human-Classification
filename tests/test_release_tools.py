@@ -18,6 +18,14 @@ class ReleaseSafetyTests(unittest.TestCase):
         self.assertEqual(len(rows),3)
         self.assertEqual([r['stimulus_body_words'] for r in rows],['4','4','11'])
         self.assertIn('stimulus_body_words',fields)
+    def test_join_prefix_is_configurable(self):
+        email=[{'id':'01','body_words':'4'}]
+        response=[{'email_id':'01'}]
+        fields,rows=perform_join(['id','body_words'],email,['email_id'],response,prefix='')
+        self.assertEqual((fields,rows[0]['body_words']),(['email_id','body_words'],'4'))
+        fields,_=perform_join(['id','body_words'],email,['email_id'],response,prefix='x_')
+        self.assertIn('x_body_words',fields)
+        with self.assertRaises(ValueError):perform_join(['id','email_id'],email,['email_id'],response,prefix='')
     def test_unknown_foreign_key_must_fail(self):
         email=[{'id':'01','value':'2'}]
         response=[{'email_id':'1'}]

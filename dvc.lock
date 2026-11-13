@@ -833,3 +833,53 @@ stages:
       hash: md5
       md5: 54db58e0e41ec9b102d8c0cb7fd464f0
       size: 3040
+  join_responses:
+    cmd: python -m email_features.stages.join_responses 
+      data/raw/emails_users_pivot.csv data/raw/users.csv 
+      data/processed/EmailFeatures.csv data/processed/EmailUserResponses.csv 
+      --report reports/RESPONSE_JOIN.json --pivot-prefix "" --user-prefix 
+      "user_" --stimulus-prefix "stimulus_"
+    deps:
+    - path: data/processed/EmailFeatures.csv
+      hash: md5
+      md5: 578acefb16aaaedea206395c97fbf814
+      size: 22909
+    - path: data/raw/emails_users_pivot.csv
+      hash: md5
+      md5: eb887fd7c72478a4309fdd856bce3e43
+      size: 130887
+    - path: data/raw/users.csv
+      hash: md5
+      md5: 9da4776e4b5a38cd9a8af06374733a1d
+      size: 106086
+    - path: src/email_features/core.py
+      hash: md5
+      md5: de8817a737c654aeb6fa61c38c3db4af
+      size: 11324
+    - path: src/email_features/paths.py
+      hash: md5
+      md5: 0276982922b2f90eec9e82e8e66b07a7
+      size: 427
+    - path: src/email_features/stages/join_responses.py
+      hash: md5
+      md5: ff7bd6d876e0cbc36546a17da9ad44c0
+      size: 5156
+    - path: src/email_features/tools/validate_participant_join.py
+      hash: md5
+      md5: 6b8570f212c33c662737865609d3e5c0
+      size: 5114
+    params:
+      params.yaml:
+        join_responses:
+          pivot_prefix: ''
+          user_prefix: user_
+          stimulus_prefix: stimulus_
+    outs:
+    - path: data/processed/EmailUserResponses.csv
+      hash: md5
+      md5: 75ba0f99e4f3caf996ee8361afdd934b
+      size: 4934430
+    - path: reports/RESPONSE_JOIN.json
+      hash: md5
+      md5: 1bfa35d21669b9d8ad20189e2c9d63cc
+      size: 2452

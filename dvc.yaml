@@ -178,3 +178,27 @@ stages:
     outs:
       - reports/TECHNICAL_VALIDATION.md:
           cache: false
+
+  join_responses:
+    cmd: >-
+      python -m email_features.stages.join_responses
+      data/raw/emails_users_pivot.csv data/raw/users.csv
+      data/processed/EmailFeatures.csv data/processed/EmailUserResponses.csv
+      --report reports/RESPONSE_JOIN.json
+      --pivot-prefix "${join_responses.pivot_prefix}"
+      --user-prefix "${join_responses.user_prefix}"
+      --stimulus-prefix "${join_responses.stimulus_prefix}"
+    deps:
+      - data/raw/emails_users_pivot.csv
+      - data/raw/users.csv
+      - data/processed/EmailFeatures.csv
+      - src/email_features/stages/join_responses.py
+      - src/email_features/tools/validate_participant_join.py
+      - src/email_features/core.py
+      - src/email_features/paths.py
+    params:
+      - join_responses
+    outs:
+      - data/processed/EmailUserResponses.csv
+      - reports/RESPONSE_JOIN.json:
+          cache: false

@@ -33,7 +33,7 @@ def verify_keys(feature_rows, response_rows, *, email_key='id', response_key='em
         raise ValueError('Missing response key: ' + response_key)
     ids = [x[email_key].strip() for x in feature_rows]
     if not all(ids) or len(set(ids)) != len(ids):
-        raise ValueError('Email IDs must be unique and nonempty')
+        raise ValueError(f'Lookup keys ({email_key}) must be unique and nonempty')
     foreign = [x[response_key].strip() for x in response_rows]
     empty = sum(not v for v in foreign)
     unknown = sorted({v for v in foreign if v and v not in set(ids)})
@@ -51,20 +51,25 @@ def verify_keys(feature_rows, response_rows, *, email_key='id', response_key='em
     return result
 
 
-def perform_join(feature_fields, feature_rows, response_fields, response_rows, *, email_key='id', response_key='email_id'):
+def perform_join(feature_fields, feature_rows, response_fields, response_rows, *, email_key='id', response_key='email_id', prefix='stimulus_'):
+    """Many-to-one join of `feature_rows` onto `response_rows`.
+
+    `prefix` is prepended to every looked-up column (the lookup key is not repeated);
+    an empty prefix keeps the original names, and any name collision raises ValueError.
+    """
     report = verify_keys(feature_rows, response_rows, email_key=email_key, response_key=response_key)
     if report['unmatched_response_records'] or report['blank_email_foreign_keys']:
-        raise ValueError('Cannot join: missing/unmatched email foreign keys; inspect validation report')
+        raise ValueError(f'Cannot join on {response_key}: missing/unmatched foreign keys; inspect validation report')
     lookup = {x[email_key].strip(): x for x in feature_rows}
-    new_fields = ['stimulus_' + k for k in feature_fields if k != email_key]
-    if set(new_fields) & set(response_fields):
-        raise ValueError('Collision with prefixed email-feature fields')
+    new_fields = [prefix + k for k in feature_fields if k != email_key]
+    if len(set(new_fields)) != len(new_fields) or set(new_fields) & set(response_fields):
+        raise ValueError(f'Column name collision when joining with prefix {prefix!r}')
     fields = list(response_fields) + new_fields
     rows = []
     for r in response_rows:
         joined = dict(r)
         feat = lookup[r[response_key].strip()]
-        joined.update({'stimulus_' + k: feat[k] for k in feature_fields if k != email_key})
+        joined.update({prefix + k: feat[k] for k in feature_fields if k != email_key})
         rows.append(joined)
     return fields, rows
 
