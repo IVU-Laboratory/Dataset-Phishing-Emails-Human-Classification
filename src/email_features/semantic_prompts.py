@@ -56,6 +56,7 @@ PSYCHOLOGY = {
     "et_surprise": "Textual cues of unexpected events, sudden gifts, or unfamiliar logins (can co-occur with fear or happiness).",
 }
 LABELS = ("neg", "neu", "pos")
+READINGS = 3  # separate readings (lenses) of each email
 
 
 LENSES = (

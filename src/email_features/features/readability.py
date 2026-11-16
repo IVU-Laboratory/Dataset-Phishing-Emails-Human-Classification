@@ -1,12 +1,14 @@
 """English readability indices and dictionary membership-based spelling proxy."""
 
-from functools import lru_cache
 import re
 
 import cmudict
 from textblob import en
+from tqdm import tqdm
 
-from email_features.core import EMAIL_RE, URL_RE, clean_text, markup, sentences, words
+from email_features.html_text import clean_text
+from email_features.sentences import sentences
+from email_features.text_utils import EMAIL_RE, URL_RE, words
 
 READABILITY = ("flesch_reading_ease", "flesch_kincaid_grade", "automated_readability_index")
 BRANDS = {
@@ -37,79 +39,83 @@ BRANDS = {
     "bros",
     "zara",
 }
+PRONUNCIATIONS = cmudict.dict()
 
 
-@lru_cache(maxsize=1)
-def dictionary():
-    return cmudict.dict()
-
-
-def fallback(w):
-    w = re.sub("[^a-z]", "", w.casefold())
-    if not w:
+def guess_syllables(word):
+    """Vowel-group estimate for words missing from the pronunciation dictionary."""
+    word = re.sub("[^a-z]", "", word.casefold())
+    if not word:
         return 1
-    n = len(re.findall("[aeiouy]+", w))
-    if len(w) > 3 and w.endswith("e") and not w.endswith(("le", "ye")):
-        n -= 1
-    if w.endswith(("ed", "es")) and not w.endswith(("ted", "ded", "ses", "zes")) and n > 1:
-        n -= 1
-    return max(1, n)
+    count = len(re.findall("[aeiouy]+", word))
+    if len(word) > 3 and word.endswith("e") and not word.endswith(("le", "ye")):
+        count -= 1
+    if (
+        word.endswith(("ed", "es"))
+        and not word.endswith(("ted", "ded", "ses", "zes"))
+        and count > 1
+    ):
+        count -= 1
+    return max(1, count)
 
 
-@lru_cache(maxsize=50000)
 def syllables(word):
-    pieces = word.casefold().replace("\u2019", "'").split("-")
-    n = 0
-    unknown = False
-    for p in pieces:
-        pronunciations = dictionary().get(p)
+    """Syllable count of a word: from the pronunciation dictionary, else estimated, per hyphen-separated part."""
+    count = 0
+    for part in word.casefold().replace("’", "'").split("-"):
+        pronunciations = PRONUNCIATIONS.get(part)
         if pronunciations:
-            n += sum(x[-1:].isdigit() for x in pronunciations[0])
+            count += sum(phone[-1:].isdigit() for phone in pronunciations[0])
         else:
-            n += fallback(p)
-            unknown = True
-    return max(1, n), unknown
+            count += guess_syllables(part)
+    return max(1, count)
 
 
 def measures(text):
-    w = words(text)
-    s = sentences(text)
-    n = len(w)
-    k = len(s)
-    if not n or not k:
+    """Flesch reading ease, Flesch-Kincaid grade and automated readability index."""
+    text_words = words(text)
+    text_sentences = sentences(text)
+    word_count = len(text_words)
+    sentence_count = len(text_sentences)
+    if not word_count or not sentence_count:
         return {name: None for name in READABILITY}
-    sy = [syllables(x) for x in w]
-    total = sum(x[0] for x in sy)
-    asl = n / k
-    asw = total / n
-    wt = sum(any(c.isalnum() for c in t) for t in text.split())
-    nc = sum(c.isalnum() for c in text)
+    total_syllables = sum(syllables(word) for word in text_words)
+    words_per_sentence = word_count / sentence_count
+    syllables_per_word = total_syllables / word_count
+    tokens = sum(any(char.isalnum() for char in token) for token in text.split())
+    characters = sum(char.isalnum() for char in text)
+    if tokens:
+        ari = 4.71 * characters / tokens + 0.5 * tokens / sentence_count - 21.43
+    else:
+        ari = None
     return {
-        "flesch_reading_ease": 206.835 - 1.015 * asl - 84.6 * asw,
-        "flesch_kincaid_grade": 0.39 * asl + 11.8 * asw - 15.59,
-        "automated_readability_index": 4.71 * nc / wt + 0.5 * wt / k - 21.43 if wt else None,
+        "flesch_reading_ease": 206.835 - 1.015 * words_per_sentence - 84.6 * syllables_per_word,
+        "flesch_kincaid_grade": 0.39 * words_per_sentence + 11.8 * syllables_per_word - 15.59,
+        "automated_readability_index": ari,
     }
 
 
-def compute(rows, cfg):
-    out = []
-    for row in rows:
-        text = clean_text(markup(row))
+def is_unknown(token):
+    return not (token in PRONUNCIATIONS or en.spelling.get(token, 0) > 0)
+
+
+def compute(rows):
+    results = []
+    for row in tqdm(rows, desc="readability", unit="email"):
+        text = clean_text(row["html"])
         result = measures(text)
-        no_links = URL_RE.sub(" ", EMAIL_RE.sub(" ", text))
+        without_links = URL_RE.sub(" ", EMAIL_RE.sub(" ", text))
         tokens = [
-            w.casefold().replace("\u2019", "'")
-            for w in words(no_links)
-            if len(w) >= 3 and not w.isupper() and w.casefold() not in BRANDS
+            word.casefold().replace("’", "'")
+            for word in words(without_links)
+            if len(word) >= 3 and not word.isupper() and word.casefold() not in BRANDS
         ]
-        result["spelling_unknown_token_count"] = sum(
-            not (w in dictionary() or en.spelling.get(w, 0) > 0) for w in tokens
-        )
-        out.append(result)
-    return out
+        result["spelling_unknown_token_count"] = sum(is_unknown(token) for token in tokens)
+        results.append(result)
+    return results
 
 
 if __name__ == "__main__":
-    from email_features.standalone import main
+    from email_features.family_cli import run
 
-    main("email_features.features.readability")
+    run("readability", compute)

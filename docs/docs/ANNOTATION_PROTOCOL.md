@@ -4,7 +4,7 @@ The 36 HTML email stimuli are annotated along 23 dimensions. The controlled voca
 
 ## Automated annotation
 
-The automatic labeling workflow supports three complementary reading lenses—Holistic, Conservative, and Contextual—over the same email text. When invoked through the API, three *separate requests to the same configured model* are made for each email. These are not independent models or human annotators. The code is in `src/email_features/semantic_engine.py`, `src/email_features/semantic_prompts.py`, and the three contextual modules in `src/email_features/features/`.
+The automatic labeling workflow supports three complementary reading lenses—Holistic, Conservative, and Contextual—over the same email text. When invoked through the API, three *separate requests to the same configured model* are made for each email. These are not independent models or human annotators. The code is in `src/email_features/annotation.py`, `src/email_features/votes_recorded.py`, `src/email_features/votes_openai.py`, `src/email_features/semantic_prompts.py`, and the three contextual modules in `src/email_features/features/`.
 
 Each reading assigns 12 ordinal dimension values (0–4), six persuasive-cue and four emotional-cue binary values (0/1), and one overall sentiment label (`neg`, `neu`, or `pos`). The per-category majority of three forms the output; all three different values produce a missing value rather than an arbitrary tie break.
 

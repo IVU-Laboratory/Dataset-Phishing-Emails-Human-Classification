@@ -3,27 +3,24 @@
 from email_features.feature_spec import FAMILIES
 
 FIELDS = FAMILIES["Annotated message cues"]
+MISSING = (None, "", "NULL", "null", "NaN")
 
 
-def compute(rows, cfg):
-    result = []
-    for row in rows:
-        values = {}
-        for key in FIELDS:
-            raw = row.get(key)
-            if raw in (None, "", "NULL", "null", "NaN"):
-                values[key] = None
-            else:
-                try:
-                    number = float(raw)
-                    values[key] = int(number) if number.is_integer() else number
-                except (ValueError, TypeError):
-                    values[key] = raw
-        result.append(values)
-    return result
+def parse(raw):
+    if raw in MISSING:
+        return None
+    try:
+        number = float(raw)
+    except (ValueError, TypeError):
+        return raw
+    return int(number) if number.is_integer() else number
+
+
+def compute(rows):
+    return [{key: parse(row.get(key)) for key in FIELDS} for row in rows]
 
 
 if __name__ == "__main__":
-    from email_features.standalone import main
+    from email_features.family_cli import run
 
-    main("email_features.features.annotated_cues")
+    run("annotated_cues", compute)

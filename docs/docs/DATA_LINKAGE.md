@@ -43,7 +43,3 @@ The phishing label is a stimulus class, not a participant outcome. `user_classif
 ## Release
 
 `EmailUserResponses.csv` is part of the released data. Before depositing it, confirm ethics approval, consent, re-identification risk (age, gender and scale scores together are quasi-identifiers) and the data-sharing requirements of the institution. The users and pivot tables need their own data dictionary; the pivot and users columns are not described in `FEATURE_DICTIONARY.md`, which covers the email features only.
-
-## Standalone validation
-
-`email_features.tools.validate_participant_join` remains available for checking and joining any other response file against `EmailFeatures.csv`; it joins with the `stimulus_` prefix by default.

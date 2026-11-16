@@ -1,16 +1,16 @@
 """Four message-level emotion cues and a contextual sentiment label."""
 
 from email_features.feature_spec import FAMILIES
-from email_features.semantic_runtime import labels
 
 FIELDS = FAMILIES["Emotional cues and overall tone"]
 
 
-def compute(rows, cfg):
-    return [{name: record[name] for name in FIELDS} for record in labels(rows, cfg)]
+def compute(labels):
+    """Pick this family's fields from the shared annotation records (one per email)."""
+    return [{name: record[name] for name in FIELDS} for record in labels]
 
 
 if __name__ == "__main__":
-    from email_features.standalone import main
+    from email_features.family_cli import run
 
-    main("email_features.features.emotions")
+    run("emotions", compute)

@@ -1,51 +1,75 @@
 """Stage `assemble`: merge the per-family interim files into the published CSV."""
 
-from __future__ import annotations
-
 import argparse
 from pathlib import Path
 
-from email_features.core import FLOAT_PRECISION
-from email_features.feature_spec import COLUMNS, FAMILIES, MODULES
-from email_features.pipeline import check_complete, export_csv, merge_family
-from email_features.stages.family import PACKAGE
-from email_features.stages.interim import read_json
+import pandas as pd
+
+from email_features.config import FLOAT_PRECISION
+from email_features.feature_spec import COLUMNS, family_modules, module_columns
+from email_features.feature_table import write_feature_csv
+from email_features.interim import read_json, write_json
 
 
-def assemble(rows, features_dir):
-    output = [{} for _ in rows]
-    processed = set()
-    for family in FAMILIES:
-        module = MODULES[family]
-        if module in processed:
-            continue
-        processed.add(module)
-        records = read_json(Path(features_dir) / (module.removeprefix(PACKAGE) + ".json"))
-        if [r["id"] for r in records] != [row["id"] for row in rows]:
-            raise AssertionError("Email order or identity differs in " + module)
-        merge_family(output, rows, [r["values"] for r in records], module)
-    check_complete(output)
-    return output
+def assemble(features_dir, email_ids):
+    """One table with a row per email and the published columns, from the per-family interim files.
+
+    Every family must list exactly the prepared emails, in their order.
+    """
+    families = []
+    for name in family_modules():
+        records = read_json(Path(features_dir) / f"{name}.json")
+        if [record["id"] for record in records] != email_ids:
+            raise AssertionError(f"Email order or identity differs in {name}")
+        declared = set(module_columns(name))
+        for record in records:
+            if set(record["values"]) != declared:
+                raise AssertionError(
+                    f"Unexpected fields from {name}: {set(record['values']) ^ declared}"
+                )
+        # dtype=object keeps ints as ints and None as None (pandas would make floats and NaN)
+        families.append(pd.DataFrame([record["values"] for record in records], dtype=object))
+    table = pd.concat(families, axis=1)
+    if table.columns.duplicated().any():
+        raise AssertionError("Feature overlap between families")
+    if set(table.columns) != set(COLUMNS):
+        raise AssertionError("Missing fields: " + str(set(table.columns) ^ set(COLUMNS)))
+    return table[COLUMNS]
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("emails_json", help="Interim JSON written by the prepare stage")
-    p.add_argument("features_dir", help="Directory with one interim JSON per feature family")
-    p.add_argument(
-        "output_csv", help="Semicolon-delimited UTF-8 CSV with the published feature order"
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("features_dir", help="Directory with one interim JSON per feature family")
+    parser.add_argument(
+        "output_csv", help="Comma-delimited UTF-8 CSV with the published feature order"
     )
-    p.add_argument(
+    parser.add_argument(
+        "--emails", required=True, help="Interim JSON written by the prepare stage"
+    )
+    parser.add_argument(
+        "--labels", required=True, help="Interim JSON written by the annotate stage"
+    )
+    parser.add_argument(
+        "--manifest",
+        required=True,
+        help="Interim JSON to write: source hashes and vote agreement, for the validate stage",
+    )
+    parser.add_argument(
         "--float-precision",
         type=int,
         default=FLOAT_PRECISION,
         help="Decimal places kept for floating-point values",
     )
-    a = p.parse_args(argv)
-    rows = read_json(a.emails_json)["rows"]
-    data = assemble(rows, a.features_dir)
-    export_csv(data, a.output_csv, a.float_precision)
-    print(f"Done: {len(data)} emails x {len(COLUMNS)} columns; CSV: {a.output_csv}")
+    args = parser.parse_args(argv)
+    emails = read_json(args.emails)
+    table = assemble(args.features_dir, [row["id"] for row in emails["rows"]])
+    write_feature_csv(
+        args.output_csv, table.to_dict("records"), COLUMNS, precision=args.float_precision
+    )
+    write_json(
+        args.manifest,
+        {"sources": emails["sources"], "agreement": read_json(args.labels)["agreement"]},
+    )
 
 
 if __name__ == "__main__":

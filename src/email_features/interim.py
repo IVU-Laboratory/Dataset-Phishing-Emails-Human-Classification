@@ -1,7 +1,12 @@
 """Lossless JSON helpers for the interim files passed between pipeline stages."""
 
+import hashlib
 import json
 from pathlib import Path
+
+
+def sha256_of(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def write_json(path, obj):

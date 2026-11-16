@@ -8,8 +8,8 @@ This checklist reflects the present repository and distinguishes objective softw
 - [x] There are 36 unique email IDs and 12 reciprocal counterpart pairs.
 - [x] The machine-readable feature matrix has 142 columns and is distributed as a single comma-delimited UTF-8 CSV (`EmailFeatures.csv`).
 - [x] The source scripts are separated into conceptual feature families and share one ordered catalog and dictionary.
-- [x] The CLI supports offline deterministic extraction with a recorded semantic-label file; links are not fetched and HTML scripts are not executed.
-- [x] A run manifest and executable tests are available; the CSV can be reconstructed from the input HTML/CSV.
+- [x] The DVC pipeline supports offline deterministic extraction with a recorded semantic-label file; links are not fetched and HTML scripts are not executed.
+- [x] `dvc.lock` records every stage input and output hash, and executable tests are available; the CSV can be reconstructed from the input HTML/CSV.
 - [x] The automatic semantic annotations are described transparently as three readings by one assistant.
 - [x] The future participant-response join is documented and validated by a utility, but no participant responses have been assumed or merged.
 

@@ -10,7 +10,7 @@ repro:
 	uv run dvc repro
 
 dictionary:
-	uv run python -m email_features.dictionary
+	uv run python -m email_features.stages.dictionary
 
 pull:
 	uv run dvc pull

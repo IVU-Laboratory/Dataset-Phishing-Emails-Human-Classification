@@ -3,18 +3,17 @@
 Does not fabricate reviewer labels or declare an unreviewed dataset to be human-validated.
 """
 
-from __future__ import annotations
-
 import argparse
-import csv
 import json
 import math
 from pathlib import Path
 import warnings
 
-from email_features.core import CSV_DELIMITER
+import pandas as pd
+from sklearn.metrics import cohen_kappa_score
+
 from email_features.semantic_prompts import BINARY, DIMENSIONS, FEATURES
-from email_features.tools.validate_participant_join import read_table
+from email_features.tables import read_table, write_table
 
 
 def valid_label(name, value):
@@ -28,7 +27,8 @@ def valid_label(name, value):
 
 
 def load_review(path, email_ids):
-    fields, rows = read_table(path)
+    table = read_table(path)
+    fields, rows = list(table.columns), table.to_dict("records")
     needed = {"id", "feature", "reviewer_a", "reviewer_b", "consensus"}
     if not needed.issubset(fields):
         raise ValueError("Review CSV missing required fields: " + repr(needed - set(fields)))
@@ -55,8 +55,6 @@ def load_review(path, email_ids):
 
 
 def calculate_report(review):
-    from sklearn.metrics import cohen_kappa_score
-
     result = {
         "status": "human_review_pending",
         "semantic_categories": len(FEATURES),
@@ -91,7 +89,7 @@ def calculate_report(review):
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore")
                 val = float(cohen_kappa_score(a, b, labels=labels, weights=weights))
-            score = round(val, 6) if not math.isnan(val) and abs(val) != float("inf") else None
+            score = round(val, 6) if math.isfinite(val) else None
         result["category_scores"].append(
             {
                 "feature": name,
@@ -143,7 +141,8 @@ def main(argv=None):
         help="Write ONLY when all three human fields are complete for all 828 judgments",
     )
     a = p.parse_args(argv)
-    feature_fields, feature_rows = read_table(a.feature_csv)
+    feature_table = read_table(a.feature_csv)
+    feature_fields, feature_rows = list(feature_table.columns), feature_table.to_dict("records")
     if "id" not in feature_fields or not {"sem_" + n + "_final" for n in FEATURES}.issubset(
         feature_fields
     ):
@@ -158,12 +157,7 @@ def main(argv=None):
     path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     if a.validated_output:
         reviewed = apply_consensus(feature_fields, feature_rows, indexed)
-        target = Path(a.validated_output)
-        target.parent.mkdir(parents=True, exist_ok=True)
-        with target.open("w", encoding="utf-8-sig", newline="") as f:
-            writer = csv.DictWriter(f, fieldnames=feature_fields, delimiter=CSV_DELIMITER)
-            writer.writeheader()
-            writer.writerows(reviewed)
+        write_table(a.validated_output, pd.DataFrame(reviewed, columns=feature_fields, dtype=str))
     print(
         json.dumps(
             {

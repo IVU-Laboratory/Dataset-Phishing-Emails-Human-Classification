@@ -3,28 +3,26 @@
 from email_features.feature_spec import FAMILIES
 
 FIELDS = FAMILIES["Email context and experimental labels"]
+MISSING = (None, "", "NULL", "null", "NaN")
+INTEGER_FIELDS = ("phishing", "counterpart", "counterpart_email_id")
 
 
-def compute(rows, cfg):
-    result = []
-    for row in rows:
-        values = {}
-        for key in FIELDS:
-            raw = row.get(key)
-            if raw in (None, "", "NULL", "null", "NaN"):
-                values[key] = None
-            elif key in ("phishing", "counterpart", "counterpart_email_id"):
-                try:
-                    values[key] = int(raw)
-                except (ValueError, TypeError):
-                    values[key] = raw
-            else:
-                values[key] = raw
-        result.append(values)
-    return result
+def parse(key, raw):
+    if raw in MISSING:
+        return None
+    if key in INTEGER_FIELDS:
+        try:
+            return int(raw)
+        except (ValueError, TypeError):
+            return raw
+    return raw
+
+
+def compute(rows):
+    return [{key: parse(key, row.get(key)) for key in FIELDS} for row in rows]
 
 
 if __name__ == "__main__":
-    from email_features.standalone import main
+    from email_features.family_cli import run
 
-    main("email_features.features.context")
+    run("context", compute)

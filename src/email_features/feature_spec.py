@@ -4,11 +4,39 @@ import json
 
 from email_features.paths import RESOURCES
 
+PACKAGE = "email_features.features."
+SEMANTIC = {"semantic_dimensions", "persuasion", "emotions"}
+
 ENTRIES = json.loads((RESOURCES / "feature_catalog.json").read_text("utf-8"))
-COLUMNS = [f["name"] for f in ENTRIES]
+COLUMNS = [entry["name"] for entry in ENTRIES]
 FAMILIES = {}
 MODULES = {}
-for f in ENTRIES:
-    FAMILIES.setdefault(f["family"], []).append(f["name"])
-    MODULES[f["family"]] = f["module"]
+for entry in ENTRIES:
+    FAMILIES.setdefault(entry["family"], []).append(entry["name"])
+    MODULES[entry["family"]] = entry["module"]
 assert len(COLUMNS) == len(set(COLUMNS))
+
+
+def family_modules():
+    """Short feature-module names (e.g. 'urls') in published order."""
+    return list(dict.fromkeys(module.removeprefix(PACKAGE) for module in MODULES.values()))
+
+
+def check_family_output(name, rows, results):
+    """A family must return one record per email with exactly its declared columns."""
+    if len(results) != len(rows):
+        raise AssertionError(f"Module changed row count: {name}")
+    declared = set(module_columns(name))
+    for values in results:
+        if set(values) != declared:
+            raise AssertionError(f"Unexpected fields from {name}: {set(values) ^ declared}")
+
+
+def module_columns(name):
+    """Columns declared for a feature module, in catalog order."""
+    return [
+        column
+        for family, columns in FAMILIES.items()
+        if MODULES[family] == PACKAGE + name
+        for column in columns
+    ]

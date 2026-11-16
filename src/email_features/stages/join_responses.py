@@ -4,16 +4,14 @@ The pivot table (one row per response) is the base of the join: every pivot row 
 matching user row and email-feature row are attached to it. Any unmatched or blank key stops the stage.
 """
 
-from __future__ import annotations
-
 import argparse
-from collections import Counter
-import csv
 import json
 from pathlib import Path
 
-from email_features.core import CSV_DELIMITER
-from email_features.tools.validate_participant_join import perform_join, read_table, verify_keys
+import pandas as pd
+
+from email_features.joins import perform_join, verify_keys
+from email_features.tables import read_table, write_table
 
 PIVOT_ID = "ID"
 USER_KEY = "user_id"
@@ -21,128 +19,103 @@ EMAIL_KEY = "email_id"
 FEATURES_KEY = "id"
 
 
+def duplicate_pairs(pivot):
+    """User/email pairs that occur in more than one pivot row, sorted numerically."""
+    pairs = pd.DataFrame(
+        {USER_KEY: pivot[USER_KEY].str.strip(), EMAIL_KEY: pivot[EMAIL_KEY].str.strip()}
+    )
+    repeated = pairs[pairs.duplicated(keep=False)]
+    entries = [
+        {
+            "user_id": user,
+            "email_id": email,
+            "rows": len(group),
+            "pivot_ids": pivot.loc[group.index, PIVOT_ID].tolist(),
+        }
+        for (user, email), group in repeated.groupby([USER_KEY, EMAIL_KEY])
+    ]
+    return sorted(entries, key=lambda entry: (int(entry["user_id"]), int(entry["email_id"])))
+
+
 def join_responses(
     pivot, users, features, *, pivot_prefix="", user_prefix="user_", stimulus_prefix="stimulus_"
 ):
-    """Join three (fields, rows) tables; returns (fields, rows, report)."""
-    pivot_fields, pivot_rows = pivot
-    user_fields, user_rows = users
-    feature_fields, feature_rows = features
+    """Join three DataFrames of strings; returns (joined table, report)."""
     for key in (PIVOT_ID, USER_KEY, EMAIL_KEY):
-        if key not in pivot_fields:
+        if key not in pivot.columns:
             raise ValueError(f"Missing pivot column: {key}")
-    ids = [r[PIVOT_ID].strip() for r in pivot_rows]
-    if not all(ids) or len(set(ids)) != len(ids):
+    ids = pivot[PIVOT_ID].str.strip()
+    if (ids == "").any() or ids.duplicated().any():
         raise ValueError(f"Pivot {PIVOT_ID} values must be unique and nonempty")
 
-    user_qa = verify_keys(user_rows, pivot_rows, email_key=USER_KEY, response_key=USER_KEY)
-    email_qa = verify_keys(
-        feature_rows, pivot_rows, email_key=FEATURES_KEY, response_key=EMAIL_KEY
-    )
+    user_checks = verify_keys(users, pivot, email_key=USER_KEY, response_key=USER_KEY)
+    email_checks = verify_keys(features, pivot, email_key=FEATURES_KEY, response_key=EMAIL_KEY)
 
     # Joins use the raw key names; pivot columns are renamed afterwards.
-    fields, rows = perform_join(
-        user_fields,
-        user_rows,
-        pivot_fields,
-        pivot_rows,
-        email_key=USER_KEY,
-        response_key=USER_KEY,
-        prefix=user_prefix,
+    joined = perform_join(
+        users, pivot, email_key=USER_KEY, response_key=USER_KEY, prefix=user_prefix
     )
-    fields, rows = perform_join(
-        feature_fields,
-        feature_rows,
-        fields,
-        rows,
-        email_key=FEATURES_KEY,
-        response_key=EMAIL_KEY,
-        prefix=stimulus_prefix,
+    joined = perform_join(
+        features, joined, email_key=FEATURES_KEY, response_key=EMAIL_KEY, prefix=stimulus_prefix
     )
     if pivot_prefix:
-        rename = {f: pivot_prefix + f for f in pivot_fields}
-        fields = [rename.get(f, f) for f in fields]
-        rows = [{rename.get(k, k): v for k, v in r.items()} for r in rows]
-    if len(set(fields)) != len(fields):
+        joined = joined.rename(columns={column: pivot_prefix + column for column in pivot.columns})
+    if joined.columns.duplicated().any():
         raise ValueError(
             "Column name collision in the joined table; adjust the prefixes in params.yaml"
         )
 
-    pairs = Counter((r[USER_KEY].strip(), r[EMAIL_KEY].strip()) for r in pivot_rows)
-    used_users = {r[USER_KEY].strip() for r in pivot_rows}
+    users_without_responses = set(users[USER_KEY].str.strip()) - set(pivot[USER_KEY].str.strip())
     report = {
-        "pivot_rows": len(pivot_rows),
-        "users_rows": len(user_rows),
-        "email_rows": len(feature_rows),
-        "joined_rows": len(rows),
-        "joined_columns": len(fields),
-        "users_without_responses": sorted(
-            {r[USER_KEY].strip() for r in user_rows} - used_users, key=int
-        ),
-        "duplicate_user_email_pairs": [
-            {
-                "user_id": u,
-                "email_id": e,
-                "rows": n,
-                "pivot_ids": [
-                    r[PIVOT_ID]
-                    for r in pivot_rows
-                    if (r[USER_KEY].strip(), r[EMAIL_KEY].strip()) == (u, e)
-                ],
-            }
-            for (u, e), n in sorted(pairs.items(), key=lambda kv: (int(kv[0][0]), int(kv[0][1])))
-            if n > 1
-        ],
+        "pivot_rows": len(pivot),
+        "users_rows": len(users),
+        "email_rows": len(features),
+        "joined_rows": len(joined),
+        "joined_columns": len(joined.columns),
+        "users_without_responses": sorted(users_without_responses, key=int),
+        "duplicate_user_email_pairs": duplicate_pairs(pivot),
         "prefixes": {"pivot": pivot_prefix, "users": user_prefix, "emails": stimulus_prefix},
-        "key_checks": {"users": user_qa, "emails": email_qa},
+        "key_checks": {"users": user_checks, "emails": email_checks},
         "join_cardinality": "many-to-one (pivot -> users) and many-to-one (pivot -> email features)",
     }
-    return fields, rows, report
-
-
-def write_csv(fields, rows, path):
-    p = Path(path)
-    p.parent.mkdir(parents=True, exist_ok=True)
-    with p.open("w", encoding="utf-8-sig", newline="") as handle:
-        writer = csv.DictWriter(
-            handle, fieldnames=fields, delimiter=CSV_DELIMITER, extrasaction="raise"
-        )
-        writer.writeheader()
-        writer.writerows(rows)
+    return joined, report
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("pivot_csv", help="Response pivot table (one row per user-email response)")
-    p.add_argument("users_csv", help="Users table, unique by user_id")
-    p.add_argument(
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("pivot_csv", help="Response pivot table (one row per user-email response)")
+    parser.add_argument("users_csv", help="Users table, unique by user_id")
+    parser.add_argument(
         "features_csv", help="Processed email feature CSV written by the assemble stage"
     )
-    p.add_argument("output_csv", help="Joined UTF-8 CSV, one row per pivot row")
-    p.add_argument("--report", required=True, help="JSON report with key checks and join counts")
-    p.add_argument("--pivot-prefix", default="", help="Prefix for the pivot columns; empty = none")
-    p.add_argument(
+    parser.add_argument("output_csv", help="Joined UTF-8 CSV, one row per pivot row")
+    parser.add_argument(
+        "--report", required=True, help="JSON report with key checks and join counts"
+    )
+    parser.add_argument(
+        "--pivot-prefix", default="", help="Prefix for the pivot columns; empty = none"
+    )
+    parser.add_argument(
         "--user-prefix", default="user_", help="Prefix for the users columns; empty = none"
     )
-    p.add_argument(
+    parser.add_argument(
         "--stimulus-prefix",
         default="stimulus_",
         help="Prefix for the email feature columns; empty = none",
     )
-    a = p.parse_args(argv)
-    fields, rows, report = join_responses(
-        read_table(a.pivot_csv),
-        read_table(a.users_csv),
-        read_table(a.features_csv),
-        pivot_prefix=a.pivot_prefix,
-        user_prefix=a.user_prefix,
-        stimulus_prefix=a.stimulus_prefix,
+    args = parser.parse_args(argv)
+    joined, report = join_responses(
+        read_table(args.pivot_csv),
+        read_table(args.users_csv),
+        read_table(args.features_csv),
+        pivot_prefix=args.pivot_prefix,
+        user_prefix=args.user_prefix,
+        stimulus_prefix=args.stimulus_prefix,
     )
-    write_csv(fields, rows, a.output_csv)
-    report_path = Path(a.report)
+    write_table(args.output_csv, joined)
+    report_path = Path(args.report)
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    print(f"Done: {len(rows)} responses x {len(fields)} columns; CSV: {a.output_csv}")
 
 
 if __name__ == "__main__":
