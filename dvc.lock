@@ -1080,3 +1080,37 @@ stages:
       hash: md5
       md5: e93dc20c00ab607cb00e71735d26dda1
       size: 34137
+  dist:
+    cmd: python -m email_features.stages.dist data/dist --emails 
+      data/processed/EmailFeatures.csv --users data/raw/users.csv --responses 
+      data/processed/EmailUserResponses.csv
+    deps:
+    - path: data/processed/EmailFeatures.csv
+      hash: md5
+      md5: 578acefb16aaaedea206395c97fbf814
+      size: 22909
+    - path: data/processed/EmailUserResponses.csv
+      hash: md5
+      md5: 75ba0f99e4f3caf996ee8361afdd934b
+      size: 4934430
+    - path: data/raw/users.csv
+      hash: md5
+      md5: 9da4776e4b5a38cd9a8af06374733a1d
+      size: 106086
+    - path: src/email_features/stages/dist.py
+      hash: md5
+      md5: 8c1098d8ded22a163309b0c57b198522
+      size: 1081
+    outs:
+    - path: data/dist/emails.csv
+      hash: md5
+      md5: 578acefb16aaaedea206395c97fbf814
+      size: 22909
+    - path: data/dist/users.csv
+      hash: md5
+      md5: 9da4776e4b5a38cd9a8af06374733a1d
+      size: 106086
+    - path: data/dist/users_responses_to_emails.csv
+      hash: md5
+      md5: 75ba0f99e4f3caf996ee8361afdd934b
+      size: 4934430

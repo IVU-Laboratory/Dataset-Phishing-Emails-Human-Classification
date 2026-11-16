@@ -209,3 +209,19 @@ stages:
       - data/processed/EmailUserResponses.csv
       - reports/RESPONSE_JOIN.json:
           cache: false
+
+  dist:
+    cmd: >-
+      python -m email_features.stages.dist data/dist
+      --emails data/processed/EmailFeatures.csv
+      --users data/raw/users.csv
+      --responses data/processed/EmailUserResponses.csv
+    deps:
+      - data/processed/EmailFeatures.csv
+      - data/raw/users.csv
+      - data/processed/EmailUserResponses.csv
+      - src/email_features/stages/dist.py
+    outs:
+      - data/dist/emails.csv
+      - data/dist/users.csv
+      - data/dist/users_responses_to_emails.csv
