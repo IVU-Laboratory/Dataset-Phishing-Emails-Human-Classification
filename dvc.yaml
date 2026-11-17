@@ -257,3 +257,14 @@ stages:
     outs:
       - reports/figures/age_distribution.pdf:
           cache: false
+
+  figure_difficulty_distribution:
+    cmd: >-
+      python -m email_features.stages.figure_difficulty_distribution
+      data/dist/emails.csv reports/figures/difficulty_distribution.pdf
+    deps:
+      - data/dist/emails.csv
+      - src/email_features/stages/figure_difficulty_distribution.py
+    outs:
+      - reports/figures/difficulty_distribution.pdf:
+          cache: false

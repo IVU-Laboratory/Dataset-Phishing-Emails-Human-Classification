@@ -1165,3 +1165,20 @@ stages:
       hash: md5
       md5: 3f8199e8f6b21cebf415aebd313a28d9
       size: 12704
+  figure_difficulty_distribution:
+    cmd: python -m email_features.stages.figure_difficulty_distribution 
+      data/dist/emails.csv reports/figures/difficulty_distribution.pdf
+    deps:
+    - path: data/dist/emails.csv
+      hash: md5
+      md5: 578acefb16aaaedea206395c97fbf814
+      size: 22909
+    - path: src/email_features/stages/figure_difficulty_distribution.py
+      hash: md5
+      md5: 80a3b535f81cd0d603b7029ca15976d6
+      size: 3572
+    outs:
+    - path: reports/figures/difficulty_distribution.pdf
+      hash: md5
+      md5: 3b34d0aa9f858bcc74d52276d9f499c7
+      size: 18364
