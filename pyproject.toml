@@ -7,11 +7,13 @@ requires-python = ">=3.11"
 dependencies = [
     "beautifulsoup4==4.14.3",
     "cmudict==1.1.3",
+    "matplotlib>=3.11.2",
     "nltk==3.9.2",
     "pandas>=3.1.1",
     "playwright>=1.65.2",
     "publicsuffixlist==1.1.2.20261115",
     "scikit-learn==1.8.0",
+    "scipy>=1.17.0",
     "soupsieve",
     "textblob==0.19.0",
     "tqdm>=4.70.1",
