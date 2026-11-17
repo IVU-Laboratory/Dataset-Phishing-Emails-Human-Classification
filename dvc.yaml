@@ -225,3 +225,21 @@ stages:
       - data/dist/emails.csv
       - data/dist/users.csv
       - data/dist/users_responses_to_emails.csv
+
+  figure_email_examples:
+    cmd: >-
+      python -m email_features.stages.figure_email_examples
+      data/interim/emails.json reports/figures
+      --genuine-id ${figure_email_examples.genuine_id}
+      --phishing-id ${figure_email_examples.phishing_id}
+    deps:
+      - data/interim/emails.json
+      - src/email_features/stages/figure_email_examples.py
+      - src/email_features/interim.py
+    params:
+      - figure_email_examples
+    outs:
+      - reports/figures/genuine_example.pdf:
+          cache: false
+      - reports/figures/phishing_example.pdf:
+          cache: false

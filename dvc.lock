@@ -1114,3 +1114,33 @@ stages:
       hash: md5
       md5: 75ba0f99e4f3caf996ee8361afdd934b
       size: 4934430
+  figure_email_examples:
+    cmd: python -m email_features.stages.figure_email_examples 
+      data/interim/emails.json reports/figures --genuine-id 9 --phishing-id 20
+    deps:
+    - path: data/interim/emails.json
+      hash: md5
+      md5: c3a3201ad45b798516de08d415cd277d
+      size: 766701
+    - path: src/email_features/interim.py
+      hash: md5
+      md5: 245164537a20216d3a3feaf14e03b70a
+      size: 491
+    - path: src/email_features/stages/figure_email_examples.py
+      hash: md5
+      md5: 5f3e29841fa2303f051e2402ca8f1d79
+      size: 3764
+    params:
+      params.yaml:
+        figure_email_examples:
+          genuine_id: '9'
+          phishing_id: '20'
+    outs:
+    - path: reports/figures/genuine_example.pdf
+      hash: md5
+      md5: ee22da77c7072c002e6d55dc58b6bd56
+      size: 93079
+    - path: reports/figures/phishing_example.pdf
+      hash: md5
+      md5: 44b9cc41c5c94f36b85027b9a9359566
+      size: 33918

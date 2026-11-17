@@ -21,3 +21,7 @@ join_responses:
   pivot_prefix: ""           # prefix for the response (pivot) columns; "" = none
   user_prefix: "user_"       # prefix for the columns from users.csv; "" = none
   stimulus_prefix: "stimulus_"  # prefix for the columns from EmailFeatures.csv; "" = none
+
+figure_email_examples:
+  genuine_id: "9"            # Nord Account password reset (genuine)
+  phishing_id: "20"          # Facebook account-verification alert (lookalike sender address)
