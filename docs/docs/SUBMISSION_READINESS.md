@@ -11,11 +11,16 @@ This checklist reflects the present repository and distinguishes objective softw
 - [x] The DVC pipeline supports offline deterministic extraction with a recorded semantic-label file; links are not fetched and HTML scripts are not executed.
 - [x] `dvc.lock` records every stage input and output hash, and executable tests are available; the CSV can be reconstructed from the input HTML/CSV.
 - [x] The automatic semantic annotations are described transparently as three readings by one assistant.
+- [x] Every field declares its acquisition method: 81 deterministic, 54 human-in-the-loop (31 coded and 23 contextual semantic) and 7 study metadata.
+- [x] One review and adjudication gate covers all 54 judgment fields, and a complete review is required before the validated export is accepted.
+- [x] The `validate` stage records that the distributed matrix is a baseline and not a complete human-validated release.
 - [x] The future participant-response join is documented and validated by a utility, but no participant responses have been assumed or merged.
 
 ## Author evidence required before calling this a validated public data release
 
-- [ ] **Human review:** obtain all independent reviewer-A and reviewer-B labels plus consensus decisions for the 828 category/email pairs, including the reported eight discrepancies. Compute per-category agreement and category-specific kappa from pre-consensus labels. Apply the consensus labels to a new dated/versioned table. Do not describe the current matrix as human-adjudicated.
+- [ ] **Human review:** obtain all independent reviewer-A and reviewer-B labels plus consensus decisions for the 1,944 field/email pairs (36 emails × 54 fields), including the reported eight discrepancies. Compute per-field agreement and kappa from pre-consensus labels. Apply the consensus labels to a new dated/versioned table with `email_features.tools.finalize_release`. Do not describe the current matrix as human-adjudicated. See the [HITL release checklist](HITL_RELEASE_CHECKLIST.md).
+- [ ] **Model proposals:** archive dated, hash-bound model-vote records for the 31 coded fields (the 23 semantic fields already have recorded same-assistant readings), or transparently qualify any unavailable prompts and outputs.
+- [ ] **Visual and MIME cues:** verify coding decisions based on rendered design, attachments and external-domain properties without overstating what is observable from the HTML.
 - [ ] **Original message-cue coding:** recover the operational coding instructions and evidence of quality control for the 27 existing coded variables (and original single-category persuasion/emotion labels); resolve unclear definitions before claiming independently verified annotations.
 - [ ] **Ethics:** provide study approval/consent details and verify permission to redistribute simulated messages and future human response data. Human-derived participant data may require the journal's Human Data Checklist and a controlled-access route, depending on sensitivity.
 - [ ] **Rights:** review brands, graphics, external HTML components, and any reused text or image assets. The source package does not itself establish permission to redistribute third-party material. Choose and record separate licenses as appropriate for code, metadata and message assets.

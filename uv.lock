@@ -1258,6 +1258,7 @@ dependencies = [
 openai = [
     { name = "openai" },
     { name = "pydantic" },
+    { name = "python-dotenv" },
 ]
 
 [package.dev-dependencies]
@@ -1278,6 +1279,7 @@ requires-dist = [
     { name = "playwright", specifier = ">=1.65.2" },
     { name = "publicsuffixlist", specifier = "==1.1.2.20261115" },
     { name = "pydantic", marker = "extra == 'openai'", specifier = ">=2.0" },
+    { name = "python-dotenv", marker = "extra == 'openai'", specifier = ">=1.0" },
     { name = "scikit-learn", specifier = "==1.8.0" },
     { name = "scipy", specifier = ">=1.17.0" },
     { name = "soupsieve" },

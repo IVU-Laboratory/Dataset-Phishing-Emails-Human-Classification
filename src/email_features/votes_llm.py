@@ -1,13 +1,15 @@
-"""Readings produced by an OpenAI model, only when explicitly requested.
+"""Readings produced by a language model, only when explicitly requested.
 
-`openai` and `pydantic` are an optional extra, so they are imported inside the functions that need them.
+The provider, model and request options come from the `llm` settings (see `llm.py`). `pydantic` is
+an optional extra, so it is imported inside the function that needs it.
 """
 
-import os
+from datetime import UTC, datetime
 from typing import Literal
 
 from tqdm import tqdm
 
+from email_features.llm import describe, make_client, structured_reply
 from email_features.semantic_prompts import (
     BINARY,
     DIMENSIONS,
@@ -18,6 +20,7 @@ from email_features.semantic_prompts import (
     SCALE,
 )
 from email_features.votes import check_one_vote, source_text
+from email_features.votes_recorded import digest
 
 
 def annotation_schema():
@@ -58,16 +61,12 @@ def user_prompt(body):
     )
 
 
-def openai_votes(rows, config):
+def llm_votes(rows, config):
     """(votes, evidence) per email: one separate request per reading lens."""
-    if not os.getenv("OPENAI_API_KEY"):
-        raise RuntimeError("OPENAI_API_KEY is required only for --method openai")
-    from openai import OpenAI
-
+    client = make_client(config.llm)
     schema = annotation_schema()
-    client = OpenAI(timeout=config.timeout, max_retries=config.retries)
     judgments = []
-    for row in tqdm(rows, desc="openai", unit="email"):
+    for row in tqdm(rows, desc="llm", unit="email"):
         body = source_text(row)
         if len(body) > config.max_characters:
             raise ValueError(
@@ -82,9 +81,7 @@ def openai_votes(rows, config):
                 {"role": "system", "content": system_prompt(lens)},
                 {"role": "user", "content": user_prompt(body)},
             ]
-            reply = client.responses.parse(
-                model=config.model, input=messages, text_format=schema, store=False
-            )
+            reply = structured_reply(client, config.llm, messages, schema)
             if getattr(reply, "status", None) != "completed" or reply.output_parsed is None:
                 raise RuntimeError(
                     f"Incomplete/refused model response for email {row['id']} pass {reading + 1}"
@@ -114,3 +111,31 @@ def openai_votes(rows, config):
             )
         )
     return judgments
+
+
+def vote_journal(rows, judgments, config):
+    """The `semantic_votes_v1` document of new readings, in the format `recorded_votes` replays."""
+    items = [
+        {
+            "id": row["id"],
+            "subject": row.get("subject", ""),
+            "body_text_sha256": digest(source_text(row)),
+            "passes": votes,
+            "excerpt": evidence["evidence_excerpt"],
+            "review_note_it": evidence["brief_rationale"],
+        }
+        for row, (votes, evidence) in zip(rows, judgments, strict=True)
+    ]
+    return {
+        "metadata": {
+            "schema_version": "semantic_votes_v1",
+            "source": (
+                "Language model API, separate requests to the SAME model, "
+                "not three independent agents"
+            ),
+            **describe(config.llm),
+            "timestamp_utc": datetime.now(UTC).isoformat(),
+            "human_review_status": "not_done",
+        },
+        "items": items,
+    }

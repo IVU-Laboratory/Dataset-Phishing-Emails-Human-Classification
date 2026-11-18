@@ -6,6 +6,7 @@ from email_features.paths import RESOURCES
 
 PACKAGE = "email_features.features."
 SEMANTIC = {"semantic_dimensions", "persuasion", "emotions"}
+CODED = {"context", "annotated_cues"}  # also take the coded judgment labels
 
 ENTRIES = json.loads((RESOURCES / "feature_catalog.json").read_text("utf-8"))
 COLUMNS = [entry["name"] for entry in ENTRIES]

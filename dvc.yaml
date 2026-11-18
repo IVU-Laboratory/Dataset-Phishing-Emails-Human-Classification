@@ -35,9 +35,13 @@ stages:
       data/interim/emails.json data/interim/semantic_labels.json
       --method ${annotate.method}
       --votes-file data/external/semantic_votes.json
-      --model "${annotate.model}"
-      --timeout ${annotate.timeout}
-      --retries ${annotate.retries}
+      --votes-output "${annotate.votes_output}"
+      --provider ${llm.provider}
+      --model "${llm.model}"
+      --reasoning-effort "${llm.reasoning_effort}"
+      --store ${llm.store}
+      --timeout ${llm.timeout}
+      --retries ${llm.retries}
       --max-characters ${annotate.max_characters}
     deps:
       - data/interim/emails.json
@@ -51,17 +55,77 @@ stages:
       - src/email_features/annotation.py
       - src/email_features/votes.py
       - src/email_features/votes_recorded.py
-      - src/email_features/votes_openai.py
+      - src/email_features/votes_llm.py
+      - src/email_features/llm.py
       - src/email_features/semantic_prompts.py
     params:
       - annotate
+      - llm
     outs:
       - data/interim/semantic_labels.json
 
-  features:
+  code_annotate:
+    cmd: >-
+      python -m email_features.stages.code_annotate
+      data/interim/emails.json data/interim/coded_labels.json
+      --method ${code_annotate.method}
+      --votes-file "${code_annotate.votes_file}"
+      --votes-output "${code_annotate.votes_output}"
+      --provider ${llm.provider}
+      --model "${llm.model}"
+      --reasoning-effort "${llm.reasoning_effort}"
+      --store ${llm.store}
+      --timeout ${llm.timeout}
+      --retries ${llm.retries}
+      --max-characters ${code_annotate.max_characters}
+    deps:
+      - data/interim/emails.json
+      - src/email_features/stages/code_annotate.py
+      - src/email_features/interim.py
+      - src/email_features/config.py
+      - src/email_features/html_text.py
+      - src/email_features/text_utils.py
+      - src/email_features/paths.py
+      - src/email_features/feature_spec.py
+      - src/email_features/resources/feature_catalog.json
+      - src/email_features/semantic_prompts.py
+      - src/email_features/coded_prompts.py
+      - src/email_features/coded_annotation.py
+      - src/email_features/coded_votes.py
+      - src/email_features/coded_votes_recorded.py
+      - src/email_features/coded_votes_llm.py
+      - src/email_features/llm.py
+      - src/email_features/votes_recorded.py
+    params:
+      - code_annotate
+      - llm
+    outs:
+      - data/interim/coded_labels.json
+
+  coded_features:
     foreach:
       - context
       - annotated_cues
+    do:
+      cmd: >-
+        python -m email_features.features.${item}
+        data/interim/emails.json data/interim/coded_labels.json
+        data/interim/features/${item}.json
+      deps:
+        - data/interim/emails.json
+        - data/interim/coded_labels.json
+        - src/email_features/family_cli.py
+        - src/email_features/interim.py
+        - src/email_features/features/${item}.py
+        - src/email_features/feature_spec.py
+        - src/email_features/coded_prompts.py
+        - src/email_features/paths.py
+        - src/email_features/resources/feature_catalog.json
+      outs:
+        - data/interim/features/${item}.json
+
+  features:
+    foreach:
       - text
       - html
       - urls
@@ -172,6 +236,7 @@ stages:
       - src/email_features/paths.py
       - src/email_features/semantic_prompts.py
       - src/email_features/resources/feature_catalog.json
+      - src/email_features/resources/evidence_inventory.json
     outs:
       - reports/TECHNICAL_VALIDATION.json:
           cache: false

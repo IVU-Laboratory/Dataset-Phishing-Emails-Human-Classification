@@ -20,3 +20,4 @@ docs/site/
 
 # Ruff stuff:
 .ruff_cache/
+!.env.example

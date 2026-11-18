@@ -1,5 +1,16 @@
 {
-  "release_status": "automatic-annotation release candidate; independent human adjudication NOT yet evidenced",
+  "release_status": "reproducible_baseline_not_full_human_validated_release",
+  "judgment_protocol": "model_proposals_two_independent_reviewers_consensus",
+  "complete_review_grid_bundled": false,
+  "acquisition_method_counts": {
+    "study_metadata": 7,
+    "human_in_the_loop": 54,
+    "deterministic": 81
+  },
+  "judgment_fields": 54,
+  "recorded_model_proposal_field_count": 23,
+  "complete_model_proposal_archive_for_all_fields_available": false,
+  "planned_full_human_review_slots": 1944,
   "row_count": 36,
   "field_count": 142,
   "column_groups": {
@@ -80,9 +91,10 @@
   "annotator_independence": "Three repeated readings by one assistant; not three independent annotators",
   "independent_human_reviewer_labels_supplied": false,
   "human_kappa": "not computable without paired human ratings",
-  "participant_responses_supplied": false,
+  "participant_responses_included_in_this_release": false,
   "participant_join_key": "id on email side; expected email_id or configured equivalent on responses side",
   "published_csv_sha256": "c750bf669bbcf0a500f8685a8fd43cdc80451480945c3cba63f2d082b53ad63b",
   "source_html_archive_sha256": "4ece631c9cdf6586c87a74d781e8622717e0d6439f5693697a5812f9e60145f4",
-  "source_csv_sha256": "916e69e1bacecc88b53d6505dfc0977509cd3c8168f034f5c461e773fa4e6bb2"
+  "source_csv_sha256": "916e69e1bacecc88b53d6505dfc0977509cd3c8168f034f5c461e773fa4e6bb2",
+  "evidence_inventory_sha256": "ec6f9c4bf4acab83a08a70f70c4815a0fd673a23c3b42d38fbcb7b042da5d9f2"
 }

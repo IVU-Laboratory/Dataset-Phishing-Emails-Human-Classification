@@ -6,25 +6,25 @@ stages:
     deps:
     - path: src/email_features/feature_spec.py
       hash: md5
-      md5: 46d7b2de7b019fbb0561b6bb514d4312
-      size: 1431
+      md5: 02c57f37c58f5e37c4df56f3581d42da
+      size: 1508
     - path: src/email_features/paths.py
       hash: md5
       md5: 91ae2d1015badc983ed741059d23dad5
       size: 437
     - path: src/email_features/resources/feature_catalog.json
       hash: md5
-      md5: cc5c9ebd59b2ed336bcc27fafac62ac9
-      size: 45015
+      md5: 1f709e5da01dbe2592650d777ae9807b
+      size: 59528
     - path: src/email_features/stages/dictionary.py
       hash: md5
-      md5: fd88590ca284dd8d9737f46903802935
-      size: 1771
+      md5: 274c116c28a4dde9c4757c8702d3a9fa
+      size: 3688
     outs:
     - path: docs/docs/FEATURE_DICTIONARY.md
       hash: md5
-      md5: bd7173b5dda49accfcdc86cbba661360
-      size: 25244
+      md5: f81306f5efb164e0851904e0e9d1e448
+      size: 34678
   prepare:
     cmd: python -m email_features.stages.prepare data/raw/emails.csv 
       data/interim/emails.json --source zip --html-zip data/raw/emails.zip 
@@ -46,8 +46,8 @@ stages:
       size: 501189
     - path: src/email_features/config.py
       hash: md5
-      md5: 4755dc34627ebc59330a22ffd0247bf7
-      size: 884
+      md5: 00f5fb47fc59f0facfa35dd54f880dc3
+      size: 1548
     - path: src/email_features/html_text.py
       hash: md5
       md5: a99e98d6009566d36a7afc99e862712c
@@ -94,8 +94,9 @@ stages:
   annotate:
     cmd: python -m email_features.stages.annotate data/interim/emails.json 
       data/interim/semantic_labels.json --method recorded --votes-file 
-      data/external/semantic_votes.json --model "" --timeout 120.0 --retries 2 
-      --max-characters 30000
+      data/external/semantic_votes.json --votes-output "" --provider openai 
+      --model "gpt-6.1-sol" --reasoning-effort "high" --store false --timeout 
+      120.0 --retries 2 --max-characters 120000
     deps:
     - path: data/external/semantic_votes.json
       hash: md5
@@ -107,12 +108,12 @@ stages:
       size: 766701
     - path: src/email_features/annotation.py
       hash: md5
-      md5: fed2307e76696e2e0e9fdc29e29c92b4
-      size: 2679
+      md5: c488d805c74615de4e75c1e0a0182646
+      size: 2987
     - path: src/email_features/config.py
       hash: md5
-      md5: 4755dc34627ebc59330a22ffd0247bf7
-      size: 884
+      md5: 00f5fb47fc59f0facfa35dd54f880dc3
+      size: 1548
     - path: src/email_features/html_text.py
       hash: md5
       md5: a99e98d6009566d36a7afc99e862712c
@@ -121,6 +122,10 @@ stages:
       hash: md5
       md5: 245164537a20216d3a3feaf14e03b70a
       size: 491
+    - path: src/email_features/llm.py
+      hash: md5
+      md5: 553a669e4fc42443d040d4c354418a65
+      size: 3712
     - path: src/email_features/paths.py
       hash: md5
       md5: 91ae2d1015badc983ed741059d23dad5
@@ -131,8 +136,8 @@ stages:
       size: 4670
     - path: src/email_features/stages/annotate.py
       hash: md5
-      md5: 514098f10ad42c6c4292f513cc1a4c48
-      size: 2011
+      md5: 941dabcd5de9e8f4f8b7af3a968bd3d1
+      size: 2002
     - path: src/email_features/text_utils.py
       hash: md5
       md5: 6e9fd97c83e08ae419f70f58db57f095
@@ -141,10 +146,10 @@ stages:
       hash: md5
       md5: d4dcfd36a241b67d09f7a86912d44365
       size: 1295
-    - path: src/email_features/votes_openai.py
+    - path: src/email_features/votes_llm.py
       hash: md5
-      md5: 8f0b3b06383292b2cceaaf644b114cd6
-      size: 4148
+      md5: bf1c27036e4ac1a4e671ccbf62f27ac2
+      size: 5063
     - path: src/email_features/votes_recorded.py
       hash: md5
       md5: 7ca29bd532a4196c26783ea02730a53c
@@ -153,10 +158,15 @@ stages:
       params.yaml:
         annotate:
           method: recorded
-          model: ''
+          votes_output: ''
+          max_characters: 120000
+        llm:
+          provider: openai
+          model: gpt-6.1-sol
+          reasoning_effort: high
+          store: false
           timeout: 120.0
           retries: 2
-          max_characters: 30000
     outs:
     - path: data/interim/semantic_labels.json
       hash: md5
@@ -176,12 +186,12 @@ stages:
       size: 1834
     - path: src/email_features/family_cli.py
       hash: md5
-      md5: e9681e39be6f1f65bd18e1c63a38b720
-      size: 1856
+      md5: 7bb0ad18b49c77c369aaf715c1ad9fcc
+      size: 2536
     - path: src/email_features/feature_spec.py
       hash: md5
-      md5: 46d7b2de7b019fbb0561b6bb514d4312
-      size: 1431
+      md5: 02c57f37c58f5e37c4df56f3581d42da
+      size: 1508
     - path: src/email_features/features/text.py
       hash: md5
       md5: b4c0e39356b2ab0b15dcf5f850b363ab
@@ -204,8 +214,8 @@ stages:
       size: 437
     - path: src/email_features/resources/feature_catalog.json
       hash: md5
-      md5: cc5c9ebd59b2ed336bcc27fafac62ac9
-      size: 45015
+      md5: 1f709e5da01dbe2592650d777ae9807b
+      size: 59528
     - path: src/email_features/resources/lexicons.json
       hash: md5
       md5: 9eea385db679c79b38c53ad4a5bef1c2
@@ -237,12 +247,12 @@ stages:
       size: 1834
     - path: src/email_features/family_cli.py
       hash: md5
-      md5: e9681e39be6f1f65bd18e1c63a38b720
-      size: 1856
+      md5: 7bb0ad18b49c77c369aaf715c1ad9fcc
+      size: 2536
     - path: src/email_features/feature_spec.py
       hash: md5
-      md5: 46d7b2de7b019fbb0561b6bb514d4312
-      size: 1431
+      md5: 02c57f37c58f5e37c4df56f3581d42da
+      size: 1508
     - path: src/email_features/features/html.py
       hash: md5
       md5: 632b8f537b451c4f0f2f429aa1c3df40
@@ -265,8 +275,8 @@ stages:
       size: 437
     - path: src/email_features/resources/feature_catalog.json
       hash: md5
-      md5: cc5c9ebd59b2ed336bcc27fafac62ac9
-      size: 45015
+      md5: 1f709e5da01dbe2592650d777ae9807b
+      size: 59528
     - path: src/email_features/resources/lexicons.json
       hash: md5
       md5: 9eea385db679c79b38c53ad4a5bef1c2
@@ -298,12 +308,12 @@ stages:
       size: 1834
     - path: src/email_features/family_cli.py
       hash: md5
-      md5: e9681e39be6f1f65bd18e1c63a38b720
-      size: 1856
+      md5: 7bb0ad18b49c77c369aaf715c1ad9fcc
+      size: 2536
     - path: src/email_features/feature_spec.py
       hash: md5
-      md5: 46d7b2de7b019fbb0561b6bb514d4312
-      size: 1431
+      md5: 02c57f37c58f5e37c4df56f3581d42da
+      size: 1508
     - path: src/email_features/features/urls.py
       hash: md5
       md5: 53dc4c589e8a4f0771a307b04a0e9afa
@@ -326,8 +336,8 @@ stages:
       size: 437
     - path: src/email_features/resources/feature_catalog.json
       hash: md5
-      md5: cc5c9ebd59b2ed336bcc27fafac62ac9
-      size: 45015
+      md5: 1f709e5da01dbe2592650d777ae9807b
+      size: 59528
     - path: src/email_features/resources/lexicons.json
       hash: md5
       md5: 9eea385db679c79b38c53ad4a5bef1c2
@@ -359,12 +369,12 @@ stages:
       size: 1834
     - path: src/email_features/family_cli.py
       hash: md5
-      md5: e9681e39be6f1f65bd18e1c63a38b720
-      size: 1856
+      md5: 7bb0ad18b49c77c369aaf715c1ad9fcc
+      size: 2536
     - path: src/email_features/feature_spec.py
       hash: md5
-      md5: 46d7b2de7b019fbb0561b6bb514d4312
-      size: 1431
+      md5: 02c57f37c58f5e37c4df56f3581d42da
+      size: 1508
     - path: src/email_features/features/lexical.py
       hash: md5
       md5: e3a4258562939c4880b7025af7d8f6d3
@@ -387,8 +397,8 @@ stages:
       size: 437
     - path: src/email_features/resources/feature_catalog.json
       hash: md5
-      md5: cc5c9ebd59b2ed336bcc27fafac62ac9
-      size: 45015
+      md5: 1f709e5da01dbe2592650d777ae9807b
+      size: 59528
     - path: src/email_features/resources/lexicons.json
       hash: md5
       md5: 9eea385db679c79b38c53ad4a5bef1c2
@@ -420,12 +430,12 @@ stages:
       size: 1834
     - path: src/email_features/family_cli.py
       hash: md5
-      md5: e9681e39be6f1f65bd18e1c63a38b720
-      size: 1856
+      md5: 7bb0ad18b49c77c369aaf715c1ad9fcc
+      size: 2536
     - path: src/email_features/feature_spec.py
       hash: md5
-      md5: 46d7b2de7b019fbb0561b6bb514d4312
-      size: 1431
+      md5: 02c57f37c58f5e37c4df56f3581d42da
+      size: 1508
     - path: src/email_features/features/readability.py
       hash: md5
       md5: 3a1eb238e5b1f4e46cafc0fd94de7bb8
@@ -448,8 +458,8 @@ stages:
       size: 437
     - path: src/email_features/resources/feature_catalog.json
       hash: md5
-      md5: cc5c9ebd59b2ed336bcc27fafac62ac9
-      size: 45015
+      md5: 1f709e5da01dbe2592650d777ae9807b
+      size: 59528
     - path: src/email_features/resources/lexicons.json
       hash: md5
       md5: 9eea385db679c79b38c53ad4a5bef1c2
@@ -481,12 +491,12 @@ stages:
       size: 1834
     - path: src/email_features/family_cli.py
       hash: md5
-      md5: e9681e39be6f1f65bd18e1c63a38b720
-      size: 1856
+      md5: 7bb0ad18b49c77c369aaf715c1ad9fcc
+      size: 2536
     - path: src/email_features/feature_spec.py
       hash: md5
-      md5: 46d7b2de7b019fbb0561b6bb514d4312
-      size: 1431
+      md5: 02c57f37c58f5e37c4df56f3581d42da
+      size: 1508
     - path: src/email_features/features/sentiment.py
       hash: md5
       md5: 234564cc8dcde96a43936d82ed44dd35
@@ -509,8 +519,8 @@ stages:
       size: 437
     - path: src/email_features/resources/feature_catalog.json
       hash: md5
-      md5: cc5c9ebd59b2ed336bcc27fafac62ac9
-      size: 45015
+      md5: 1f709e5da01dbe2592650d777ae9807b
+      size: 59528
     - path: src/email_features/resources/lexicons.json
       hash: md5
       md5: 9eea385db679c79b38c53ad4a5bef1c2
@@ -539,12 +549,12 @@ stages:
       size: 32311
     - path: src/email_features/family_cli.py
       hash: md5
-      md5: e9681e39be6f1f65bd18e1c63a38b720
-      size: 1856
+      md5: 7bb0ad18b49c77c369aaf715c1ad9fcc
+      size: 2536
     - path: src/email_features/feature_spec.py
       hash: md5
-      md5: 46d7b2de7b019fbb0561b6bb514d4312
-      size: 1431
+      md5: 02c57f37c58f5e37c4df56f3581d42da
+      size: 1508
     - path: src/email_features/features/semantic_dimensions.py
       hash: md5
       md5: aedc475e79c99422669e64dab81ae580
@@ -559,8 +569,8 @@ stages:
       size: 437
     - path: src/email_features/resources/feature_catalog.json
       hash: md5
-      md5: cc5c9ebd59b2ed336bcc27fafac62ac9
-      size: 45015
+      md5: 1f709e5da01dbe2592650d777ae9807b
+      size: 59528
     outs:
     - path: data/interim/features/semantic_dimensions.json
       hash: md5
@@ -576,12 +586,12 @@ stages:
       size: 32311
     - path: src/email_features/family_cli.py
       hash: md5
-      md5: e9681e39be6f1f65bd18e1c63a38b720
-      size: 1856
+      md5: 7bb0ad18b49c77c369aaf715c1ad9fcc
+      size: 2536
     - path: src/email_features/feature_spec.py
       hash: md5
-      md5: 46d7b2de7b019fbb0561b6bb514d4312
-      size: 1431
+      md5: 02c57f37c58f5e37c4df56f3581d42da
+      size: 1508
     - path: src/email_features/features/persuasion.py
       hash: md5
       md5: fdbc79b7b0bd2e8aa6a16822a02a0fcd
@@ -596,8 +606,8 @@ stages:
       size: 437
     - path: src/email_features/resources/feature_catalog.json
       hash: md5
-      md5: cc5c9ebd59b2ed336bcc27fafac62ac9
-      size: 45015
+      md5: 1f709e5da01dbe2592650d777ae9807b
+      size: 59528
     outs:
     - path: data/interim/features/persuasion.json
       hash: md5
@@ -613,12 +623,12 @@ stages:
       size: 32311
     - path: src/email_features/family_cli.py
       hash: md5
-      md5: e9681e39be6f1f65bd18e1c63a38b720
-      size: 1856
+      md5: 7bb0ad18b49c77c369aaf715c1ad9fcc
+      size: 2536
     - path: src/email_features/feature_spec.py
       hash: md5
-      md5: 46d7b2de7b019fbb0561b6bb514d4312
-      size: 1431
+      md5: 02c57f37c58f5e37c4df56f3581d42da
+      size: 1508
     - path: src/email_features/features/emotions.py
       hash: md5
       md5: 0b728e38066d6b3e8c6da961b0d8cc09
@@ -633,8 +643,8 @@ stages:
       size: 437
     - path: src/email_features/resources/feature_catalog.json
       hash: md5
-      md5: cc5c9ebd59b2ed336bcc27fafac62ac9
-      size: 45015
+      md5: 1f709e5da01dbe2592650d777ae9807b
+      size: 59528
     outs:
     - path: data/interim/features/emotions.json
       hash: md5
@@ -700,12 +710,12 @@ stages:
       size: 32311
     - path: src/email_features/config.py
       hash: md5
-      md5: 4755dc34627ebc59330a22ffd0247bf7
-      size: 884
+      md5: 00f5fb47fc59f0facfa35dd54f880dc3
+      size: 1548
     - path: src/email_features/feature_spec.py
       hash: md5
-      md5: 46d7b2de7b019fbb0561b6bb514d4312
-      size: 1431
+      md5: 02c57f37c58f5e37c4df56f3581d42da
+      size: 1508
     - path: src/email_features/feature_table.py
       hash: md5
       md5: b53adad30f341003341facb2348fc27e
@@ -720,8 +730,8 @@ stages:
       size: 437
     - path: src/email_features/resources/feature_catalog.json
       hash: md5
-      md5: cc5c9ebd59b2ed336bcc27fafac62ac9
-      size: 45015
+      md5: 1f709e5da01dbe2592650d777ae9807b
+      size: 59528
     - path: src/email_features/stages/assemble.py
       hash: md5
       md5: 106b6f3b7f697d4794be034157338fee
@@ -758,8 +768,8 @@ stages:
       size: 22909
     - path: src/email_features/feature_spec.py
       hash: md5
-      md5: 46d7b2de7b019fbb0561b6bb514d4312
-      size: 1431
+      md5: 02c57f37c58f5e37c4df56f3581d42da
+      size: 1508
     - path: src/email_features/interim.py
       hash: md5
       md5: 245164537a20216d3a3feaf14e03b70a
@@ -768,18 +778,22 @@ stages:
       hash: md5
       md5: 91ae2d1015badc983ed741059d23dad5
       size: 437
+    - path: src/email_features/resources/evidence_inventory.json
+      hash: md5
+      md5: 640fb415d6c3dd31b59599edea48ab11
+      size: 944
     - path: src/email_features/resources/feature_catalog.json
       hash: md5
-      md5: cc5c9ebd59b2ed336bcc27fafac62ac9
-      size: 45015
+      md5: 1f709e5da01dbe2592650d777ae9807b
+      size: 59528
     - path: src/email_features/semantic_prompts.py
       hash: md5
       md5: ac8c07d6e724dd1a6cc8f610562bfd58
       size: 4670
     - path: src/email_features/stages/validate.py
       hash: md5
-      md5: 6910fa52d0091f7c1edde1f14fcde266
-      size: 4619
+      md5: 21bbb214a1424f786a2fac268cadd1f9
+      size: 5318
     - path: src/email_features/tables.py
       hash: md5
       md5: ab92423605dc16938eef617a76fc0a42
@@ -787,25 +801,25 @@ stages:
     outs:
     - path: reports/TECHNICAL_VALIDATION.json
       hash: md5
-      md5: 94880d5c7eccbb6f02b1f00fdec0cbe0
-      size: 3123
+      md5: 4e09e129ee102d264ae4bc080e41ccf5
+      size: 3621
   validation_report:
     cmd: python -m email_features.stages.validation_report 
       reports/TECHNICAL_VALIDATION.json reports/TECHNICAL_VALIDATION.md
     deps:
     - path: reports/TECHNICAL_VALIDATION.json
       hash: md5
-      md5: 94880d5c7eccbb6f02b1f00fdec0cbe0
-      size: 3123
+      md5: 4e09e129ee102d264ae4bc080e41ccf5
+      size: 3621
     - path: src/email_features/stages/validation_report.py
       hash: md5
-      md5: 35f2788469bb05fd1bafe8f38362aa88
-      size: 4117
+      md5: b6fdc09971569110716e36e4ffb65b9d
+      size: 4886
     outs:
     - path: reports/TECHNICAL_VALIDATION.md
       hash: md5
-      md5: 54db58e0e41ec9b102d8c0cb7fd464f0
-      size: 3040
+      md5: f6e57df29f9f1a26344979192f6e5551
+      size: 3333
   join_responses:
     cmd: python -m email_features.stages.join_responses 
       data/raw/emails_users_pivot.csv data/raw/users.csv 
@@ -1099,7 +1113,7 @@ stages:
       size: 106086
     - path: src/email_features/stages/dist.py
       hash: md5
-      md5: 8c1098d8ded22a163309b0c57b198522
+      md5: 2b7a85c6b42fff9679a0e93b017fafe5
       size: 1081
     outs:
     - path: data/dist/emails.csv
@@ -1182,3 +1196,188 @@ stages:
       hash: md5
       md5: 3b34d0aa9f858bcc74d52276d9f499c7
       size: 18364
+  code_annotate:
+    cmd: python -m email_features.stages.code_annotate data/interim/emails.json 
+      data/interim/coded_labels.json --method source --votes-file "" 
+      --votes-output "" --provider openai --model "gpt-6.1-sol" 
+      --reasoning-effort "high" --store false --timeout 120.0 --retries 2 
+      --max-characters 120000
+    deps:
+    - path: data/interim/emails.json
+      hash: md5
+      md5: c3a3201ad45b798516de08d415cd277d
+      size: 766701
+    - path: src/email_features/coded_annotation.py
+      hash: md5
+      md5: 965986b39585b6b73c49b6f601a7c431
+      size: 3586
+    - path: src/email_features/coded_prompts.py
+      hash: md5
+      md5: ff484a72c30b432909c54fe3ede95a4d
+      size: 3727
+    - path: src/email_features/coded_votes.py
+      hash: md5
+      md5: 150fc2e7469900222dabe3d5e60f54d6
+      size: 1633
+    - path: src/email_features/coded_votes_llm.py
+      hash: md5
+      md5: 38bb4f221dc87af2cfee312514294ad8
+      size: 4188
+    - path: src/email_features/coded_votes_recorded.py
+      hash: md5
+      md5: 61110d8c9e9af9fc6759ebd17d310860
+      size: 1474
+    - path: src/email_features/config.py
+      hash: md5
+      md5: 00f5fb47fc59f0facfa35dd54f880dc3
+      size: 1548
+    - path: src/email_features/feature_spec.py
+      hash: md5
+      md5: 02c57f37c58f5e37c4df56f3581d42da
+      size: 1508
+    - path: src/email_features/html_text.py
+      hash: md5
+      md5: a99e98d6009566d36a7afc99e862712c
+      size: 3831
+    - path: src/email_features/interim.py
+      hash: md5
+      md5: 245164537a20216d3a3feaf14e03b70a
+      size: 491
+    - path: src/email_features/llm.py
+      hash: md5
+      md5: 553a669e4fc42443d040d4c354418a65
+      size: 3712
+    - path: src/email_features/paths.py
+      hash: md5
+      md5: 91ae2d1015badc983ed741059d23dad5
+      size: 437
+    - path: src/email_features/resources/feature_catalog.json
+      hash: md5
+      md5: 1f709e5da01dbe2592650d777ae9807b
+      size: 59528
+    - path: src/email_features/semantic_prompts.py
+      hash: md5
+      md5: ac8c07d6e724dd1a6cc8f610562bfd58
+      size: 4670
+    - path: src/email_features/stages/code_annotate.py
+      hash: md5
+      md5: 6f41c9abd245b415316825b1c7215c0c
+      size: 2204
+    - path: src/email_features/text_utils.py
+      hash: md5
+      md5: 6e9fd97c83e08ae419f70f58db57f095
+      size: 1106
+    - path: src/email_features/votes_recorded.py
+      hash: md5
+      md5: 7ca29bd532a4196c26783ea02730a53c
+      size: 1771
+    params:
+      params.yaml:
+        code_annotate:
+          method: source
+          votes_file: ''
+          votes_output: ''
+          max_characters: 120000
+        llm:
+          provider: openai
+          model: gpt-6.1-sol
+          reasoning_effort: high
+          store: false
+          timeout: 120.0
+          retries: 2
+    outs:
+    - path: data/interim/coded_labels.json
+      hash: md5
+      md5: fb7225e138dd6b3ca3f1356f3e5e55fe
+      size: 40433
+  coded_features@context:
+    cmd: python -m email_features.features.context data/interim/emails.json 
+      data/interim/coded_labels.json data/interim/features/context.json
+    deps:
+    - path: data/interim/coded_labels.json
+      hash: md5
+      md5: fb7225e138dd6b3ca3f1356f3e5e55fe
+      size: 40433
+    - path: data/interim/emails.json
+      hash: md5
+      md5: c3a3201ad45b798516de08d415cd277d
+      size: 766701
+    - path: src/email_features/coded_prompts.py
+      hash: md5
+      md5: ff484a72c30b432909c54fe3ede95a4d
+      size: 3727
+    - path: src/email_features/family_cli.py
+      hash: md5
+      md5: 7bb0ad18b49c77c369aaf715c1ad9fcc
+      size: 2536
+    - path: src/email_features/feature_spec.py
+      hash: md5
+      md5: 02c57f37c58f5e37c4df56f3581d42da
+      size: 1508
+    - path: src/email_features/features/context.py
+      hash: md5
+      md5: f3f5a8c9c0fa361d7e746198f422a316
+      size: 979
+    - path: src/email_features/interim.py
+      hash: md5
+      md5: 245164537a20216d3a3feaf14e03b70a
+      size: 491
+    - path: src/email_features/paths.py
+      hash: md5
+      md5: 91ae2d1015badc983ed741059d23dad5
+      size: 437
+    - path: src/email_features/resources/feature_catalog.json
+      hash: md5
+      md5: 1f709e5da01dbe2592650d777ae9807b
+      size: 59528
+    outs:
+    - path: data/interim/features/context.json
+      hash: md5
+      md5: bfaf0270d011deccd4e7c3ca44e7d802
+      size: 14502
+  coded_features@annotated_cues:
+    cmd: python -m email_features.features.annotated_cues 
+      data/interim/emails.json data/interim/coded_labels.json 
+      data/interim/features/annotated_cues.json
+    deps:
+    - path: data/interim/coded_labels.json
+      hash: md5
+      md5: fb7225e138dd6b3ca3f1356f3e5e55fe
+      size: 40433
+    - path: data/interim/emails.json
+      hash: md5
+      md5: c3a3201ad45b798516de08d415cd277d
+      size: 766701
+    - path: src/email_features/coded_prompts.py
+      hash: md5
+      md5: ff484a72c30b432909c54fe3ede95a4d
+      size: 3727
+    - path: src/email_features/family_cli.py
+      hash: md5
+      md5: 7bb0ad18b49c77c369aaf715c1ad9fcc
+      size: 2536
+    - path: src/email_features/feature_spec.py
+      hash: md5
+      md5: 02c57f37c58f5e37c4df56f3581d42da
+      size: 1508
+    - path: src/email_features/features/annotated_cues.py
+      hash: md5
+      md5: 6b4f16717ed01a5351508dcf3bf9b2ec
+      size: 399
+    - path: src/email_features/interim.py
+      hash: md5
+      md5: 245164537a20216d3a3feaf14e03b70a
+      size: 491
+    - path: src/email_features/paths.py
+      hash: md5
+      md5: 91ae2d1015badc983ed741059d23dad5
+      size: 437
+    - path: src/email_features/resources/feature_catalog.json
+      hash: md5
+      md5: 1f709e5da01dbe2592650d777ae9807b
+      size: 59528
+    outs:
+    - path: data/interim/features/annotated_cues.json
+      hash: md5
+      md5: e93dc20c00ab607cb00e71735d26dda1
+      size: 34137

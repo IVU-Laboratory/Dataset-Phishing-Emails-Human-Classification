@@ -7,12 +7,24 @@ prepare:
   max_html_bytes: 10000000   # size limit for one HTML file
   max_archive_bytes: 100000000  # uncompressed size limit for the HTML archive
 
+llm:
+  provider: openai
+  model: gpt-6.1-sol
+  reasoning_effort: high
+  store: false
+  timeout: 120.0
+  retries: 2
+
 annotate:
-  method: recorded           # recorded | openai | static | none
-  model: ""                  # required only for method: openai
-  timeout: 120.0             # openai only
-  retries: 2                 # openai only
-  max_characters: 30000      # openai only
+  method: recorded           # recorded | llm | static | none
+  votes_output: ""
+  max_characters: 120000
+
+code_annotate:
+  method: source             # source | recorded | llm | none
+  votes_file: ""
+  votes_output: ""
+  max_characters: 120000
 
 assemble:
   float_precision: 8         # decimal places kept for floating-point values in the CSV

@@ -4,8 +4,8 @@ The files are copied byte for byte, so each released file has the same hash as i
 """
 
 import argparse
-import shutil
 from pathlib import Path
+import shutil
 
 
 def main(argv=None):

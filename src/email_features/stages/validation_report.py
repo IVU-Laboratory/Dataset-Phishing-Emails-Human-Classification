@@ -11,6 +11,7 @@ def render_markdown(stats):
     class_counts = stats["class_counts"]
     constant = stats["constant_fields"]
     duplicates = stats["identical_value_pattern_groups"]
+    methods = stats["acquisition_method_counts"]
     lines = [
         "# Technical validation report",
         "",
@@ -23,6 +24,11 @@ def render_markdown(stats):
         (
             f"- **Feature matrix:** {stats['row_count']} rows, {stats['field_count']} columns "
             "(comma-delimited UTF-8 CSV)."
+        ),
+        (
+            f"- **Methods:** {methods['deterministic']} deterministic features; "
+            f"{methods['human_in_the_loop']} HITL-method features; "
+            f"{methods['study_metadata']} study metadata fields."
         ),
         f"- **Email identifiers:** unique; {stats['reciprocal_pairs']} reciprocal counterpart pairs.",
         "- **Schema:** CSV headers match the machine-readable feature catalog exactly.",
@@ -44,8 +50,19 @@ def render_markdown(stats):
             "No inter-human agreement statistics can be supported by these records."
         ),
         (
-            "- **Human review status:** ratings from two independent human coders and the reconciled labels have not "
-            "been supplied in this release; no human-validated label set is claimed."
+            f"- **Unified HITL method ({stats['judgment_fields']} fields):** the code implements "
+            "model candidates, independent human ratings, and consensus in one shared review workflow."
+        ),
+        (
+            "- **Evidence availability:** the included archive has model readings for "
+            f"{stats['recorded_model_proposal_field_count']} feature dimensions. A complete "
+            f"{stats['planned_full_human_review_slots']:,}-slot independent human review and "
+            "reconciliation record is not bundled."
+        ),
+        (
+            f"- **Human review status:** no complete independently double-reviewed, "
+            f"consensus-adjudicated {stats['judgment_fields']}-field dataset is claimed; "
+            "no kappa value can be inferred."
         ),
         "- **Behavioral response data:** not included; email `id` provides the future relationship key.",
         "",
@@ -62,15 +79,15 @@ def render_markdown(stats):
         "",
         "## Reproduction and scope",
         "",
-        "Run `python -m unittest discover -s tests -v`, then execute the command in the top-level README.",
+        "Run `dvc repro`, as described in the top-level README.",
         (
             "No network requests to email links are made. The code cannot infer MIME, DNS, certificate, WHOIS "
             "or live website properties from these HTML stimuli."
         ),
-        "The optional OpenAI API path has an interface-level mocked test, but no live API execution is claimed.",
+        "No live execution of the optional OpenAI API path is claimed.",
         (
-            "Original supplied message-cue annotations are preserved; independent verification of their coding "
-            "protocol is not represented by software tests."
+            "Source mode imports baseline feature values for comparison; it does not execute the "
+            "model or human validation stages."
         ),
         "",
         "## Sample-dependent equal-value groups",

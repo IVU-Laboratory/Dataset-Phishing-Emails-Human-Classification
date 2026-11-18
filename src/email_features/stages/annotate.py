@@ -5,6 +5,7 @@ import argparse
 from email_features.annotation import annotate
 from email_features.config import AnnotationConfig
 from email_features.interim import read_json, write_json
+from email_features.llm import add_arguments, config_from
 from email_features.paths import DATA_EXTERNAL
 
 
@@ -15,29 +16,28 @@ def main(argv=None):
         "output_json", help="Interim JSON with one set of contextual labels per email"
     )
     parser.add_argument(
-        "--method", choices=["recorded", "openai", "static", "none"], default="recorded"
+        "--method", choices=["recorded", "llm", "static", "none"], default="recorded"
     )
     parser.add_argument("--votes-file", default=str(DATA_EXTERNAL / "semantic_votes.json"))
     parser.add_argument(
-        "--model", help="OpenAI API model identifier (required for --method openai)"
+        "--votes-output", help="New file for the model readings (required for --method llm)"
     )
-    parser.add_argument("--timeout", type=float, default=120.0)
-    parser.add_argument("--retries", type=int, default=2)
-    parser.add_argument("--max-characters", type=int, default=30000)
+    parser.add_argument("--max-characters", type=int, default=120000)
+    add_arguments(parser)
     args = parser.parse_args(argv)
-    if args.method == "openai" and not args.model:
-        parser.error("--model is required for API annotation")
-    if args.retries < 0 or args.timeout <= 0 or args.max_characters <= 0:
-        parser.error("Invalid API parameters")
+    llm = config_from(args, parser)
+    if args.method == "llm" and not (llm.model and args.votes_output):
+        parser.error("--model and --votes-output are required for --method llm")
+    if args.max_characters <= 0:
+        parser.error("--max-characters must be positive")
 
     rows = read_json(args.emails_json)["rows"]
     config = AnnotationConfig(
         method=args.method,
         votes_file=args.votes_file,
-        model=args.model,
-        timeout=args.timeout,
-        retries=args.retries,
+        votes_output=args.votes_output or None,
         max_characters=args.max_characters,
+        llm=llm,
     )
     labels, agreement = annotate(rows, config)
     write_json(

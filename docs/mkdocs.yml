@@ -5,6 +5,7 @@ nav:
   - Getting started: getting-started.md
   - Feature dictionary: FEATURE_DICTIONARY.md
   - Annotation protocol: ANNOTATION_PROTOCOL.md
+  - HITL release checklist: HITL_RELEASE_CHECKLIST.md
   - Data linkage: DATA_LINKAGE.md
   - Licensing and citation: LICENSING_AND_CITATION.md
   - Submission readiness: SUBMISSION_READINESS.md

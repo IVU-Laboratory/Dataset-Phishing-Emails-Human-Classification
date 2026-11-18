@@ -1,9 +1,11 @@
 """Contextual semantic labels: three readings per email, the majority of each category kept."""
 
 from collections import Counter
+import json
+from pathlib import Path
 
 from email_features.semantic_prompts import FEATURES, READINGS
-from email_features.votes_openai import openai_votes
+from email_features.votes_llm import llm_votes, vote_journal
 from email_features.votes_recorded import recorded_votes
 
 
@@ -59,8 +61,12 @@ def annotate(rows, config):
         return [{"sem_" + name + "_final": None for name in FEATURES} for _ in rows], None
     if config.method == "recorded":
         judgments = recorded_votes(rows, config.votes_file)
-    elif config.method == "openai":
-        judgments = openai_votes(rows, config)
+    elif config.method == "llm":
+        judgments = llm_votes(rows, config)
+        destination = Path(config.votes_output)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        with destination.open("x", encoding="utf-8") as file:
+            json.dump(vote_journal(rows, judgments, config), file, ensure_ascii=False, indent=2)
     else:
         raise ValueError("Unknown semantic annotation method")
     return aggregate_semantic_labels(rows, judgments), vote_agreement(judgments)

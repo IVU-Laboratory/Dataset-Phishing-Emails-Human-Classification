@@ -1,6 +1,6 @@
 """Settings of the stages that take them. Plain data: no third-party imports."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 CSV_DELIMITER = ","
 FLOAT_PRECISION = 8
@@ -23,12 +23,37 @@ class SourceConfig:
 
 
 @dataclass
+class LLMConfig:
+    """Which language model answers, and how. Shared by every stage that calls one.
+
+    A None option is not sent, so the provider default applies.
+    """
+
+    provider: str = "openai"
+    model: str | None = None
+    reasoning_effort: str | None = None
+    store: bool = False
+    timeout: float = 120.0
+    retries: int = 2
+
+
+@dataclass
 class AnnotationConfig:
     """How `annotate` obtains the contextual semantic labels."""
 
     method: str = "none"
     votes_file: str | None = None
-    model: str | None = None
-    timeout: float = 120.0
-    retries: int = 2
-    max_characters: int = 30000
+    votes_output: str | None = None
+    max_characters: int = 120000
+    llm: LLMConfig = field(default_factory=LLMConfig)
+
+
+@dataclass
+class CodedConfig:
+    """How `code_annotate` obtains the 31 coded judgment fields."""
+
+    method: str = "source"
+    votes_file: str | None = None
+    votes_output: str | None = None
+    max_characters: int = 120000
+    llm: LLMConfig = field(default_factory=LLMConfig)
