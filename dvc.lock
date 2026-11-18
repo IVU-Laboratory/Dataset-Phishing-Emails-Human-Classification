@@ -1490,3 +1490,24 @@ stages:
       hash: md5
       md5: 883e33ed0856777b277d9279c75b5745
       size: 17027
+  figure_stp_distribution:
+    cmd: python -m email_features.stages.figure_stp_distribution 
+      data/dist/users.csv reports/figures/stp_distribution.pdf
+    deps:
+    - path: data/dist/users.csv
+      hash: md5
+      md5: 9da4776e4b5a38cd9a8af06374733a1d
+      size: 106086
+    - path: src/email_features/figure_style.py
+      hash: md5
+      md5: 3a06acfa374d3dcfd8ea53154cfac7b0
+      size: 2656
+    - path: src/email_features/stages/figure_stp_distribution.py
+      hash: md5
+      md5: d6cbeb62183dec16f536a8db0aa5d931
+      size: 945
+    outs:
+    - path: reports/figures/stp_distribution.pdf
+      hash: md5
+      md5: 140dffc3e663fb7221b097234353fad6
+      size: 18906

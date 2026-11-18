@@ -394,3 +394,15 @@ stages:
     outs:
       - reports/figures/tei_distribution.pdf:
           cache: false
+
+  figure_stp_distribution:
+    cmd: >-
+      python -m email_features.stages.figure_stp_distribution
+      data/dist/users.csv reports/figures/stp_distribution.pdf
+    deps:
+      - data/dist/users.csv
+      - src/email_features/stages/figure_stp_distribution.py
+      - src/email_features/figure_style.py
+    outs:
+      - reports/figures/stp_distribution.pdf:
+          cache: false
