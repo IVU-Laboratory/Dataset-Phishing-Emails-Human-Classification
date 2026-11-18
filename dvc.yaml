@@ -370,3 +370,15 @@ stages:
     outs:
       - reports/figures/accuracy_distribution.pdf:
           cache: false
+
+  figure_bfi_distribution:
+    cmd: >-
+      python -m email_features.stages.figure_bfi_distribution
+      data/dist/users.csv reports/figures/bfi_distribution.pdf
+    deps:
+      - data/dist/users.csv
+      - src/email_features/stages/figure_bfi_distribution.py
+      - src/email_features/figure_style.py
+    outs:
+      - reports/figures/bfi_distribution.pdf:
+          cache: false
