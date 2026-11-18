@@ -1469,3 +1469,24 @@ stages:
       hash: md5
       md5: 48fc0ec73b17c8129dcf480829596a44
       size: 16531
+  figure_tei_distribution:
+    cmd: python -m email_features.stages.figure_tei_distribution 
+      data/dist/users.csv reports/figures/tei_distribution.pdf
+    deps:
+    - path: data/dist/users.csv
+      hash: md5
+      md5: 9da4776e4b5a38cd9a8af06374733a1d
+      size: 106086
+    - path: src/email_features/figure_style.py
+      hash: md5
+      md5: fc0c078507f396baddce0de60f74c0b3
+      size: 2479
+    - path: src/email_features/stages/figure_tei_distribution.py
+      hash: md5
+      md5: 3aedb9b4631648dec8b8871bbd6aee31
+      size: 704
+    outs:
+    - path: reports/figures/tei_distribution.pdf
+      hash: md5
+      md5: 5880e86bce8c18fac0b4e98b80e4f505
+      size: 17013
