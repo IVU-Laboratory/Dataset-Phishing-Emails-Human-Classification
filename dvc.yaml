@@ -358,3 +358,15 @@ stages:
     outs:
       - reports/figures/internet_hours_distribution.pdf:
           cache: false
+
+  figure_accuracy_distribution:
+    cmd: >-
+      python -m email_features.stages.figure_accuracy_distribution
+      data/dist/users.csv reports/figures/accuracy_distribution.pdf
+    deps:
+      - data/dist/users.csv
+      - src/email_features/stages/figure_accuracy_distribution.py
+      - src/email_features/figure_style.py
+    outs:
+      - reports/figures/accuracy_distribution.pdf:
+          cache: false
