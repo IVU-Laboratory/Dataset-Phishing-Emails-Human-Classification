@@ -1385,3 +1385,24 @@ stages:
       hash: md5
       md5: e93dc20c00ab607cb00e71735d26dda1
       size: 34137
+  figure_gender_distribution:
+    cmd: python -m email_features.stages.figure_gender_distribution 
+      data/dist/users.csv reports/figures/gender_distribution.pdf
+    deps:
+    - path: data/dist/users.csv
+      hash: md5
+      md5: 9da4776e4b5a38cd9a8af06374733a1d
+      size: 106086
+    - path: src/email_features/figure_style.py
+      hash: md5
+      md5: fc0c078507f396baddce0de60f74c0b3
+      size: 2479
+    - path: src/email_features/stages/figure_gender_distribution.py
+      hash: md5
+      md5: a2c82b4a67d53acdb8e894e6d98538dd
+      size: 1225
+    outs:
+    - path: reports/figures/gender_distribution.pdf
+      hash: md5
+      md5: 8a87471768a2f89e43552eb7996127fe
+      size: 11363
