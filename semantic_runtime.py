@@ -18,7 +18,8 @@ def labels(rows,cfg):
         result=[{'sem_'+key+'_final':None for key in FEATURES} for _ in rows]
     else:
         a=Namespace(votes_file=cfg.votes_file,votes=3,model=cfg.model,
-            timeout=cfg.timeout,retries=cfg.retries,max_characters=cfg.max_characters)
+            timeout=cfg.timeout,retries=cfg.retries,max_characters=cfg.max_characters,
+            semantic_votes_output=getattr(cfg,'semantic_votes_output',None))
         if cfg.semantic_method=='recorded':triplets=recorded_votes(rows,a)
         elif cfg.semantic_method=='openai':triplets=openai_votes(rows,a)
         else:raise ValueError('Unknown semantic annotation method')

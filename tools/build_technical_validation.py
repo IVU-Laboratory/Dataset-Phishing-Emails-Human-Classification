@@ -18,7 +18,9 @@ def main():
     excel_fields=[c.value for c in next(ws.iter_rows(min_row=1,max_row=1))]
     x.close()
     ids=[r['id'] for r in rows]
-    from feature_spec import COLUMNS,FAMILIES
+    from feature_spec import COLUMNS,FAMILIES,ENTRIES
+    from collections import Counter as MethodCounter
+    method_counts=dict(MethodCounter(x["acquisition_method"] for x in ENTRIES))
     if fields!=COLUMNS or excel_fields!=fields or sheets!=['EmailFeatures']:
         raise ValueError('Feature catalog, CSV, and XLSX are not aligned')
     if shape != [len(rows),len(fields)] or len(set(ids))!=len(ids):
@@ -48,7 +50,11 @@ def main():
             elif best==2:majority+=1
             else:no_majority+=1
     stats={
-        'release_status':'automatic-annotation release candidate; independent human adjudication NOT yet evidenced',
+         'release_status':'reproducible_baseline_not_full_human_validated_release','judgment_protocol':'model_proposals_two_independent_reviewers_consensus','complete_review_grid_bundled':False,
+        'acquisition_method_counts':method_counts,
+         'judgment_fields':54,'recorded_model_proposal_field_count':23,
+        'complete_model_proposal_archive_for_all_fields_available':False,
+        'planned_full_human_review_slots':54*len(rows),
         'row_count':len(rows),'field_count':len(fields),
         'column_groups':{n:len(names) for n,names in FAMILIES.items()},
         'class_counts':dict(Counter(r['phishing'] for r in rows)),
@@ -66,8 +72,9 @@ def main():
         'annotator_independence':'Three repeated readings by one assistant; not three independent annotators',
         'independent_human_reviewer_labels_supplied':False,
         'human_kappa':'not computable without paired human ratings',
-        'participant_responses_supplied':False,
+        'participant_responses_included_in_this_release':False,
         'participant_join_key':'id on email side; expected email_id or configured equivalent on responses side',
+        'evidence_inventory_sha256':sha(ROOT/'assets/evidence_inventory.json'),
         'published_csv_sha256':sha(csvfile),
         'source_html_archive_sha256':sha(ROOT/'data/emails.zip'),
         'source_csv_sha256':sha(source_csv),
@@ -78,13 +85,16 @@ def main():
         'This document reports only checks supported by the distributed files and code.', '',
         f'- **Stimuli:** {len(rows)} HTML emails ({stats["class_counts"].get("0",0)} genuine; {stats["class_counts"].get("1",0)} phishing).',
         f'- **Feature matrix:** {len(rows)} rows, {len(fields)} columns, one Excel worksheet.',
+        f'- **Methods:** {method_counts["deterministic"]} deterministic features; {method_counts["human_in_the_loop"]} HITL-method features; {method_counts["study_metadata"]} study metadata fields.',
         f'- **Email identifiers:** unique; {len(pairs)//2} reciprocal counterpart pairs.',
         '- **Schema:** CSV/XLSX headers match the machine-readable feature catalog exactly.',
         f'- **Constant columns in this sample:** {len(zeros)}: '+(', '.join('`'+a+'`' for a in zeros) or 'none')+'.',
         f'- **Identical value-pattern groups in this sample:** {len(duplicates)}. This is not evidence of conceptual equivalence.',
         f'- **Recorded contextual judgments:** {stats["recorded_semantic_votes"]} individual votes; {unanimity} unanimous final categories, {majority} two-of-three, {no_majority} without a majority.',
         '- **Independence caveat:** all three recorded annotation readings came from the same assistant. No inter-human agreement statistics can be supported by these records.',
-        '- **Human review status:** ratings from two independent human coders and the reconciled labels have not been supplied in this release; no human-validated label set is claimed.',
+        '- **Unified HITL method (54 fields):** the code implements model candidates, independent human ratings, and consensus in one shared review workflow.',
+        '- **Evidence availability:** the included archive has model readings for 23 feature dimensions. A complete 1,944-slot independent human review and reconciliation record is not bundled.',
+        '- **Human review status:** no complete independently double-reviewed, consensus-adjudicated 54-field dataset is claimed; no kappa value can be inferred.',
         '- **Behavioral response data:** not included; email `id` provides the future relationship key.',
         '', '## Missing observations', '',
         'Blank values indicate missing, inapplicable or undefined information, not zero.', '',
@@ -95,7 +105,7 @@ def main():
         'Run `python -m unittest discover -s tests -v`, then execute the command in the top-level README.',
         'No network requests to email links are made. The code cannot infer MIME, DNS, certificate, WHOIS or live website properties from these HTML stimuli.',
         'The optional OpenAI API path has an interface-level mocked test, but no live API execution is claimed.',
-        'Original supplied message-cue annotations are preserved; independent verification of their coding protocol is not represented by software tests.',
+        'Source mode imports baseline feature values for comparison; it does not execute the model or human validation stages.',
         '', '## Sample-dependent equal-value groups','',
     ])
     for group in duplicates:lines.append('- '+', '.join(f'`{x}`' for x in group))

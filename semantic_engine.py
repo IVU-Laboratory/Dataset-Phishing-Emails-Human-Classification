@@ -1,5 +1,6 @@
 """Check recorded judgments, call an LLM when explicitly requested, and aggregate votes."""
 import argparse,hashlib,json,os
+from datetime import datetime,timezone
 from collections import Counter
 from pathlib import Path
 from typing import Literal
@@ -55,7 +56,7 @@ def openai_votes(rows:list[dict],a:argparse.Namespace):
     from openai import OpenAI
     schema=annotation_schema()
     client=OpenAI(timeout=a.timeout,max_retries=a.retries)
-    res=[]
+    res=[];journal=[]
     for row in rows:
         body=source_text(row);passes=[];evidence=[]
         if len(body)>a.max_characters:raise ValueError('Email exceeds --max-characters; refusing silent truncation: '+row['id'])
@@ -77,8 +78,20 @@ def openai_votes(rows:list[dict],a:argparse.Namespace):
             if excerpt and ' '.join(excerpt.split()).casefold() not in ' '.join(body.split()).casefold():
                 raise ValueError('Model provided a nonverbatim evidence excerpt for id '+row['id'])
             passes.append(obj);evidence.append((excerpt,note))
-        res.append((passes,{'evidence_excerpt':next((s for s,n in evidence if s),''),
-                            'brief_rationale':' | '.join(n for s,n in evidence)}))
+        excerpt=next((s for s,n in evidence if s),'')
+        note=' | '.join(n for s,n in evidence)
+        res.append((passes,{'evidence_excerpt':excerpt,'brief_rationale':note}))
+        journal.append({'id':row['id'],'subject':row['subject'],
+                        'body_text_sha256':digest(body),'passes':passes,
+                        'excerpt':excerpt,'review_note_it':note})
+    if getattr(a,'semantic_votes_output',None):
+        path=Path(a.semantic_votes_output);path.parent.mkdir(parents=True,exist_ok=True)
+        obj={'metadata':{'schema_version':'semantic_votes_v1',
+                'source':'Fresh API readings; same model, separate calls; no independent human validation',
+                'model':a.model,'timestamp_utc':datetime.now(timezone.utc).isoformat(),
+                'human_review_status':'not_done'},'items':journal}
+        with path.open('x',encoding='utf-8') as f:
+            json.dump(obj,f,ensure_ascii=False,indent=2)
     return res
 
 def aggregate_semantic_labels(rows, judgments):

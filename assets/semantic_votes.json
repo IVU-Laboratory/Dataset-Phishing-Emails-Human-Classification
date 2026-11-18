@@ -9,8 +9,8 @@
     ],
     "scale": "0=absent/not relevant;1=weak;2=moderate;3=strong;4=very strong",
     "binary": "0/1 cue observed in message, not user emotion",
-    "excluded_from_annotation": "Original class labels phishing, original persuasion and emotional labels, original 27 manual annotations. These are never used as input to vote functions.",
-    "source_body": "cleaned original HTML archive linked by explicit id mapping",
+    "excluded_from_annotation": "Study ground-truth class, existing message annotations, and participant responses. These are never used as input to vote functions.",
+    "source_body": "cleaned HTML stimulus archive linked by explicit id mapping",
     "created_on": "2026-11-12",
     "schema_version": "semantic_votes_v1",
     "pp_names": [

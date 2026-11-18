@@ -1,14 +1,25 @@
 {
-  "release_type": "review_candidate",
-  "version": "0.9.0-rc.1",
-  "date": "2026-11-13",
-  "dataset": "EmailFeatures",
-  "email_stimuli": 36,
-  "columns": 142,
-  "excel_worksheets": 1,
-  "semantic_labels": "three recorded readings by one assistant, majority-aggregated",
-  "human_review_status": "independent reviewer judgments and adjudicated labels not supplied; pending",
-  "participant_data_status": "separate CSV not supplied and not merged",
-  "publication_status": "not deposited; DOI and license not assigned",
-  "rights_and_ethics": "requires author verification before public release"
+  "schema_version": "release_status_v2",
+  "version": "0.11.0-rc.1",
+  "date": "2026-11-17",
+  "artifact": "EmailFeatures",
+  "status": "reproducible_baseline_not_full_human_validated_release",
+  "email_count": 36,
+  "column_count": 142,
+  "worksheets": 1,
+  "acquisition_method_counts": {
+    "deterministic": 81,
+    "human_in_the_loop": 54,
+    "study_metadata": 7
+  },
+  "judgment_protocol": "LLM_proposals__two_independent_human_reviews__adjudication",
+  "LLM_readings_available_in_archive_for_n_fields": 23,
+  "reviewer_pair_evidence_complete_for_all_54_fields": false,
+  "complete_review_rows_required": 1944,
+  "human_agreement_statistics_reliably_computable_from_bundled_ratings": false,
+  "response_data_included": false,
+  "response_linkage": "email id",
+  "human_validated_release_requires": "--human-ratings with a complete, valid two-reviewer and consensus grid",
+  "license_and_public_deposit": "authors_to_complete",
+  "evidence_inventory": "assets/evidence_inventory.json"
 }

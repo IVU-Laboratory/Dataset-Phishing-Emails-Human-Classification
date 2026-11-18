@@ -1,40 +1,24 @@
-# Scientific Data Data Descriptor: pre-submission readiness review
+# Scientific Data: prerelease verification
 
-This checklist reflects the present repository and distinguishes objective software checks from scientific/ethical evidence that must be supplied by the authors. It is **not** a claim of acceptance or of completed human validation.
+The project contains **36 emails, 142 columns, 81 deterministic fields, 54 HITL-method fields, and 7 experimental metadata columns**. `FEATURE_DICTIONARY.md` is generated from the same ordered catalog used by Python.
 
-## Verified in the current files
+## Verified software and baseline facts
 
-- [x] The 36 simulated HTML email stimuli are available in a source archive and matched to the input CSV through an explicit ID-to-file mapping.
-- [x] There are 36 unique email IDs and 12 reciprocal counterpart pairs.
-- [x] The machine-readable feature matrix has 142 columns and one worksheet (`EmailFeatures`), with a matching CSV.
-- [x] The source scripts are separated into conceptual feature families and share one ordered catalog and dictionary.
-- [x] The CLI supports offline deterministic extraction with a recorded semantic-label file; links are not fetched and HTML scripts are not executed.
-- [x] A run manifest and executable tests are available; the CSV can be reconstructed from the input HTML/CSV.
-- [x] The automatic semantic annotations are described transparently as three readings by one assistant.
-- [x] The future participant-response join is documented and validated by a utility, but no participant responses have been assumed or merged.
+- [x] One-sheet Excel and semicolon-delimited CSV preserve the feature schema.
+- [x] Text, HTML, URL, lexical, readability and sentiment extractors are executable.
+- [x] LLM proposal code exists for every judgment-dependent field, with typed responses and three perspectives from one model.
+- [x] One human review / adjudication gate covers all 54 judgment fields.
+- [x] Complete review is required before the validated export is accepted.
+- [x] Email IDs and counterpart links can be checked independently of participant data.
+- [x] Tests guard against fabricated human agreement and mismatched recorded model votes.
 
-## Author evidence required before calling this a validated public data release
+## Required for a fully validated deposit
 
-- [ ] **Human review:** obtain all independent reviewer-A and reviewer-B labels plus consensus decisions for the 828 category/email pairs, including the reported eight discrepancies. Compute per-category agreement and category-specific kappa from pre-consensus labels. Apply the consensus labels to a new dated/versioned table. Do not describe the current matrix as human-adjudicated.
-- [ ] **Original message-cue coding:** recover the operational coding instructions and evidence of quality control for the 27 existing coded variables (and original single-category persuasion/emotion labels); resolve unclear definitions before claiming independently verified annotations.
-- [ ] **Ethics:** provide study approval/consent details and verify permission to redistribute simulated messages and future human response data. Human-derived participant data may require the journal's Human Data Checklist and a controlled-access route, depending on sensitivity.
-- [ ] **Rights:** review brands, graphics, external HTML components, and any reused text or image assets. The source package does not itself establish permission to redistribute third-party material. Choose and record separate licenses as appropriate for code, metadata and message assets.
-- [ ] **Metadata completeness:** document stimulus construction, experimental conditions, sampling/balancing, participant exposure protocol, and any warning conditions. The original CSV has warning fields with a constant or missing value; do not interpret those as participant-level intervention assignments.
-- [ ] **Permanent deposit:** reserve an appropriate persistent repository record/DOI for the full data release and an archived version of the code; add real URLs to the manuscript's Data Records, Data Availability, and Code Availability sections.
-- [ ] **Release citation/metadata:** fill real author names, institution, license, version, date, ORCID and DOI in a machine-readable citation file; do not ship placeholders as factual author metadata.
+- [ ] Archive true LLM model-vote records or transparently qualify any unavailable prompts/outputs.
+- [ ] Supply complete, independently recorded reviewer A/B judgments and their adjudicated consensus, or explicitly qualify the limits of evidence if records are unavailable.
+- [ ] Verify coding decisions based on rendered visual design, simulated HTML, attachments and alleged external-domain properties without overstating what is observable.
+- [ ] Calculate reliability statistics only from the reviewer-specific pre-reconciliation data.
+- [ ] Rebuild and version the validated 36×142 export, archive SHA256s and a provenance/validation manifest.
+- [ ] Complete data ethics and redistribution-rights review, documentation, licensing and permanent deposit DOI.
 
-## Data Descriptor organization
-
-Use the headings required by the journal: Background & Summary, Methods, Data Records, Technical Validation, Usage Notes as appropriate, Data Availability, Code Availability, References, and applicable ethics and author declarations. This dataset describes stimuli and their features; it does **not** yet contain participant-response data. Avoid presenting a feature-rich table as if it already demonstrates behavioral findings.
-
-## Reviewer transparency
-
-Avoid claiming that 3 API-based agents created the current ratings. API mode provides a reproducible optional *future* implementation; the recorded labels were created via the assistant. Do not label an unreviewed semantic table human-validated. For reproducibility, provide the actual codes, normalized source texts, prompts for new API runs, model identifiers/versions and dates when available, and the reviewer-specific review record after completion.
-
-## Primary editorial sources
-
-- https://www.nature.com/sdata/publish/submission-guidelines
-- https://www.nature.com/sdata/policies/data-policies
-- https://www.nature.com/sdata/policies/editorial-and-publishing-policies
-
-These are guidance links, not a substitute for checking the applicable requirements on the date of submission.
+**Scope:** Participant response and questionnaire tables remain separate and join via email ID; this repository alone is not a participant dataset. Classification is not an observed click. The current `release/` feature matrix is a baseline and is **not** a complete human-adjudicated 54-feature release.

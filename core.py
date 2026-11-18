@@ -24,11 +24,15 @@ class Config:
     seed:int=42
     source_mapping_min_similarity:float=.80
     semantic_method:str='none'
+    coded_method:str='source'
+    coded_votes_file:str|None=None
+    coded_votes_output:str|None=None
     votes_file:str|None=None
+    semantic_votes_output:str|None=None
     model:str|None=None
     timeout:float=120.0
     retries:int=2
-    max_characters:int=30000
+    max_characters:int=120000
 
 def read_csv(path,delimiter='auto'):
     with Path(path).open(encoding='utf-8-sig',newline='') as f:
