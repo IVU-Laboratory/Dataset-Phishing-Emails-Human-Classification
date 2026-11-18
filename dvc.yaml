@@ -317,6 +317,7 @@ stages:
     deps:
       - data/dist/users.csv
       - src/email_features/stages/figure_age_distribution.py
+      - src/email_features/figure_style.py
     params:
       - figure_age_distribution
     outs:

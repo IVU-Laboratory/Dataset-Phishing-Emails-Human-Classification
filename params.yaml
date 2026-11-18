@@ -39,4 +39,4 @@ figure_email_examples:
   phishing_id: "20"          # Facebook account-verification alert (lookalike sender address)
 
 figure_age_distribution:
-  bin_width: 3               # histogram bin width, in years
+  bin_width: 5               # histogram bin width, in years

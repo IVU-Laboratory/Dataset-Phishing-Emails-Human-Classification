@@ -1,20 +1,15 @@
 """Stage `figure_age_distribution`: histogram of participant ages as a vector PDF.
 
-Bars use the accent blue of the Scientific Data article template (#3498c3). The figure has no
-title: the caption is set in the paper.
+The dashed line marks the median. The figure has no title: the caption is set in the paper.
 """
 
 import argparse
 
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from scipy.stats import gaussian_kde
 
-BAR_COLOR = "#3498c3"
-EDGE_COLOR = "#1d5a78"
-TEXT_COLOR = "#222222"
-FIGURE_SIZE_INCHES = (5.0, 3.2)
+from email_features.figure_style import BLUE, DARK_BLUE, new_panel, save_panel
 
 
 def main(argv=None):
@@ -27,29 +22,21 @@ def main(argv=None):
     ages = pd.read_csv(args.users)["age"].dropna()
     bin_edges = np.arange(ages.min(), ages.max() + args.bin_width + 1, args.bin_width)
 
-    plt.rcParams.update(
-        {
-            "pdf.fonttype": 42,  # embed TrueType glyphs, so the text stays text
-            "font.size": 9,
-            "text.color": TEXT_COLOR,
-            "axes.labelcolor": TEXT_COLOR,
-            "xtick.color": TEXT_COLOR,
-            "ytick.color": TEXT_COLOR,
-        }
-    )
-    fig, ax = plt.subplots(figsize=FIGURE_SIZE_INCHES)
-    ax.hist(ages, bins=bin_edges, color=BAR_COLOR, edgecolor=EDGE_COLOR, linewidth=0.6)
+    fig, ax = new_panel()
+    ax.hist(ages, bins=bin_edges, color=BLUE, edgecolor=DARK_BLUE, linewidth=0.6)
 
     # Density estimate scaled from "per year" to "per bin", so it shares the count axis.
     grid = np.linspace(ages.min(), ages.max(), 300)
     density = gaussian_kde(ages)(grid)
-    ax.plot(grid, density * len(ages) * args.bin_width, color=EDGE_COLOR, linewidth=1.4)
+    ax.plot(grid, density * len(ages) * args.bin_width, color=DARK_BLUE, linewidth=1.2)
+
+    median = ages.median()
+    ax.axvline(median, color="black", linestyle="--", linewidth=1)
+    ax.text(median + 1, ax.get_ylim()[1] * 0.95, f"Median = {median:g}", va="top")
 
     ax.set_xlabel("Age (years)")
     ax.set_ylabel("Number of participants")
-    ax.spines[["top", "right"]].set_visible(False)
-    fig.tight_layout()
-    fig.savefig(args.output, metadata={"CreationDate": None, "Creator": None})
+    save_panel(fig, ax, args.output)
 
 
 if __name__ == "__main__":

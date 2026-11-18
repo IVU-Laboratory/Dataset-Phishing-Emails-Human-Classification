@@ -1160,25 +1160,29 @@ stages:
       size: 33918
   figure_age_distribution:
     cmd: python -m email_features.stages.figure_age_distribution 
-      data/dist/users.csv reports/figures/age_distribution.pdf --bin-width 3
+      data/dist/users.csv reports/figures/age_distribution.pdf --bin-width 5
     deps:
     - path: data/dist/users.csv
       hash: md5
       md5: 9da4776e4b5a38cd9a8af06374733a1d
       size: 106086
+    - path: src/email_features/figure_style.py
+      hash: md5
+      md5: fc0c078507f396baddce0de60f74c0b3
+      size: 2479
     - path: src/email_features/stages/figure_age_distribution.py
       hash: md5
-      md5: 6bb6afb5963cf3f7b78e9b8ebe631d76
-      size: 1944
+      md5: 7272017f81e5564731c5a09d8535e374
+      size: 1556
     params:
       params.yaml:
         figure_age_distribution:
-          bin_width: 3
+          bin_width: 5
     outs:
     - path: reports/figures/age_distribution.pdf
       hash: md5
-      md5: 3f8199e8f6b21cebf415aebd313a28d9
-      size: 12704
+      md5: 572fdea0453f99830969185c0d3ec056
+      size: 12830
   figure_difficulty_distribution:
     cmd: python -m email_features.stages.figure_difficulty_distribution 
       data/dist/emails.csv reports/figures/difficulty_distribution.pdf
