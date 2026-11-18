@@ -1406,3 +1406,24 @@ stages:
       hash: md5
       md5: 8a87471768a2f89e43552eb7996127fe
       size: 11363
+  figure_internet_hours_distribution:
+    cmd: python -m email_features.stages.figure_internet_hours_distribution 
+      data/dist/users.csv reports/figures/internet_hours_distribution.pdf
+    deps:
+    - path: data/dist/users.csv
+      hash: md5
+      md5: 9da4776e4b5a38cd9a8af06374733a1d
+      size: 106086
+    - path: src/email_features/figure_style.py
+      hash: md5
+      md5: fc0c078507f396baddce0de60f74c0b3
+      size: 2479
+    - path: src/email_features/stages/figure_internet_hours_distribution.py
+      hash: md5
+      md5: 980c1b22b21429c30c67a75f8103c6f4
+      size: 1259
+    outs:
+    - path: reports/figures/internet_hours_distribution.pdf
+      hash: md5
+      md5: a294d1fa3b8a76b55b0ecc8a77be27ce
+      size: 11245
