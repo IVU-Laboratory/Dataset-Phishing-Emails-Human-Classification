@@ -1168,8 +1168,8 @@ stages:
       size: 106086
     - path: src/email_features/figure_style.py
       hash: md5
-      md5: fc0c078507f396baddce0de60f74c0b3
-      size: 2479
+      md5: 3a06acfa374d3dcfd8ea53154cfac7b0
+      size: 2656
     - path: src/email_features/stages/figure_age_distribution.py
       hash: md5
       md5: 7272017f81e5564731c5a09d8535e374
@@ -1395,8 +1395,8 @@ stages:
       size: 106086
     - path: src/email_features/figure_style.py
       hash: md5
-      md5: fc0c078507f396baddce0de60f74c0b3
-      size: 2479
+      md5: 3a06acfa374d3dcfd8ea53154cfac7b0
+      size: 2656
     - path: src/email_features/stages/figure_gender_distribution.py
       hash: md5
       md5: a2c82b4a67d53acdb8e894e6d98538dd
@@ -1416,8 +1416,8 @@ stages:
       size: 106086
     - path: src/email_features/figure_style.py
       hash: md5
-      md5: fc0c078507f396baddce0de60f74c0b3
-      size: 2479
+      md5: 3a06acfa374d3dcfd8ea53154cfac7b0
+      size: 2656
     - path: src/email_features/stages/figure_internet_hours_distribution.py
       hash: md5
       md5: 980c1b22b21429c30c67a75f8103c6f4
@@ -1437,8 +1437,8 @@ stages:
       size: 106086
     - path: src/email_features/figure_style.py
       hash: md5
-      md5: fc0c078507f396baddce0de60f74c0b3
-      size: 2479
+      md5: 3a06acfa374d3dcfd8ea53154cfac7b0
+      size: 2656
     - path: src/email_features/stages/figure_accuracy_distribution.py
       hash: md5
       md5: f3c7aa165e30d6ba9d66bb5d714dba66
@@ -1446,8 +1446,8 @@ stages:
     outs:
     - path: reports/figures/accuracy_distribution.pdf
       hash: md5
-      md5: 58314b130d96b23a97b51ed7dcfe3c84
-      size: 11130
+      md5: 96e94c1ce059ddb78168a8b0f1f4c554
+      size: 11161
   figure_bfi_distribution:
     cmd: python -m email_features.stages.figure_bfi_distribution 
       data/dist/users.csv reports/figures/bfi_distribution.pdf
@@ -1458,8 +1458,8 @@ stages:
       size: 106086
     - path: src/email_features/figure_style.py
       hash: md5
-      md5: fc0c078507f396baddce0de60f74c0b3
-      size: 2479
+      md5: 3a06acfa374d3dcfd8ea53154cfac7b0
+      size: 2656
     - path: src/email_features/stages/figure_bfi_distribution.py
       hash: md5
       md5: 01ed33131d250b8fc9a49b8a8931fa8f
@@ -1467,8 +1467,8 @@ stages:
     outs:
     - path: reports/figures/bfi_distribution.pdf
       hash: md5
-      md5: 48fc0ec73b17c8129dcf480829596a44
-      size: 16531
+      md5: 93a698e07afb85d50c7e9cea3531a138
+      size: 16254
   figure_tei_distribution:
     cmd: python -m email_features.stages.figure_tei_distribution 
       data/dist/users.csv reports/figures/tei_distribution.pdf
@@ -1479,8 +1479,8 @@ stages:
       size: 106086
     - path: src/email_features/figure_style.py
       hash: md5
-      md5: fc0c078507f396baddce0de60f74c0b3
-      size: 2479
+      md5: 3a06acfa374d3dcfd8ea53154cfac7b0
+      size: 2656
     - path: src/email_features/stages/figure_tei_distribution.py
       hash: md5
       md5: 3aedb9b4631648dec8b8871bbd6aee31
@@ -1488,5 +1488,5 @@ stages:
     outs:
     - path: reports/figures/tei_distribution.pdf
       hash: md5
-      md5: 5880e86bce8c18fac0b4e98b80e4f505
-      size: 17013
+      md5: 883e33ed0856777b277d9279c75b5745
+      size: 17027

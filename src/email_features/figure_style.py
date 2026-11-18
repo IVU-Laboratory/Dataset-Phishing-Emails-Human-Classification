@@ -14,6 +14,7 @@ FONT_SIZE = 8
 PANEL_SIZE_INCHES = (5.0, 2.5)  # 2:1
 WIDE_PANEL_SIZE_INCHES = (10.0, 2.5)  # 4:1
 LABEL_WRAP_CHARS = 14
+Y_PADDING = 0.04
 SCALE_PREFIXES = {"stp", "bfi", "tei"}
 
 
@@ -46,7 +47,7 @@ def readable(column):
     if words[-1] == "accuracy":
         words = words[:-1]
     text = " ".join(words).capitalize().replace("tei", "TEI")
-    return "\n".join(textwrap.wrap(text, LABEL_WRAP_CHARS))
+    return "\n".join(textwrap.wrap(text, LABEL_WRAP_CHARS, break_long_words=False))
 
 
 def boxplot_panel(users_csv, output, columns, y_limits, y_label, colors=None, wide=False):
@@ -70,6 +71,8 @@ def boxplot_panel(users_csv, output, columns, y_limits, y_label, colors=None, wi
     )
     for box, color in zip(boxes["boxes"], colors or [BLUE] * len(columns)):
         box.set(facecolor=color, edgecolor=DARK_BLUE, linewidth=0.8)
-    ax.set_ylim(*y_limits)
+    low, high = y_limits
+    padding = Y_PADDING * (high - low)  # keeps whiskers at the scale limits off the frame
+    ax.set_ylim(low - padding, high + padding)
     ax.set_ylabel(y_label)
     save_panel(fig, ax, output)
