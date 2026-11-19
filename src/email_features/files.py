@@ -66,6 +66,13 @@ def write_table(path, table):
     table.to_csv(path, index=False, encoding=ENCODING, lineterminator=LINE_TERMINATOR)
 
 
+def write_plain_table(path, table):
+    """Write a DataFrame of strings as plain UTF-8 CSV: LF line endings and no byte-order mark."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    table.to_csv(path, index=False, encoding="utf-8", lineterminator="\n")
+
+
 def finite_rounded(value, precision):
     if isinstance(value, float):
         if not math.isfinite(value):

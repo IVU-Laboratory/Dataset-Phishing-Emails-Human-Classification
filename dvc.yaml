@@ -3,7 +3,6 @@ stages:
     cmd: >-
       python -m email_features.pipeline.prepare_emails
       data/raw/emails.csv data/interim/emails.json
-      --source ${prepare_emails.source}
       --html-zip data/raw/emails.zip
       --html-map data/external/html_mapping.csv
       --mapping-min-similarity ${prepare_emails.mapping_min_similarity}
@@ -143,25 +142,25 @@ stages:
       - data/dist/emails.csv
       - data/interim/release.json
 
-  participant_metrics:
+  clean_participants:
     cmd: >-
-      python -m email_features.pipeline.participant_metrics
-      data/raw/users.csv data/raw/emails_users_pivot.csv
-      data/dist/emails.csv data/dist/users.csv
+      python -m email_features.pipeline.clean_participants
+      data/raw/users.csv data/interim/participants.csv
+      ${clean_participants}
     deps:
       - data/raw/users.csv
-      - data/raw/emails_users_pivot.csv
-      - data/dist/emails.csv
-      - src/email_features/pipeline/participant_metrics.py
+      - src/email_features/pipeline/clean_participants.py
       - src/email_features/files.py
       - src/email_features/participants.py
+    params:
+      - clean_participants
     outs:
-      - data/dist/users.csv
+      - data/interim/participants.csv
 
   join_responses:
     cmd: >-
       python -m email_features.pipeline.join_responses
-      data/raw/emails_users_pivot.csv data/dist/users.csv
+      data/raw/emails_users_pivot.csv data/interim/participants.csv
       data/dist/emails.csv data/dist/users_responses_to_emails.csv
       --report reports/RESPONSE_JOIN.json
       --pivot-prefix "${join_responses.pivot_prefix}"
@@ -169,7 +168,7 @@ stages:
       --stimulus-prefix "${join_responses.stimulus_prefix}"
     deps:
       - data/raw/emails_users_pivot.csv
-      - data/dist/users.csv
+      - data/interim/participants.csv
       - data/dist/emails.csv
       - src/email_features/pipeline/join_responses.py
       - src/email_features/files.py
@@ -179,6 +178,25 @@ stages:
       - data/dist/users_responses_to_emails.csv
       - reports/RESPONSE_JOIN.json:
           cache: false
+
+  participant_metrics:
+    cmd: >-
+      python -m email_features.pipeline.participant_metrics
+      data/interim/participants.csv data/dist/users_responses_to_emails.csv
+      data/dist/users.csv
+      --pivot-prefix "${join_responses.pivot_prefix}"
+      --stimulus-prefix "${join_responses.stimulus_prefix}"
+    deps:
+      - data/interim/participants.csv
+      - data/dist/users_responses_to_emails.csv
+      - src/email_features/pipeline/participant_metrics.py
+      - src/email_features/files.py
+      - src/email_features/participants.py
+    params:
+      - join_responses.pivot_prefix
+      - join_responses.stimulus_prefix
+    outs:
+      - data/dist/users.csv
 
   validate:
     cmd: >-

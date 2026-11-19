@@ -6,7 +6,7 @@ the mapped HTML must match the CSV content. The result is `data/interim/emails.j
 
 import argparse
 from html import unescape
-from pathlib import Path, PurePosixPath
+from pathlib import PurePosixPath
 import re
 import zipfile
 
@@ -21,38 +21,27 @@ from email_features.text import flat_text
 HTML_SUFFIXES = [".html", ".htm"]
 
 
-def read_archive(html_zip, html_dir, max_html_bytes, max_archive_bytes):
-    """HTML files of the zip archive or directory, as {relative path: bytes}, with size limits enforced."""
+def read_archive(html_zip, max_html_bytes, max_archive_bytes):
+    """HTML files of the zip archive as {path in the archive: bytes}, with size limits enforced."""
     items = {}
-    if html_zip:
-        with zipfile.ZipFile(html_zip) as zipped:
-            total = 0
-            for info in zipped.infolist():
-                path = PurePosixPath(info.filename)
-                if path.is_absolute() or ".." in path.parts:
-                    raise ValueError("Unsafe ZIP path: " + info.filename)
-                if info.is_dir() or path.suffix.casefold() not in HTML_SUFFIXES:
-                    continue
-                if info.filename in items:
-                    raise ValueError("Duplicate ZIP filename")
-                if info.file_size > max_html_bytes:
-                    raise ValueError("HTML file too large")
-                total += info.file_size
-                if total > max_archive_bytes:
-                    raise ValueError(
-                        f"HTML archive exceeds {max_archive_bytes} bytes uncompressed limit"
-                    )
-                items[info.filename] = zipped.read(info)
-    else:
-        root = Path(html_dir).resolve()
-        for file in sorted(root.rglob("*")):
-            if not (file.is_file() and file.suffix.casefold() in HTML_SUFFIXES):
+    with zipfile.ZipFile(html_zip) as zipped:
+        total = 0
+        for info in zipped.infolist():
+            path = PurePosixPath(info.filename)
+            if path.is_absolute() or ".." in path.parts:
+                raise ValueError("Unsafe ZIP path: " + info.filename)
+            if info.is_dir() or path.suffix.casefold() not in HTML_SUFFIXES:
                 continue
-            if not file.resolve().is_relative_to(root):
-                raise ValueError("Symlink outside source root")
-            if file.stat().st_size > max_html_bytes:
+            if info.filename in items:
+                raise ValueError("Duplicate ZIP filename")
+            if info.file_size > max_html_bytes:
                 raise ValueError("HTML file too large")
-            items[str(file.relative_to(root))] = file.read_bytes()
+            total += info.file_size
+            if total > max_archive_bytes:
+                raise ValueError(
+                    f"HTML archive exceeds {max_archive_bytes} bytes uncompressed limit"
+                )
+            items[info.filename] = zipped.read(info)
     return dict(sorted(items.items()))
 
 
@@ -108,7 +97,7 @@ def load_mapping(path):
 
 def resolve_sources(rows, args):
     """Set `html` of every row to its mapped source file, checking that the HTML matches the CSV."""
-    items = read_archive(args.html_zip, args.html_dir, args.max_html_bytes, args.max_archive_bytes)
+    items = read_archive(args.html_zip, args.max_html_bytes, args.max_archive_bytes)
     mapping = load_mapping(args.html_map)
     for row in tqdm(rows, desc="sources", unit="email"):
         name = mapping.get(row["id"])
@@ -137,15 +126,9 @@ def main(argv=None):
     parser.add_argument("input_csv", help="Study CSV with id, subject, content and study fields")
     parser.add_argument("output_json", help="Interim JSON with the resolved email rows")
     parser.add_argument(
-        "--source",
-        choices=["zip", "csv"],
-        required=True,
-        help="Use mapped source HTMLs, or the CSV content field",
+        "--html-zip", required=True, help="Archive with the HTML file of each email"
     )
-    group = parser.add_mutually_exclusive_group()
-    group.add_argument("--html-zip", help="HTML archive when --source zip")
-    group.add_argument("--html-dir", help="Directory of HTMLs when --source zip")
-    parser.add_argument("--html-map", help="Explicit id-to-HTML mapping CSV when --source zip")
+    parser.add_argument("--html-map", required=True, help="Explicit id-to-HTML mapping CSV")
     parser.add_argument("--mapping-min-similarity", type=float, required=True)
     parser.add_argument("--mapping-ngram-min", type=int, required=True)
     parser.add_argument("--mapping-ngram-max", type=int, required=True)
@@ -158,8 +141,6 @@ def main(argv=None):
     parser.add_argument("--max-html-bytes", type=int, required=True)
     parser.add_argument("--max-archive-bytes", type=int, required=True)
     args = parser.parse_args(argv)
-    if args.source == "zip" and not ((args.html_zip or args.html_dir) and args.html_map):
-        parser.error("--source zip needs --html-zip or --html-dir, and --html-map")
 
     rows = read_rows(args.input_csv)
     if not all(row.get("id") for row in rows) or len({row["id"] for row in rows}) != len(rows):
@@ -168,14 +149,10 @@ def main(argv=None):
         raise ValueError(
             "The study CSV has an `html` column, which this stage uses for the email HTML"
         )
-    if args.source == "zip":
-        resolve_sources(rows, args)
-    else:
-        for row in rows:
-            row["html"] = row["content"]
+    resolve_sources(rows, args)
     sources = {
         "csv_sha256": sha256_of(args.input_csv),
-        "html_archive_sha256": sha256_of(args.html_zip) if args.html_zip else None,
+        "html_archive_sha256": sha256_of(args.html_zip),
     }
     write_json(args.output_json, {"sources": sources, "rows": rows})
 

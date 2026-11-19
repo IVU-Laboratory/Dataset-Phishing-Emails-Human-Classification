@@ -1,28 +1,36 @@
 """Compute each participant's classification performance from their responses.
 
-The five measures are derived from the participant's own evaluation records and the ground-truth
-class of each email: overall accuracy, phishing accuracy, legitimate accuracy, phishing precision
-and phishing recall. They are written next to the other participant columns, which pass through
-unchanged (the questionnaire scores were computed on the study platform).
+The five measures are derived from the participant's own responses and the ground-truth class of
+each email, both read from the joined responses table: overall accuracy, phishing accuracy,
+legitimate accuracy, phishing precision and phishing recall. They are written next to the other
+participant columns, which pass through unchanged (the questionnaire scores were computed on the
+study platform).
 """
 
 import argparse
-from pathlib import Path
 
-from email_features.files import read_table
-from email_features.participants import DECIMALS, METRICS, USER_KEY, classification_metrics
+import pandas as pd
+
+from email_features.files import read_table, write_plain_table
+from email_features.participants import (
+    DECIMALS,
+    METRICS,
+    USER_KEY,
+    classification_metrics,
+)
 
 
-def add_metrics(users, pivot, features):
+def add_metrics(users, joined, pivot_prefix, stimulus_prefix):
     """The users table with the five measures computed from the responses; other columns unchanged."""
-    responses = pivot.assign(
-        **{
-            USER_KEY: pivot[USER_KEY].str.strip(),
-            "email_id": pivot["email_id"].str.strip(),
+    answers = pd.DataFrame(
+        {
+            USER_KEY: joined[pivot_prefix + USER_KEY].str.strip(),
+            "email_id": joined[pivot_prefix + "email_id"].str.strip(),
+            "user_classification": joined[pivot_prefix + "user_classification"],
         }
     )
-    labels = features.set_index(features["id"].str.strip())["phishing"]
-    metrics = classification_metrics(responses, labels)
+    labels = pd.Series(joined[stimulus_prefix + "phishing"].to_numpy(), index=answers["email_id"])
+    metrics = classification_metrics(answers, labels[~labels.index.duplicated()])
     user_ids = users[USER_KEY].str.strip()
     if set(user_ids) != set(metrics.index):
         raise ValueError("Participants and respondents differ")
@@ -36,22 +44,20 @@ def add_metrics(users, pivot, features):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("users_csv", help="Participant table, unique by user_id")
-    parser.add_argument(
-        "pivot_csv", help="Response table (one row per participant--email response)"
-    )
-    parser.add_argument("features_csv", help="Email feature CSV written by assemble_emails")
+    parser.add_argument("users_csv", help="Participant table written by clean_participants")
+    parser.add_argument("responses_csv", help="Joined responses table written by join_responses")
     parser.add_argument("output_csv", help="Participant table with the computed measures")
+    parser.add_argument("--pivot-prefix", required=True, help="The join_responses pivot prefix")
+    parser.add_argument("--stimulus-prefix", required=True, help="The join_responses email prefix")
     args = parser.parse_args(argv)
     users = read_table(args.users_csv)
     missing = [column for column in METRICS if column not in users.columns]
     if missing:
         raise ValueError(f"The participant table lacks the columns to fill: {missing}")
-    result = add_metrics(users, read_table(args.pivot_csv), read_table(args.features_csv))
-    path = Path(args.output_csv)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    # The participant file is plain UTF-8 with LF line endings and no byte-order mark
-    result.to_csv(path, index=False, encoding="utf-8", lineterminator="\n")
+    result = add_metrics(
+        users, read_table(args.responses_csv), args.pivot_prefix, args.stimulus_prefix
+    )
+    write_plain_table(args.output_csv, result)
 
 
 if __name__ == "__main__":
