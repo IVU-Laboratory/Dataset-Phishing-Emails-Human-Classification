@@ -1,16 +1,10 @@
-.PHONY: sync test repro dictionary pull push lint format docs docs-serve
+.PHONY: sync repro pull push lint format docs docs-serve
 
 sync:
 	uv sync
 
-test:
-	uv run python -m unittest discover -s tests -v
-
 repro:
 	uv run dvc repro
-
-dictionary:
-	uv run python -m email_features.stages.dictionary
 
 pull:
 	uv run dvc pull

@@ -1,20 +1,35 @@
 # Technical validation report
 
-This document reports only checks supported by the distributed files and code.
+Checks computed by the `validate` stage on the released files. The paper's Technical Validation section is the reference for their interpretation.
 
-- **Stimuli:** 36 HTML emails (18 genuine; 18 phishing).
-- **Feature matrix:** 36 rows, 142 columns (comma-delimited UTF-8 CSV).
-- **Methods:** 81 deterministic features; 54 HITL-method features; 7 study metadata fields.
-- **Email identifiers:** unique; 12 reciprocal counterpart pairs.
-- **Schema:** CSV headers match the machine-readable feature catalog exactly.
-- **Constant columns in this sample:** 3: `sem_internal_communication_cues_final`, `sem_pp_social_proof_final`, `sem_et_anger_final`.
-- **Identical value-pattern groups in this sample:** 2. This is not evidence of conceptual equivalence.
-- **Recorded contextual judgments:** 2484 individual votes; 808 unanimous final categories, 20 two-of-three, 0 without a majority.
-- **Independence caveat:** all three recorded annotation readings came from the same assistant. No inter-human agreement statistics can be supported by these records.
-- **Unified HITL method (54 fields):** the code implements model candidates, independent human ratings, and consensus in one shared review workflow.
-- **Evidence availability:** the included archive has model readings for 23 feature dimensions. A complete 1,944-slot independent human review and reconciliation record is not bundled.
-- **Human review status:** no complete independently double-reviewed, consensus-adjudicated 54-field dataset is claimed; no kappa value can be inferred.
-- **Behavioral response data:** not included; email `id` provides the future relationship key.
+## Email corpus and features
+
+- **Stimuli:** 36 HTML emails (18 legitimate; 18 phishing), 12 reciprocal counterpart pairs, unique identifiers.
+- **Columns:** 142, matching the feature catalog in names and order (7 study metadata, 81 deterministic, 54 HITL).
+- **Blank cells:** 70 of 5,112.
+- **Constant columns:** 3: `sem_internal_communication_cues_final`, `sem_pp_social_proof_final`, `sem_et_anger_final`.
+- **LLM readings of the message-text descriptors:** 2,484 judgments, 808 unanimous and 20 two-to-one provisional labels, 0 without a majority. All readings come from one model, so this is consistency across prompts, not inter-rater reliability.
+
+## Participants and responses
+
+- **Participants:** 541, unique identifiers, 541 with responses; all values within the expected ranges.
+- **Responses:** 6,492; confidence from 1 to 7.
+- **Topics:** all six appear in the set of 541 participants.
+- **Class composition per participant:** 6 phishing / 6 legitimate: 537; 5 phishing / 7 legitimate: 4.
+- **Difficulty composition per participant:** 5 easy / 5 medium / 2 hard: 535; 4 easy / 6 medium / 2 hard: 3; 6 easy / 4 medium / 2 hard: 1; 5 easy / 6 medium / 1 hard: 1; 4 easy / 7 medium / 1 hard: 1.
+- **Evaluations per email:** 30 to 425 (median 144).
+- **Repeated participant--email records:** 9 pairs, 13 additional rows; identical classification and confidence within each pair.
+- **Overall accuracy:** 75.5% on all records, 75.5% without the repeats.
+
+### Accuracy by class and intended difficulty
+
+| Class | Intended difficulty | Emails | Evaluations | Accuracy (%) |
+|---|---|---:|---:|---:|
+| Phishing | Easy | 6 | 1,082 | 89.2 |
+| Phishing | Medium | 6 | 1,080 | 76.4 |
+| Phishing | Hard | 6 | 1,080 | 59.2 |
+| Legitimate | Easy | 9 | 1,620 | 69.0 |
+| Legitimate | Medium | 9 | 1,630 | 83.3 |
 
 ## Missing observations
 
@@ -52,14 +67,6 @@ Blank values indicate missing, inapplicable or undefined information, not zero.
 | `url_subdomain_count_max` | 2 |
 | `url_underscore_count_max` | 2 |
 
-## Reproduction and scope
+## Scope
 
-Run `dvc repro`, as described in the top-level README.
 No network requests to email links are made. The code cannot infer MIME, DNS, certificate, WHOIS or live website properties from these HTML stimuli.
-No live execution of the optional OpenAI API path is claimed.
-Source mode imports baseline feature values for comparison; it does not execute the model or human validation stages.
-
-## Sample-dependent equal-value groups
-
-- `sem_internal_communication_cues_final`, `sem_pp_social_proof_final`, `sem_et_anger_final`
-- `sem_pp_commitment_consistency_final`, `sem_pp_liking_final`, `sem_pp_scarcity_final`

@@ -209,25 +209,18 @@ stages:
       - data/processed/EmailFeatures.csv
       - data/interim/release.json
 
-  dictionary:
-    cmd: python -m email_features.stages.dictionary docs/docs/FEATURE_DICTIONARY.md
-    deps:
-      - src/email_features/stages/dictionary.py
-      - src/email_features/feature_spec.py
-      - src/email_features/paths.py
-      - src/email_features/resources/feature_catalog.json
-    outs:
-      - docs/docs/FEATURE_DICTIONARY.md:
-          cache: false
-
   validate:
     cmd: >-
       python -m email_features.stages.validate
       reports/TECHNICAL_VALIDATION.json
-      --processed-csv data/processed/EmailFeatures.csv
+      --emails data/dist/emails.csv
+      --users data/dist/users.csv
+      --responses data/dist/users_responses_to_emails.csv
       --manifest data/interim/release.json
     deps:
-      - data/processed/EmailFeatures.csv
+      - data/dist/emails.csv
+      - data/dist/users.csv
+      - data/dist/users_responses_to_emails.csv
       - data/interim/release.json
       - src/email_features/stages/validate.py
       - src/email_features/interim.py
@@ -236,7 +229,6 @@ stages:
       - src/email_features/paths.py
       - src/email_features/semantic_prompts.py
       - src/email_features/resources/feature_catalog.json
-      - src/email_features/resources/evidence_inventory.json
     outs:
       - reports/TECHNICAL_VALIDATION.json:
           cache: false

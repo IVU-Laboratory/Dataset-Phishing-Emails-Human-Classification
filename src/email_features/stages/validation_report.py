@@ -6,65 +6,96 @@ from pathlib import Path
 
 from email_features.paths import REPORTS
 
+DIFFICULTY_ORDER = {"easy": 0, "medium": 1, "hard": 2}
+
+
+def compositions(counts):
+    """'label: n participants' for each composition, most frequent first."""
+    return "; ".join(f"{label}: {n}" for label, n in sorted(counts.items(), key=lambda i: -i[1]))
+
 
 def render_markdown(stats):
     class_counts = stats["class_counts"]
     constant = stats["constant_fields"]
-    duplicates = stats["identical_value_pattern_groups"]
     methods = stats["acquisition_method_counts"]
+    per_email = stats["evaluations_per_email"]
     lines = [
         "# Technical validation report",
         "",
-        "This document reports only checks supported by the distributed files and code.",
+        (
+            "Checks computed by the `validate` stage on the released files. The paper's Technical "
+            "Validation section is the reference for their interpretation."
+        ),
+        "",
+        "## Email corpus and features",
         "",
         (
-            f"- **Stimuli:** {stats['row_count']} HTML emails ({class_counts.get('0', 0)} genuine; "
-            f"{class_counts.get('1', 0)} phishing)."
+            f"- **Stimuli:** {stats['row_count']} HTML emails ({class_counts.get('0', 0)} legitimate; "
+            f"{class_counts.get('1', 0)} phishing), {stats['reciprocal_pairs']} reciprocal counterpart pairs, "
+            "unique identifiers."
         ),
         (
-            f"- **Feature matrix:** {stats['row_count']} rows, {stats['field_count']} columns "
-            "(comma-delimited UTF-8 CSV)."
+            f"- **Columns:** {stats['field_count']}, matching the feature catalog in names and order "
+            f"({methods['study_metadata']} study metadata, {methods['deterministic']} deterministic, "
+            f"{methods['human_in_the_loop']} HITL)."
+        ),
+        (f"- **Blank cells:** {stats['blank_cells']} of {stats['total_cells']:,}."),
+        (
+            f"- **Constant columns:** {len(constant)}: "
+            + (", ".join(f"`{name}`" for name in constant) or "none")
+            + "."
         ),
         (
-            f"- **Methods:** {methods['deterministic']} deterministic features; "
-            f"{methods['human_in_the_loop']} HITL-method features; "
-            f"{methods['study_metadata']} study metadata fields."
+            f"- **LLM readings of the message-text descriptors:** {stats['recorded_semantic_votes']:,} "
+            f"judgments, {stats['recorded_semantic_unanimous_categories']} unanimous and "
+            f"{stats['recorded_semantic_2_of_3_categories']} two-to-one provisional labels, "
+            f"{stats['recorded_semantic_no_majority_categories']} without a majority. All readings come "
+            "from one model, so this is consistency across prompts, not inter-rater reliability."
         ),
-        f"- **Email identifiers:** unique; {stats['reciprocal_pairs']} reciprocal counterpart pairs.",
-        "- **Schema:** CSV headers match the machine-readable feature catalog exactly.",
-        f"- **Constant columns in this sample:** {len(constant)}: "
-        + (", ".join("`" + name + "`" for name in constant) or "none")
-        + ".",
+        "",
+        "## Participants and responses",
+        "",
         (
-            f"- **Identical value-pattern groups in this sample:** {len(duplicates)}. "
-            "This is not evidence of conceptual equivalence."
-        ),
-        (
-            f"- **Recorded contextual judgments:** {stats['recorded_semantic_votes']} individual votes; "
-            f"{stats['recorded_semantic_unanimous_categories']} unanimous final categories, "
-            f"{stats['recorded_semantic_2_of_3_categories']} two-of-three, "
-            f"{stats['recorded_semantic_no_majority_categories']} without a majority."
+            f"- **Participants:** {stats['participants']}, unique identifiers, "
+            f"{stats['participants_with_responses']} with responses; "
+            f"{'all values within the expected ranges' if not stats['participant_values_out_of_range'] else 'values out of range: ' + ', '.join(stats['participant_values_out_of_range'])}."
         ),
         (
-            "- **Independence caveat:** all three recorded annotation readings came from the same assistant. "
-            "No inter-human agreement statistics can be supported by these records."
+            f"- **Responses:** {stats['responses']:,}; confidence from "
+            f"{stats['confidence_range'][0]} to {stats['confidence_range'][1]}."
+        ),
+        f"- **Topics:** all six appear in the set of {stats['participants_with_all_topics']} participants.",
+        f"- **Class composition per participant:** {compositions(stats['class_composition'])}.",
+        f"- **Difficulty composition per participant:** {compositions(stats['difficulty_composition'])}.",
+        (
+            f"- **Evaluations per email:** {per_email['min']} to {per_email['max']} "
+            f"(median {per_email['median']:g})."
         ),
         (
-            f"- **Unified HITL method ({stats['judgment_fields']} fields):** the code implements "
-            "model candidates, independent human ratings, and consensus in one shared review workflow."
+            f"- **Repeated participant--email records:** {stats['repeated_pairs']} pairs, "
+            f"{stats['repeated_extra_rows']} additional rows; "
+            f"{'identical classification and confidence within each pair' if stats['repeats_with_identical_answers'] else 'answers differ within some pairs'}."
         ),
         (
-            "- **Evidence availability:** the included archive has model readings for "
-            f"{stats['recorded_model_proposal_field_count']} feature dimensions. A complete "
-            f"{stats['planned_full_human_review_slots']:,}-slot independent human review and "
-            "reconciliation record is not bundled."
+            f"- **Overall accuracy:** {stats['accuracy_all_records']:.1%} on all records, "
+            f"{stats['accuracy_without_repeats']:.1%} without the repeats."
         ),
-        (
-            f"- **Human review status:** no complete independently double-reviewed, "
-            f"consensus-adjudicated {stats['judgment_fields']}-field dataset is claimed; "
-            "no kappa value can be inferred."
-        ),
-        "- **Behavioral response data:** not included; email `id` provides the future relationship key.",
+        "",
+        "### Accuracy by class and intended difficulty",
+        "",
+        "| Class | Intended difficulty | Emails | Evaluations | Accuracy (%) |",
+        "|---|---|---:|---:|---:|",
+    ]
+    rows = sorted(
+        stats["accuracy_by_class_and_difficulty"],
+        key=lambda row: (row["class"] != "phishing", DIFFICULTY_ORDER[row["difficulty"]]),
+    )
+    for row in rows:
+        lines.append(
+            f"| {row['class'].capitalize()} | {row['difficulty'].capitalize()} | {row['emails']} "
+            f"| {row['evaluations']:,} | {100 * row['accuracy']:.1f} |"
+        )
+    lines += [
         "",
         "## Missing observations",
         "",
@@ -77,25 +108,14 @@ def render_markdown(stats):
         lines.append(f"| `{field}` | {count} |")
     lines += [
         "",
-        "## Reproduction and scope",
+        "## Scope",
         "",
-        "Run `dvc repro`, as described in the top-level README.",
         (
-            "No network requests to email links are made. The code cannot infer MIME, DNS, certificate, WHOIS "
-            "or live website properties from these HTML stimuli."
+            "No network requests to email links are made. The code cannot infer MIME, DNS, certificate, "
+            "WHOIS or live website properties from these HTML stimuli."
         ),
-        "No live execution of the optional OpenAI API path is claimed.",
-        (
-            "Source mode imports baseline feature values for comparison; it does not execute the "
-            "model or human validation stages."
-        ),
-        "",
-        "## Sample-dependent equal-value groups",
         "",
     ]
-    for group in duplicates:
-        lines.append("- " + ", ".join(f"`{name}`" for name in group))
-    lines.append("")
     return "\n".join(lines)
 
 
