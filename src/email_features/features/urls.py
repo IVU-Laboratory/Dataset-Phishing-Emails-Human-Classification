@@ -107,11 +107,11 @@ def describe_url(link):
         "url_is_http": int(scheme == "http") if scheme else None,
         "url_is_https": int(scheme == "https") if scheme else None,
         "url_is_ip": int(link["ip"]),
-        "url_has_domain_dash": int("-" in link["registered"]) if link["registered"] else None,
+        "url_has_domain_dash": int("-" in host),
         "url_action_word_present": int(
             any(word in raw.casefold() for word in ("click", "here", "login", "update"))
         ),
-        "url_nested_link_present": int(bool(embedded_domains(parsed.path + "?" + parsed.query))),
+        "url_nested_link_present": int(bool(embedded_domains(parsed.query))),
         "url_mispositioned_tld": int(
             bool(tld_mentions(subdomain + ".") or tld_mentions(unquote(parsed.path)))
         ),
@@ -157,7 +157,7 @@ def compute(rows):
         result["url_display_comparable_count"], result["url_display_full_mismatch_count"] = (
             display_mismatches(links)
         )
-        result["url_unique_count"] = len({link["raw"] for link in links})
+        result["url_unique_count"] = len({normalized_url_key(link) for link in links})
         if set(result) != set(FIELDS):
             raise AssertionError("URL feature schema mismatch: " + repr(set(FIELDS) ^ set(result)))
         results.append(result)

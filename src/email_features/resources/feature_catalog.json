@@ -634,7 +634,7 @@
     "family": "HTML structure and interactive elements",
     "module": "email_features.features.html",
     "definition": "Number of buttons or visually button-like anchor elements.",
-    "values": "Explicit buttons plus CSS/class/role heuristic on anchors; not browser-rendered.",
+    "values": "Button elements and input elements of type button or submit, plus anchors flagged by a CSS/class/role heuristic; not browser-rendered.",
     "acquisition_method": "deterministic",
     "review_protocol": "not_applicable"
   },
@@ -661,7 +661,7 @@
     "family": "URL syntax and destination cues",
     "module": "email_features.features.urls",
     "definition": "Number of anchors whose visible text is a comparable web URL.",
-    "values": "Count parsed URL occurrences / comparable visible URLs; domain and full URL comparisons kept separate.",
+    "values": "Anchors (not plain-text URLs) whose visible text parses as a web URL, with or without scheme.",
     "acquisition_method": "deterministic",
     "review_protocol": "not_applicable"
   },
@@ -670,7 +670,7 @@
     "family": "URL syntax and destination cues",
     "module": "email_features.features.urls",
     "definition": "Number of comparable anchors where the shown full URL differs from the destination href.",
-    "values": "Count parsed URL occurrences / comparable visible URLs; domain and full URL comparisons kept separate.",
+    "values": "Comparable anchors whose displayed URL and destination differ after normalization (host, port, path, query, fragment; scheme ignored when either is implicit). A domain-only comparison is not recorded.",
     "acquisition_method": "deterministic",
     "review_protocol": "not_applicable"
   },
@@ -679,7 +679,7 @@
     "family": "URL syntax and destination cues",
     "module": "email_features.features.urls",
     "definition": "Number of distinct normalized URL strings.",
-    "values": "Count parsed URL occurrences / comparable visible URLs; domain and full URL comparisons kept separate.",
+    "values": "Distinct normalized URLs (host, port, path, query, fragment, scheme) among the extracted web links, counting anchors and plain-text URLs.",
     "acquisition_method": "deterministic",
     "review_protocol": "not_applicable"
   },

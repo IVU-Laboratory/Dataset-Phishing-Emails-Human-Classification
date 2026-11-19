@@ -108,7 +108,9 @@ def compute(rows):
         tokens = [
             word.casefold().replace("’", "'")
             for word in words(without_links)
-            if len(word) >= 3 and not word.isupper() and word.casefold() not in BRANDS
+            if sum(char.isalpha() for char in word) >= 3
+            and not word.isupper()
+            and word.casefold() not in BRANDS
         ]
         result["spelling_unknown_token_count"] = sum(is_unknown(token) for token in tokens)
         results.append(result)
