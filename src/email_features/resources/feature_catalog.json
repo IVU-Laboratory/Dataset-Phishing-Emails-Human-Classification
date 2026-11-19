@@ -2,7 +2,6 @@
   {
     "name": "id",
     "family": "Email context and experimental labels",
-    "module": "email_features.features.context",
     "definition": "Unique identifier of an email stimulus.",
     "values": "Identifier; one value per email.",
     "acquisition_method": "study_metadata",
@@ -11,7 +10,6 @@
   {
     "name": "phishing",
     "family": "Email context and experimental labels",
-    "module": "email_features.features.context",
     "definition": "Email class label.",
     "values": "1 = phishing; 0 = legitimate.",
     "acquisition_method": "study_metadata",
@@ -20,7 +18,6 @@
   {
     "name": "topic",
     "family": "Email context and experimental labels",
-    "module": "email_features.features.context",
     "definition": "Topic assigned to the email, such as payments, login attempts, tracking, suspicious activity, required actions, or gift cards.",
     "values": "Categorical text.",
     "acquisition_method": "human_in_the_loop",
@@ -29,7 +26,6 @@
   {
     "name": "difficulty_level",
     "family": "Email context and experimental labels",
-    "module": "email_features.features.context",
     "definition": "Difficulty category assigned to the email.",
     "values": "easy / medium / hard.",
     "acquisition_method": "human_in_the_loop",
@@ -38,7 +34,6 @@
   {
     "name": "counterpart",
     "family": "Email context and experimental labels",
-    "module": "email_features.features.context",
     "definition": "Indicates whether the email has a paired counterpart stimulus.",
     "values": "1 = paired; 0 = unpaired.",
     "acquisition_method": "study_metadata",
@@ -47,7 +42,6 @@
   {
     "name": "counterpart_email_id",
     "family": "Email context and experimental labels",
-    "module": "email_features.features.context",
     "definition": "Identifier of the associated counterpart email, when present.",
     "values": "Identifier; blank when no counterpart ID is recorded.",
     "acquisition_method": "study_metadata",
@@ -56,7 +50,6 @@
   {
     "name": "from_name",
     "family": "Email context and experimental labels",
-    "module": "email_features.features.context",
     "definition": "Sender display name shown to the recipient.",
     "values": "Text; a displayed identity, not an authenticated identity.",
     "acquisition_method": "study_metadata",
@@ -65,7 +58,6 @@
   {
     "name": "from_email",
     "family": "Email context and experimental labels",
-    "module": "email_features.features.context",
     "definition": "Sender email address shown to the recipient.",
     "values": "Email-address text; not evidence of authenticated sending infrastructure.",
     "acquisition_method": "study_metadata",
@@ -74,7 +66,6 @@
   {
     "name": "subject",
     "family": "Email context and experimental labels",
-    "module": "email_features.features.context",
     "definition": "Subject line of the email.",
     "values": "Text.",
     "acquisition_method": "study_metadata",
@@ -83,7 +74,6 @@
   {
     "name": "emotional_trigger",
     "family": "Email context and experimental labels",
-    "module": "email_features.features.context",
     "definition": "Single categorical label describing the emotional theme assigned to the message.",
     "values": "Fear / Happiness / Surprise in this dataset.",
     "acquisition_method": "human_in_the_loop",
@@ -92,7 +82,6 @@
   {
     "name": "persuasion_principle",
     "family": "Email context and experimental labels",
-    "module": "email_features.features.context",
     "definition": "Single categorical label describing the main persuasion principle assigned to the message.",
     "values": "Authority / Scarcity / Reciprocity in this dataset.",
     "acquisition_method": "human_in_the_loop",
@@ -101,7 +90,6 @@
   {
     "name": "sender_name_unrelated",
     "family": "Annotated message cues",
-    "module": "email_features.features.annotated_cues",
     "definition": "Flags a sender display name that does not fit the represented sender or message context.",
     "values": "Boolean: True = flagged; False = not flagged.",
     "acquisition_method": "human_in_the_loop",
@@ -110,7 +98,6 @@
   {
     "name": "similar_domain_used",
     "family": "Annotated message cues",
-    "module": "email_features.features.annotated_cues",
     "definition": "Flags use of a domain resembling another expected or recognized domain.",
     "values": "Boolean: True = flagged; False = not flagged.",
     "acquisition_method": "human_in_the_loop",
@@ -119,7 +106,6 @@
   {
     "name": "branding_elements_missing",
     "family": "Annotated message cues",
-    "module": "email_features.features.annotated_cues",
     "definition": "Flags expected branding elements absent from the message.",
     "values": "Boolean: True = flagged; False = not flagged.",
     "acquisition_method": "human_in_the_loop",
@@ -128,7 +114,6 @@
   {
     "name": "design_unprofessional",
     "family": "Annotated message cues",
-    "module": "email_features.features.annotated_cues",
     "definition": "Flags an unprofessional or inconsistent visual presentation.",
     "values": "Boolean: True = flagged; False = not flagged.",
     "acquisition_method": "human_in_the_loop",
@@ -137,7 +122,6 @@
   {
     "name": "missing_generic_greeting",
     "family": "Annotated message cues",
-    "module": "email_features.features.annotated_cues",
     "definition": "Greeting-related anomaly indicator. The precise polarity of the recorded coding is not fully specified.",
     "values": "Boolean recorded flag; interpret polarity cautiously.",
     "acquisition_method": "human_in_the_loop",
@@ -146,7 +130,6 @@
   {
     "name": "missing_personalization",
     "family": "Annotated message cues",
-    "module": "email_features.features.annotated_cues",
     "definition": "Flags the absence of recipient-specific personalization.",
     "values": "Boolean: True = flagged; False = not flagged.",
     "acquisition_method": "human_in_the_loop",
@@ -155,7 +138,6 @@
   {
     "name": "missing_sender_detail",
     "family": "Annotated message cues",
-    "module": "email_features.features.annotated_cues",
     "definition": "Flags missing sender-identification or contact details.",
     "values": "Boolean: True = flagged; False = not flagged.",
     "acquisition_method": "human_in_the_loop",
@@ -164,7 +146,6 @@
   {
     "name": "work_related",
     "family": "Annotated message cues",
-    "module": "email_features.features.annotated_cues",
     "definition": "Indicates that the message concerns work or professional activities.",
     "values": "Boolean: True = present; False = absent.",
     "acquisition_method": "human_in_the_loop",
@@ -173,7 +154,6 @@
   {
     "name": "from_authority",
     "family": "Annotated message cues",
-    "module": "email_features.features.annotated_cues",
     "definition": "Indicates that the sender is presented as an authority figure or institution.",
     "values": "Boolean: True = present; False = absent.",
     "acquisition_method": "human_in_the_loop",
@@ -182,7 +162,6 @@
   {
     "name": "spelling_errors_count",
     "family": "Annotated message cues",
-    "module": "email_features.features.annotated_cues",
     "definition": "Number of spelling errors annotated in the email.",
     "values": "Non-negative integer count.",
     "acquisition_method": "human_in_the_loop",
@@ -191,7 +170,6 @@
   {
     "name": "grammar_errors_count",
     "family": "Annotated message cues",
-    "module": "email_features.features.annotated_cues",
     "definition": "Number of grammatical errors annotated in the email.",
     "values": "Non-negative integer count.",
     "acquisition_method": "human_in_the_loop",
@@ -200,7 +178,6 @@
   {
     "name": "inconsistencies_count",
     "family": "Annotated message cues",
-    "module": "email_features.features.annotated_cues",
     "definition": "Number of internal inconsistencies annotated in the message.",
     "values": "Non-negative integer count.",
     "acquisition_method": "human_in_the_loop",
@@ -209,7 +186,6 @@
   {
     "name": "dangerous_attachments_count",
     "family": "Annotated message cues",
-    "module": "email_features.features.annotated_cues",
     "definition": "Number of attachments annotated as dangerous.",
     "values": "Non-negative integer count; refers to annotation, not verified MIME attachments.",
     "acquisition_method": "human_in_the_loop",
@@ -218,7 +194,6 @@
   {
     "name": "hidden_url_text_count",
     "family": "Annotated message cues",
-    "module": "email_features.features.annotated_cues",
     "definition": "Number of annotated cases of misleading, hidden, or otherwise suspicious link text.",
     "values": "Non-negative integer count; broader than literal displayed-URL mismatch.",
     "acquisition_method": "human_in_the_loop",
@@ -227,7 +202,6 @@
   {
     "name": "similar_domain_links_count",
     "family": "Annotated message cues",
-    "module": "email_features.features.annotated_cues",
     "definition": "Number of annotated links using domains similar to an expected domain.",
     "values": "Non-negative integer count.",
     "acquisition_method": "human_in_the_loop",
@@ -236,7 +210,6 @@
   {
     "name": "branding_imitation_count",
     "family": "Annotated message cues",
-    "module": "email_features.features.annotated_cues",
     "definition": "Number of annotated instances of brand imitation.",
     "values": "Non-negative integer count.",
     "acquisition_method": "human_in_the_loop",
@@ -245,7 +218,6 @@
   {
     "name": "branding_outdated_count",
     "family": "Annotated message cues",
-    "module": "email_features.features.annotated_cues",
     "definition": "Number of annotated cues involving outdated branding.",
     "values": "Non-negative integer count.",
     "acquisition_method": "human_in_the_loop",
@@ -254,7 +226,6 @@
   {
     "name": "fake_security_icons_count",
     "family": "Annotated message cues",
-    "module": "email_features.features.annotated_cues",
     "definition": "Number of annotated deceptive security icons or symbols.",
     "values": "Non-negative integer count.",
     "acquisition_method": "human_in_the_loop",
@@ -263,7 +234,6 @@
   {
     "name": "legal_language_count",
     "family": "Annotated message cues",
-    "module": "email_features.features.annotated_cues",
     "definition": "Number of annotated legal or regulatory language cues.",
     "values": "Non-negative integer count.",
     "acquisition_method": "human_in_the_loop",
@@ -272,7 +242,6 @@
   {
     "name": "unrelated_detail_count",
     "family": "Annotated message cues",
-    "module": "email_features.features.annotated_cues",
     "definition": "Number of annotated details unrelated to the main message purpose.",
     "values": "Non-negative integer count.",
     "acquisition_method": "human_in_the_loop",
@@ -281,7 +250,6 @@
   {
     "name": "sensitive_info_requests_count",
     "family": "Annotated message cues",
-    "module": "email_features.features.annotated_cues",
     "definition": "Number of annotated requests for sensitive or confidential information.",
     "values": "Non-negative integer count.",
     "acquisition_method": "human_in_the_loop",
@@ -290,7 +258,6 @@
   {
     "name": "time_pressure_count",
     "family": "Annotated message cues",
-    "module": "email_features.features.annotated_cues",
     "definition": "Number of annotated cues that pressure the recipient to act quickly.",
     "values": "Non-negative integer count.",
     "acquisition_method": "human_in_the_loop",
@@ -299,7 +266,6 @@
   {
     "name": "threats_count",
     "family": "Annotated message cues",
-    "module": "email_features.features.annotated_cues",
     "definition": "Number of annotated threats or statements of negative consequences.",
     "values": "Non-negative integer count.",
     "acquisition_method": "human_in_the_loop",
@@ -308,7 +274,6 @@
   {
     "name": "help_appeals_count",
     "family": "Annotated message cues",
-    "module": "email_features.features.annotated_cues",
     "definition": "Number of annotated appeals asking for assistance or help.",
     "values": "Non-negative integer count.",
     "acquisition_method": "human_in_the_loop",
@@ -317,7 +282,6 @@
   {
     "name": "too_good_to_be_true_offers_count",
     "family": "Annotated message cues",
-    "module": "email_features.features.annotated_cues",
     "definition": "Number of annotated unusually attractive or implausible offers.",
     "values": "Non-negative integer count.",
     "acquisition_method": "human_in_the_loop",
@@ -326,7 +290,6 @@
   {
     "name": "personalized_offer",
     "family": "Annotated message cues",
-    "module": "email_features.features.annotated_cues",
     "definition": "Indicates an offer framed as tailored to a recipient.",
     "values": "Boolean: True = present; False = absent.",
     "acquisition_method": "human_in_the_loop",
@@ -335,7 +298,6 @@
   {
     "name": "limited_time_offer_count",
     "family": "Annotated message cues",
-    "module": "email_features.features.annotated_cues",
     "definition": "Number of annotated offers restricted by a stated time limit.",
     "values": "Non-negative integer count.",
     "acquisition_method": "human_in_the_loop",
@@ -344,7 +306,6 @@
   {
     "name": "subject_chars",
     "family": "Text composition, style, and references",
-    "module": "email_features.features.text",
     "definition": "Number of characters in the subject.",
     "values": "len(subject), Unicode code points; no trimming.",
     "acquisition_method": "deterministic",
@@ -353,7 +314,6 @@
   {
     "name": "subject_words",
     "family": "Text composition, style, and references",
-    "module": "email_features.features.text",
     "definition": "Number of word tokens in the subject.",
     "values": "Number of Unicode alphabetic tokens; internal apostrophe/hyphen retained.",
     "acquisition_method": "deterministic",
@@ -362,7 +322,6 @@
   {
     "name": "body_chars",
     "family": "Text composition, style, and references",
-    "module": "email_features.features.text",
     "definition": "Number of characters in the normalized visible email body.",
     "values": "len(flattened visible body text); spaces count, markup does not.",
     "acquisition_method": "deterministic",
@@ -371,7 +330,6 @@
   {
     "name": "body_words",
     "family": "Text composition, style, and references",
-    "module": "email_features.features.text",
     "definition": "Number of word tokens in the normalized visible email body.",
     "values": "Unicode alphabetic tokens; pure numbers excluded.",
     "acquisition_method": "deterministic",
@@ -380,7 +338,6 @@
   {
     "name": "sentence_count",
     "family": "Text composition, style, and references",
-    "module": "email_features.features.text",
     "definition": "Number of automatically segmented body sentences.",
     "values": "Deterministic English Punkt tokenizer on flattened text, fixed abbreviations and protected URL/email dots; final fragments may count.",
     "acquisition_method": "deterministic",
@@ -389,7 +346,6 @@
   {
     "name": "mean_sentence_words",
     "family": "Text composition, style, and references",
-    "module": "email_features.features.text",
     "definition": "Average number of word tokens per segmented sentence.",
     "values": "body_words / sentence_count.",
     "acquisition_method": "deterministic",
@@ -398,7 +354,6 @@
   {
     "name": "mean_word_chars",
     "family": "Text composition, style, and references",
-    "module": "email_features.features.text",
     "definition": "Average number of alphabetic characters per word token.",
     "values": "Sum of alphabetic characters of word tokens / body_words.",
     "acquisition_method": "deterministic",
@@ -407,7 +362,6 @@
   {
     "name": "uppercase_ratio",
     "family": "Text composition, style, and references",
-    "module": "email_features.features.text",
     "definition": "Proportion of case-bearing body letters that are uppercase.",
     "values": "Uppercase letters / cased letters (upper+lower), excluding digits/punctuation.",
     "acquisition_method": "deterministic",
@@ -416,7 +370,6 @@
   {
     "name": "all_caps_tokens",
     "family": "Text composition, style, and references",
-    "module": "email_features.features.text",
     "definition": "Count of fully uppercase alphabetic tokens of length at least two.",
     "values": "Alphabetic tokens with >=2 letters, all letters uppercase.",
     "acquisition_method": "deterministic",
@@ -425,7 +378,6 @@
   {
     "name": "exclamation_count",
     "family": "Text composition, style, and references",
-    "module": "email_features.features.text",
     "definition": "Count of exclamation marks in visible body text.",
     "values": "Occurrences of ! in visible body.",
     "acquisition_method": "deterministic",
@@ -434,7 +386,6 @@
   {
     "name": "question_count",
     "family": "Text composition, style, and references",
-    "module": "email_features.features.text",
     "definition": "Count of question marks in visible body text.",
     "values": "Occurrences of ? in visible body.",
     "acquisition_method": "deterministic",
@@ -443,7 +394,6 @@
   {
     "name": "digit_count",
     "family": "Text composition, style, and references",
-    "module": "email_features.features.text",
     "definition": "Count of numeric digits in visible body text.",
     "values": "Unicode characters satisfying isdigit() in visible body.",
     "acquisition_method": "deterministic",
@@ -452,7 +402,6 @@
   {
     "name": "explicit_email_count",
     "family": "Text composition, style, and references",
-    "module": "email_features.features.text",
     "definition": "Count of syntactically recognized email addresses in message text.",
     "values": "Occurrences matched by EMAIL_RE, not deduplicated; not mailto-only.",
     "acquisition_method": "deterministic",
@@ -461,7 +410,6 @@
   {
     "name": "date_count",
     "family": "Text composition, style, and references",
-    "module": "email_features.features.text",
     "definition": "Count of date-like expressions matched by fixed patterns.",
     "values": "Valid numeric dates dd/mm/yyyy, yyyy-mm-dd; English day-month/month-day, optional year; URLs/emails removed.",
     "acquisition_method": "deterministic",
@@ -470,7 +418,6 @@
   {
     "name": "currency_count",
     "family": "Text composition, style, and references",
-    "module": "email_features.features.text",
     "definition": "Count of currency amounts or symbols recognized in the message.",
     "values": "Nonoverlapping symbol+amount or currency-name matches; repeated mentions count.",
     "acquisition_method": "deterministic",
@@ -479,7 +426,6 @@
   {
     "name": "reference_count",
     "family": "Text composition, style, and references",
-    "module": "email_features.features.text",
     "definition": "Count of alphanumeric identifiers or reference codes matching defined patterns.",
     "values": "Tokens >=7 chars with at least one letter AND one digit; URLs, emails and date spans removed.",
     "acquisition_method": "deterministic",
@@ -488,7 +434,6 @@
   {
     "name": "placeholder_single_brace_count",
     "family": "Text composition, style, and references",
-    "module": "email_features.features.text",
     "definition": "Count of single-brace template variables.",
     "values": "Occurrences of {USER NAME}, etc., excluding {{...}}; extra measure, not placeholder_count.",
     "acquisition_method": "deterministic",
@@ -497,7 +442,6 @@
   {
     "name": "named_greeting",
     "family": "Text composition, style, and references",
-    "module": "email_features.features.text",
     "definition": "Indicator for an apparent personal-name greeting.",
     "values": "1 = possible personal-name greeting; 0 = no matching greeting (heuristic).",
     "acquisition_method": "deterministic",
@@ -506,7 +450,6 @@
   {
     "name": "body_no_vowel_ratio",
     "family": "Text composition, style, and references",
-    "module": "email_features.features.text",
     "definition": "Ratio of alphabetic tokens containing no characters from the configured vowel set.",
     "values": "Alphabetic word tokens without a/e/i/o/u/y / alphabetic words; empty: blank.",
     "acquisition_method": "deterministic",
@@ -515,7 +458,6 @@
   {
     "name": "special_chars_body",
     "family": "Text composition, style, and references",
-    "module": "email_features.features.text",
     "definition": "Count of selected special or non-ASCII characters in visible body text.",
     "values": "Each character in the set .,!?@\\:£$€/-;*%+_ or any non-ASCII character is counted once.",
     "acquisition_method": "deterministic",
@@ -524,7 +466,6 @@
   {
     "name": "body_account_count",
     "family": "Text composition, style, and references",
-    "module": "email_features.features.text",
     "definition": "Whole-word occurrences of account in the body.",
     "values": "Whole-word occurrences of account.",
     "acquisition_method": "deterministic",
@@ -533,7 +474,6 @@
   {
     "name": "body_bank_count",
     "family": "Text composition, style, and references",
-    "module": "email_features.features.text",
     "definition": "Whole-word occurrences of bank in the body.",
     "values": "Whole-word occurrences of bank.",
     "acquisition_method": "deterministic",
@@ -542,7 +482,6 @@
   {
     "name": "image_count_html",
     "family": "HTML structure and interactive elements",
-    "module": "email_features.features.html",
     "definition": "Number of HTML img elements in the rendered-message source.",
     "values": "Count img tags; excludes CSS backgrounds and SVG; raw HTML, not loaded images.",
     "acquisition_method": "deterministic",
@@ -551,7 +490,6 @@
   {
     "name": "table_count_html",
     "family": "HTML structure and interactive elements",
-    "module": "email_features.features.html",
     "definition": "Number of HTML table elements.",
     "values": "Count table tags in body.",
     "acquisition_method": "deterministic",
@@ -560,7 +498,6 @@
   {
     "name": "html_svg_count",
     "family": "HTML structure and interactive elements",
-    "module": "email_features.features.html",
     "definition": "Number of SVG elements in the HTML body.",
     "values": "Count svg tags; separate from img tags.",
     "acquisition_method": "deterministic",
@@ -569,7 +506,6 @@
   {
     "name": "html_anchor_count",
     "family": "HTML structure and interactive elements",
-    "module": "email_features.features.html",
     "definition": "Number of a elements that possess an href attribute.",
     "values": "Count a[href], including placeholders/mailto/relative URLs.",
     "acquisition_method": "deterministic",
@@ -578,7 +514,6 @@
   {
     "name": "html_placeholder_anchor_count",
     "family": "HTML structure and interactive elements",
-    "module": "email_features.features.html",
     "definition": "Number of empty or fragment-only anchor destinations.",
     "values": "Count a[href] with empty href or starting #.",
     "acquisition_method": "deterministic",
@@ -587,7 +522,6 @@
   {
     "name": "html_mailto_count",
     "family": "HTML structure and interactive elements",
-    "module": "email_features.features.html",
     "definition": "Number of mailto anchor destinations.",
     "values": "Count a href starting mailto:.",
     "acquisition_method": "deterministic",
@@ -596,7 +530,6 @@
   {
     "name": "link_count",
     "family": "HTML structure and interactive elements",
-    "module": "email_features.features.html",
     "definition": "Number of extracted web URL occurrences from supported sources.",
     "values": "Visible anchor HTTP(S), protocol-relative and www URLs plus plain-text URLs outside anchors; repeat occurrences retained.",
     "acquisition_method": "deterministic",
@@ -605,7 +538,6 @@
   {
     "name": "unique_link_domains",
     "family": "HTML structure and interactive elements",
-    "module": "email_features.features.html",
     "definition": "Number of distinct registrable destination domains.",
     "values": "Distinct PSL registered domains (IPs kept whole); private suffixes included.",
     "acquisition_method": "deterministic",
@@ -614,7 +546,6 @@
   {
     "name": "cta_anchor_count",
     "family": "HTML structure and interactive elements",
-    "module": "email_features.features.html",
     "definition": "Number of anchors whose visible text resembles a call to action.",
     "values": "Visible web anchors whose text matches at least one CTA phrase; plain-text URLs excluded.",
     "acquisition_method": "deterministic",
@@ -623,7 +554,6 @@
   {
     "name": "sender_link_domain_mismatch",
     "family": "HTML structure and interactive elements",
-    "module": "email_features.features.html",
     "definition": "Whether at least one destination registrable domain differs from the displayed sender email domain.",
     "values": "1 = at least one destination domain differs from the displayed sender domain; 0 = no mismatch; blank = cannot compare.",
     "acquisition_method": "deterministic",
@@ -632,7 +562,6 @@
   {
     "name": "html_button_like_count",
     "family": "HTML structure and interactive elements",
-    "module": "email_features.features.html",
     "definition": "Number of buttons or visually button-like anchor elements.",
     "values": "Button elements and input elements of type button or submit, plus anchors flagged by a CSS/class/role heuristic; not browser-rendered.",
     "acquisition_method": "deterministic",
@@ -641,7 +570,6 @@
   {
     "name": "html_comment_count",
     "family": "HTML structure and interactive elements",
-    "module": "email_features.features.html",
     "definition": "Number of HTML comment nodes.",
     "values": "Count Comment nodes in body; does not count DOCTYPE.",
     "acquisition_method": "deterministic",
@@ -650,7 +578,6 @@
   {
     "name": "html_source_chars",
     "family": "HTML structure and interactive elements",
-    "module": "email_features.features.html",
     "definition": "Length of the HTML source in Unicode code points.",
     "values": "Number of Unicode code points of canonical markup.",
     "acquisition_method": "deterministic",
@@ -659,7 +586,6 @@
   {
     "name": "url_display_comparable_count",
     "family": "URL syntax and destination cues",
-    "module": "email_features.features.urls",
     "definition": "Number of anchors whose visible text is a comparable web URL.",
     "values": "Anchors (not plain-text URLs) whose visible text parses as a web URL, with or without scheme.",
     "acquisition_method": "deterministic",
@@ -668,7 +594,6 @@
   {
     "name": "url_display_full_mismatch_count",
     "family": "URL syntax and destination cues",
-    "module": "email_features.features.urls",
     "definition": "Number of comparable anchors where the shown full URL differs from the destination href.",
     "values": "Comparable anchors whose displayed URL and destination differ after normalization (host, port, path, query, fragment; scheme ignored when either is implicit). A domain-only comparison is not recorded.",
     "acquisition_method": "deterministic",
@@ -677,7 +602,6 @@
   {
     "name": "url_unique_count",
     "family": "URL syntax and destination cues",
-    "module": "email_features.features.urls",
     "definition": "Number of distinct normalized URL strings.",
     "values": "Distinct normalized URLs (host, port, path, query, fragment, scheme) among the extracted web links, counting anchors and plain-text URLs.",
     "acquisition_method": "deterministic",
@@ -686,7 +610,6 @@
   {
     "name": "url_length_max",
     "family": "URL syntax and destination cues",
-    "module": "email_features.features.urls",
     "definition": "Maximum of length of the URL string across extracted web links.",
     "values": "Unicode code points of href/visible URL, no trailing-punctuation changes to href; max across valid web URL occurrences.",
     "acquisition_method": "deterministic",
@@ -695,7 +618,6 @@
   {
     "name": "url_length_mean",
     "family": "URL syntax and destination cues",
-    "module": "email_features.features.urls",
     "definition": "Mean of length of the URL string across extracted web links.",
     "values": "Unicode code points of href/visible URL, no trailing-punctuation changes to href; mean across valid web URL occurrences.",
     "acquisition_method": "deterministic",
@@ -704,7 +626,6 @@
   {
     "name": "url_hostname_length_max",
     "family": "URL syntax and destination cues",
-    "module": "email_features.features.urls",
     "definition": "Maximum of hostname length across extracted web links.",
     "values": "len(IDNA normalized hostname); max across valid web URL occurrences.",
     "acquisition_method": "deterministic",
@@ -713,7 +634,6 @@
   {
     "name": "url_domain_length_max",
     "family": "URL syntax and destination cues",
-    "module": "email_features.features.urls",
     "definition": "Maximum of registrable domain length across extracted web links.",
     "values": "len(PSL registered domain); IP kept whole; max across valid web URL occurrences.",
     "acquisition_method": "deterministic",
@@ -722,7 +642,6 @@
   {
     "name": "url_path_length_max",
     "family": "URL syntax and destination cues",
-    "module": "email_features.features.urls",
     "definition": "Maximum of URL path length across extracted web links.",
     "values": "len(urlsplit.path), excluding query/fragment; max across valid web URL occurrences.",
     "acquisition_method": "deterministic",
@@ -731,7 +650,6 @@
   {
     "name": "url_domain_token_mean_chars_max",
     "family": "URL syntax and destination cues",
-    "module": "email_features.features.urls",
     "definition": "Maximum of mean hostname-label length across extracted web links.",
     "values": "Mean length of dot-separated hostname labels; not general lexical tokens; max across valid web URL occurrences.",
     "acquisition_method": "deterministic",
@@ -740,7 +658,6 @@
   {
     "name": "url_subdomain_count_max",
     "family": "URL syntax and destination cues",
-    "module": "email_features.features.urls",
     "definition": "Maximum of number of subdomains across extracted web links.",
     "values": "Labels before PSL registered domain; IP: 0; max across valid web URL occurrences.",
     "acquisition_method": "deterministic",
@@ -749,7 +666,6 @@
   {
     "name": "url_digit_count_max",
     "family": "URL syntax and destination cues",
-    "module": "email_features.features.urls",
     "definition": "Maximum of number of digits across extracted web links.",
     "values": "Count isdigit characters in raw URL; max across valid web URL occurrences.",
     "acquisition_method": "deterministic",
@@ -758,7 +674,6 @@
   {
     "name": "url_digit_letter_ratio_max",
     "family": "URL syntax and destination cues",
-    "module": "email_features.features.urls",
     "definition": "Maximum of digit-to-letter ratio across extracted web links.",
     "values": "digit_count / alphabetic characters; blank if denominator=0; max across valid web URL occurrences.",
     "acquisition_method": "deterministic",
@@ -767,7 +682,6 @@
   {
     "name": "url_dash_count_max",
     "family": "URL syntax and destination cues",
-    "module": "email_features.features.urls",
     "definition": "Maximum of number of hyphens across extracted web links.",
     "values": "Count -; max across valid web URL occurrences.",
     "acquisition_method": "deterministic",
@@ -776,7 +690,6 @@
   {
     "name": "url_underscore_count_max",
     "family": "URL syntax and destination cues",
-    "module": "email_features.features.urls",
     "definition": "Maximum of number of underscore characters across extracted web links.",
     "values": "Count _; max across valid web URL occurrences.",
     "acquisition_method": "deterministic",
@@ -785,7 +698,6 @@
   {
     "name": "url_at_count_max",
     "family": "URL syntax and destination cues",
-    "module": "email_features.features.urls",
     "definition": "Maximum of number of at-signs across extracted web links.",
     "values": "Count @; max across valid web URL occurrences.",
     "acquisition_method": "deterministic",
@@ -794,7 +706,6 @@
   {
     "name": "url_special_count_max",
     "family": "URL syntax and destination cues",
-    "module": "email_features.features.urls",
     "definition": "Maximum of number of configured URL special characters across extracted web links.",
     "values": "Count characters not isalnum(), each counted once; max across valid web URL occurrences.",
     "acquisition_method": "deterministic",
@@ -803,7 +714,6 @@
   {
     "name": "url_sensitive_word_count_max",
     "family": "URL syntax and destination cues",
-    "module": "email_features.features.urls",
     "definition": "Maximum of number of sensitive/security terms in URL across extracted web links.",
     "values": "Substring occurrences of a fixed list of eight terms (secure, account, webscr, login, ebayisapi, signin, banking, confirm); max across valid web URL occurrences.",
     "acquisition_method": "deterministic",
@@ -812,7 +722,6 @@
   {
     "name": "url_query_component_count_max",
     "family": "URL syntax and destination cues",
-    "module": "email_features.features.urls",
     "definition": "Maximum of number of query components across extracted web links.",
     "values": "Number of parse_qsl pairs, including blank values and repeated keys; max across valid web URL occurrences.",
     "acquisition_method": "deterministic",
@@ -821,7 +730,6 @@
   {
     "name": "url_entropy_max",
     "family": "URL syntax and destination cues",
-    "module": "email_features.features.urls",
     "definition": "Maximum of Shannon entropy of URL character distribution across extracted web links.",
     "values": "Maximum Shannon entropy, in bits per character, across parsed URLs; blank when undefined.",
     "acquisition_method": "deterministic",
@@ -830,7 +738,6 @@
   {
     "name": "url_special_entropy_max",
     "family": "URL syntax and destination cues",
-    "module": "email_features.features.urls",
     "definition": "Maximum of Shannon entropy of non-alphanumeric URL characters across extracted web links.",
     "values": "Maximum Shannon entropy, in bits per character, across parsed URLs; blank when undefined.",
     "acquisition_method": "deterministic",
@@ -839,7 +746,6 @@
   {
     "name": "url_longest_hostname_word_max",
     "family": "URL syntax and destination cues",
-    "module": "email_features.features.urls",
     "definition": "Maximum of length of longest alphabetic run in hostname across extracted web links.",
     "values": "Longest alphabetic run in normalized hostname; max across valid web URL occurrences.",
     "acquisition_method": "deterministic",
@@ -848,7 +754,6 @@
   {
     "name": "url_longest_hostname_number_max",
     "family": "URL syntax and destination cues",
-    "module": "email_features.features.urls",
     "definition": "Maximum of length of longest digit run in hostname across extracted web links.",
     "values": "Longest consecutive digit run in normalized hostname; max across valid web URL occurrences.",
     "acquisition_method": "deterministic",
@@ -857,7 +762,6 @@
   {
     "name": "url_is_http_any",
     "family": "URL syntax and destination cues",
-    "module": "email_features.features.urls",
     "definition": "Any-occurrence indicator of presence of an explicit HTTP scheme across extracted web links.",
     "values": "1 = condition observed in at least one parsed URL; 0 = not observed when assessable; blank = indeterminate.",
     "acquisition_method": "deterministic",
@@ -866,7 +770,6 @@
   {
     "name": "url_is_https_any",
     "family": "URL syntax and destination cues",
-    "module": "email_features.features.urls",
     "definition": "Any-occurrence indicator of presence of an explicit HTTPS scheme across extracted web links.",
     "values": "1 = condition observed in at least one parsed URL; 0 = not observed when assessable; blank = indeterminate.",
     "acquisition_method": "deterministic",
@@ -875,7 +778,6 @@
   {
     "name": "url_is_ip_any",
     "family": "URL syntax and destination cues",
-    "module": "email_features.features.urls",
     "definition": "Any-occurrence indicator of IP-address host occurrence across extracted web links.",
     "values": "1 = condition observed in at least one parsed URL; 0 = not observed when assessable; blank = indeterminate.",
     "acquisition_method": "deterministic",
@@ -884,7 +786,6 @@
   {
     "name": "url_has_domain_dash_any",
     "family": "URL syntax and destination cues",
-    "module": "email_features.features.urls",
     "definition": "Any-occurrence indicator of hostname containing a hyphen across extracted web links.",
     "values": "1 = condition observed in at least one parsed URL; 0 = not observed when assessable; blank = indeterminate.",
     "acquisition_method": "deterministic",
@@ -893,7 +794,6 @@
   {
     "name": "url_action_word_present_any",
     "family": "URL syntax and destination cues",
-    "module": "email_features.features.urls",
     "definition": "Any-occurrence indicator of action-related keyword in a URL across extracted web links.",
     "values": "1 = condition observed in at least one parsed URL; 0 = not observed when assessable; blank = indeterminate.",
     "acquisition_method": "deterministic",
@@ -902,7 +802,6 @@
   {
     "name": "url_nested_link_present_any",
     "family": "URL syntax and destination cues",
-    "module": "email_features.features.urls",
     "definition": "Any-occurrence indicator of nested link or URL encoded in the query across extracted web links.",
     "values": "1 = condition observed in at least one parsed URL; 0 = not observed when assessable; blank = indeterminate.",
     "acquisition_method": "deterministic",
@@ -911,7 +810,6 @@
   {
     "name": "url_mispositioned_tld_any",
     "family": "URL syntax and destination cues",
-    "module": "email_features.features.urls",
     "definition": "Any-occurrence indicator of top-level-domain cue appearing in an unexpected location across extracted web links.",
     "values": "1 = condition observed in at least one parsed URL; 0 = not observed when assessable; blank = indeterminate.",
     "acquisition_method": "deterministic",
@@ -920,7 +818,6 @@
   {
     "name": "url_scheme_unknown_any",
     "family": "URL syntax and destination cues",
-    "module": "email_features.features.urls",
     "definition": "Any-occurrence indicator of URL with an unknown or unstated scheme across extracted web links.",
     "values": "1 = condition observed in at least one parsed URL; 0 = not observed when assessable; blank = indeterminate.",
     "acquisition_method": "deterministic",
@@ -929,7 +826,6 @@
   {
     "name": "lex_urgency_count",
     "family": "Thematic lexical signals",
-    "module": "email_features.features.lexical",
     "definition": "Number of recognized phrase matches related to urgency, deadlines and time pressure.",
     "values": "Non-negative integer; longest non-overlapping phrase matches in subject + visible body.",
     "acquisition_method": "deterministic",
@@ -938,7 +834,6 @@
   {
     "name": "lex_threat_loss_count",
     "family": "Thematic lexical signals",
-    "module": "email_features.features.lexical",
     "definition": "Number of recognized phrase matches related to threats, penalties or loss.",
     "values": "Non-negative integer; longest non-overlapping phrase matches in subject + visible body.",
     "acquisition_method": "deterministic",
@@ -947,7 +842,6 @@
   {
     "name": "lex_gain_reward_count",
     "family": "Thematic lexical signals",
-    "module": "email_features.features.lexical",
     "definition": "Number of recognized phrase matches related to gains and rewards.",
     "values": "Non-negative integer; longest non-overlapping phrase matches in subject + visible body.",
     "acquisition_method": "deterministic",
@@ -956,7 +850,6 @@
   {
     "name": "lex_promotion_count",
     "family": "Thematic lexical signals",
-    "module": "email_features.features.lexical",
     "definition": "Number of recognized phrase matches related to commercial offers or promotions.",
     "values": "Non-negative integer; longest non-overlapping phrase matches in subject + visible body.",
     "acquisition_method": "deterministic",
@@ -965,7 +858,6 @@
   {
     "name": "lex_workflow_count",
     "family": "Thematic lexical signals",
-    "module": "email_features.features.lexical",
     "definition": "Number of recognized phrase matches related to workflows and administrative tasks.",
     "values": "Non-negative integer; longest non-overlapping phrase matches in subject + visible body.",
     "acquisition_method": "deterministic",
@@ -974,7 +866,6 @@
   {
     "name": "lex_internal_count",
     "family": "Thematic lexical signals",
-    "module": "email_features.features.lexical",
     "definition": "Number of recognized phrase matches related to internal business communication.",
     "values": "Non-negative integer; longest non-overlapping phrase matches in subject + visible body.",
     "acquisition_method": "deterministic",
@@ -983,7 +874,6 @@
   {
     "name": "lex_employment_count",
     "family": "Thematic lexical signals",
-    "module": "email_features.features.lexical",
     "definition": "Number of recognized phrase matches related to employment and HR matters.",
     "values": "Non-negative integer; longest non-overlapping phrase matches in subject + visible body.",
     "acquisition_method": "deterministic",
@@ -992,7 +882,6 @@
   {
     "name": "lex_security_count",
     "family": "Thematic lexical signals",
-    "module": "email_features.features.lexical",
     "definition": "Number of recognized phrase matches related to account and security matters.",
     "values": "Non-negative integer; longest non-overlapping phrase matches in subject + visible body.",
     "acquisition_method": "deterministic",
@@ -1001,7 +890,6 @@
   {
     "name": "lex_financial_count",
     "family": "Thematic lexical signals",
-    "module": "email_features.features.lexical",
     "definition": "Number of recognized phrase matches related to financial transactions and money.",
     "values": "Non-negative integer; longest non-overlapping phrase matches in subject + visible body.",
     "acquisition_method": "deterministic",
@@ -1010,7 +898,6 @@
   {
     "name": "lex_action_count",
     "family": "Thematic lexical signals",
-    "module": "email_features.features.lexical",
     "definition": "Number of recognized phrase matches related to explicit action requests.",
     "values": "Non-negative integer; longest non-overlapping phrase matches in subject + visible body.",
     "acquisition_method": "deterministic",
@@ -1019,7 +906,6 @@
   {
     "name": "flesch_reading_ease",
     "family": "Readability and orthography",
-    "module": "email_features.features.readability",
     "definition": "English Flesch Reading Ease score; larger values conventionally indicate easier text.",
     "values": "English readability score: higher usually means easier text; 206.835 - 1.015*(words/sentences) - 84.6*(syllables/words).",
     "acquisition_method": "deterministic",
@@ -1028,7 +914,6 @@
   {
     "name": "flesch_kincaid_grade",
     "family": "Readability and orthography",
-    "module": "email_features.features.readability",
     "definition": "English Flesch–Kincaid approximate US grade level.",
     "values": "Approximate US grade level: 0.39*(words/sentences) + 11.8*(syllables/words) - 15.59.",
     "acquisition_method": "deterministic",
@@ -1037,7 +922,6 @@
   {
     "name": "automated_readability_index",
     "family": "Readability and orthography",
-    "module": "email_features.features.readability",
     "definition": "Automated Readability Index (ARI) grade estimate.",
     "values": "Approximate grade level based on characters per word and words per sentence.",
     "acquisition_method": "deterministic",
@@ -1046,7 +930,6 @@
   {
     "name": "spelling_unknown_token_count",
     "family": "Readability and orthography",
-    "module": "email_features.features.readability",
     "definition": "Number of word token occurrences not found in the selected English dictionaries.",
     "values": "English CMU or TextBlob dictionary membership; >=3-letter non-allcaps tokens; excludes URLs/email addresses and frozen brand list.",
     "acquisition_method": "deterministic",
@@ -1055,7 +938,6 @@
   {
     "name": "sentiment_valence",
     "family": "Lexicon-based sentiment",
-    "module": "email_features.features.sentiment",
     "definition": "Lexicon-derived TextBlob sentiment polarity; -1 (negative) to +1 (positive).",
     "values": "TextBlob(text).sentiment.polarity.",
     "acquisition_method": "deterministic",
@@ -1064,7 +946,6 @@
   {
     "name": "sentiment_subjectivity",
     "family": "Lexicon-based sentiment",
-    "module": "email_features.features.sentiment",
     "definition": "Lexicon-derived TextBlob subjectivity estimate on 0–1 scale.",
     "values": "TextBlob(text).sentiment.subjectivity.",
     "acquisition_method": "deterministic",
@@ -1073,7 +954,6 @@
   {
     "name": "sem_organizational_relevance_final",
     "family": "Contextual semantic dimensions",
-    "module": "email_features.features.semantic_dimensions",
     "definition": "Workplace/organization relevance (not just brand presence).",
     "values": "Ordinal rating: 0 = absent; 1 = weak; 2 = moderate; 3 = strong; 4 = very strong.",
     "acquisition_method": "human_in_the_loop",
@@ -1082,7 +962,6 @@
   {
     "name": "sem_routine_workflow_mimicry_final",
     "family": "Contextual semantic dimensions",
-    "module": "email_features.features.semantic_dimensions",
     "definition": "Similarity to a routine procedural transaction or work/service task.",
     "values": "Ordinal rating: 0 = absent; 1 = weak; 2 = moderate; 3 = strong; 4 = very strong.",
     "acquisition_method": "human_in_the_loop",
@@ -1091,7 +970,6 @@
   {
     "name": "sem_personalization_final",
     "family": "Contextual semantic dimensions",
-    "module": "email_features.features.semantic_dimensions",
     "definition": "Recipient- or transaction-specific details; unreplaced placeholders are weak evidence.",
     "values": "Ordinal rating: 0 = absent; 1 = weak; 2 = moderate; 3 = strong; 4 = very strong.",
     "acquisition_method": "human_in_the_loop",
@@ -1100,7 +978,6 @@
   {
     "name": "sem_contextual_plausibility_final",
     "family": "Contextual semantic dimensions",
-    "module": "email_features.features.semantic_dimensions",
     "definition": "Internal coherence of the message, NOT verification of authenticity.",
     "values": "Ordinal rating: 0 = absent; 1 = weak; 2 = moderate; 3 = strong; 4 = very strong.",
     "acquisition_method": "human_in_the_loop",
@@ -1109,7 +986,6 @@
   {
     "name": "sem_action_specificity_final",
     "family": "Contextual semantic dimensions",
-    "module": "email_features.features.semantic_dimensions",
     "definition": "How concrete and actionable the requested behavior is.",
     "values": "Ordinal rating: 0 = absent; 1 = weak; 2 = moderate; 3 = strong; 4 = very strong.",
     "acquisition_method": "human_in_the_loop",
@@ -1118,7 +994,6 @@
   {
     "name": "sem_consequence_severity_final",
     "family": "Contextual semantic dimensions",
-    "module": "email_features.features.semantic_dimensions",
     "definition": "Strength of explicitly threatened negative consequences.",
     "values": "Ordinal rating: 0 = absent; 1 = weak; 2 = moderate; 3 = strong; 4 = very strong.",
     "acquisition_method": "human_in_the_loop",
@@ -1127,7 +1002,6 @@
   {
     "name": "sem_urgency_final",
     "family": "Contextual semantic dimensions",
-    "module": "email_features.features.semantic_dimensions",
     "definition": "Explicit temporal pressure or demands for immediacy, not the same as scarcity.",
     "values": "Ordinal rating: 0 = absent; 1 = weak; 2 = moderate; 3 = strong; 4 = very strong.",
     "acquisition_method": "human_in_the_loop",
@@ -1136,7 +1010,6 @@
   {
     "name": "sem_promotional_style_final",
     "family": "Contextual semantic dimensions",
-    "module": "email_features.features.semantic_dimensions",
     "definition": "Sales promotion, incentives, prizes, gifts and offers.",
     "values": "Ordinal rating: 0 = absent; 1 = weak; 2 = moderate; 3 = strong; 4 = very strong.",
     "acquisition_method": "human_in_the_loop",
@@ -1145,7 +1018,6 @@
   {
     "name": "sem_internal_communication_cues_final",
     "family": "Contextual semantic dimensions",
-    "module": "email_features.features.semantic_dimensions",
     "definition": "Explicit employee-to-employee internal communication signals.",
     "values": "Ordinal rating: 0 = absent; 1 = weak; 2 = moderate; 3 = strong; 4 = very strong.",
     "acquisition_method": "human_in_the_loop",
@@ -1154,7 +1026,6 @@
   {
     "name": "sem_employment_relevance_final",
     "family": "Contextual semantic dimensions",
-    "module": "email_features.features.semantic_dimensions",
     "definition": "Employment, HR, staffing, work-related role content.",
     "values": "Ordinal rating: 0 = absent; 1 = weak; 2 = moderate; 3 = strong; 4 = very strong.",
     "acquisition_method": "human_in_the_loop",
@@ -1163,7 +1034,6 @@
   {
     "name": "sem_security_relevance_final",
     "family": "Contextual semantic dimensions",
-    "module": "email_features.features.semantic_dimensions",
     "definition": "Login, account safety, credentials and compromise relevance.",
     "values": "Ordinal rating: 0 = absent; 1 = weak; 2 = moderate; 3 = strong; 4 = very strong.",
     "acquisition_method": "human_in_the_loop",
@@ -1172,7 +1042,6 @@
   {
     "name": "sem_financial_relevance_final",
     "family": "Contextual semantic dimensions",
-    "module": "email_features.features.semantic_dimensions",
     "definition": "Payments, amounts, refunds, financial obligations or losses.",
     "values": "Ordinal rating: 0 = absent; 1 = weak; 2 = moderate; 3 = strong; 4 = very strong.",
     "acquisition_method": "human_in_the_loop",
@@ -1181,7 +1050,6 @@
   {
     "name": "sem_pp_authority_final",
     "family": "Persuasion cues",
-    "module": "email_features.features.persuasion",
     "definition": "An explicit appeal to institutional/official expertise, duty, regulation, or commanding authority; sender brand alone is not enough.",
     "values": "Binary rating: 1 = cue evidenced in the message; 0 = not evidenced.",
     "acquisition_method": "human_in_the_loop",
@@ -1190,7 +1058,6 @@
   {
     "name": "sem_pp_commitment_consistency_final",
     "family": "Persuasion cues",
-    "module": "email_features.features.persuasion",
     "definition": "Invokes a past commitment, previous behavior or established identity to motivate compliance, not just a greeting.",
     "values": "Binary rating: 1 = cue evidenced in the message; 0 = not evidenced.",
     "acquisition_method": "human_in_the_loop",
@@ -1199,7 +1066,6 @@
   {
     "name": "sem_pp_liking_final",
     "family": "Persuasion cues",
-    "module": "email_features.features.persuasion",
     "definition": "Uses personalized affiliation, praise, affinity or friendship to gain compliance, not basic politeness.",
     "values": "Binary rating: 1 = cue evidenced in the message; 0 = not evidenced.",
     "acquisition_method": "human_in_the_loop",
@@ -1208,7 +1074,6 @@
   {
     "name": "sem_pp_reciprocity_final",
     "family": "Persuasion cues",
-    "module": "email_features.features.persuasion",
     "definition": "Uses a previously provided favor or stated act of giving to create an obligation or exchange; a prize alone may be only a promotion.",
     "values": "Binary rating: 1 = cue evidenced in the message; 0 = not evidenced.",
     "acquisition_method": "human_in_the_loop",
@@ -1217,7 +1082,6 @@
   {
     "name": "sem_pp_scarcity_final",
     "family": "Persuasion cues",
-    "module": "email_features.features.persuasion",
     "definition": "Explicitly limited availability, quantity, or offer window. A penalty deadline alone is urgency, NOT scarcity.",
     "values": "Binary rating: 1 = cue evidenced in the message; 0 = not evidenced.",
     "acquisition_method": "human_in_the_loop",
@@ -1226,7 +1090,6 @@
   {
     "name": "sem_pp_social_proof_final",
     "family": "Persuasion cues",
-    "module": "email_features.features.persuasion",
     "definition": "Explicitly states that other people/groups adopt, recommend or approve the action; “all customers are eligible” is not proof.",
     "values": "Binary rating: 1 = cue evidenced in the message; 0 = not evidenced.",
     "acquisition_method": "human_in_the_loop",
@@ -1235,7 +1098,6 @@
   {
     "name": "sem_et_anger_final",
     "family": "Emotional cues and overall tone",
-    "module": "email_features.features.emotions",
     "definition": "Textual cues that evoke anger, blame, indignation or accusation (not a prediction of the recipient’s actual emotions).",
     "values": "Binary rating: 1 = cue evidenced in the message; 0 = not evidenced.",
     "acquisition_method": "human_in_the_loop",
@@ -1244,7 +1106,6 @@
   {
     "name": "sem_et_fear_final",
     "family": "Emotional cues and overall tone",
-    "module": "email_features.features.emotions",
     "definition": "Textual cues of threats, account compromise, losses or insecurity (not the recipient’s observed emotional response).",
     "values": "Binary rating: 1 = cue evidenced in the message; 0 = not evidenced.",
     "acquisition_method": "human_in_the_loop",
@@ -1253,7 +1114,6 @@
   {
     "name": "sem_et_happiness_final",
     "family": "Emotional cues and overall tone",
-    "module": "email_features.features.emotions",
     "definition": "Textual cues of joy, pleasant reward, success, benefit or relief.",
     "values": "Binary rating: 1 = cue evidenced in the message; 0 = not evidenced.",
     "acquisition_method": "human_in_the_loop",
@@ -1262,7 +1122,6 @@
   {
     "name": "sem_et_surprise_final",
     "family": "Emotional cues and overall tone",
-    "module": "email_features.features.emotions",
     "definition": "Textual cues of unexpected events, sudden gifts, or unfamiliar logins (can co-occur with fear or happiness).",
     "values": "Binary rating: 1 = cue evidenced in the message; 0 = not evidenced.",
     "acquisition_method": "human_in_the_loop",
@@ -1271,7 +1130,6 @@
   {
     "name": "sem_sentiment_final",
     "family": "Emotional cues and overall tone",
-    "module": "email_features.features.emotions",
     "definition": "Overall valence of the message.",
     "values": "neg = negative; neu = neutral; pos = positive.",
     "acquisition_method": "human_in_the_loop",

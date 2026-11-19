@@ -1,123 +1,88 @@
 stages:
-  prepare:
+  prepare_emails:
     cmd: >-
-      python -m email_features.stages.prepare
+      python -m email_features.pipeline.prepare_emails
       data/raw/emails.csv data/interim/emails.json
-      --source ${prepare.source}
+      --source ${prepare_emails.source}
       --html-zip data/raw/emails.zip
       --html-map data/external/html_mapping.csv
-      --mapping-min-similarity ${prepare.mapping_min_similarity}
-      --mapping-ngram-min ${prepare.mapping_ngram_min}
-      --mapping-ngram-max ${prepare.mapping_ngram_max}
-      --wrapper-slack-chars ${prepare.wrapper_slack_chars}
-      --max-html-bytes ${prepare.max_html_bytes}
-      --max-archive-bytes ${prepare.max_archive_bytes}
+      --mapping-min-similarity ${prepare_emails.mapping_min_similarity}
+      --mapping-ngram-min ${prepare_emails.mapping_ngram_min}
+      --mapping-ngram-max ${prepare_emails.mapping_ngram_max}
+      --wrapper-slack-chars ${prepare_emails.wrapper_slack_chars}
+      --max-html-bytes ${prepare_emails.max_html_bytes}
+      --max-archive-bytes ${prepare_emails.max_archive_bytes}
     deps:
       - data/raw/emails.csv
       - data/raw/emails.zip
       - data/external/html_mapping.csv
-      - src/email_features/stages/prepare.py
+      - src/email_features/pipeline/prepare_emails.py
       - src/email_features/files.py
-      - src/email_features/config.py
-      - src/email_features/text.py
       - src/email_features/html_text.py
-      - src/email_features/input_sources.py
+      - src/email_features/text.py
     params:
-      - prepare
+      - prepare_emails
     outs:
       - data/interim/emails.json
 
-  annotate:
+  annotate_semantic:
     cmd: >-
-      python -m email_features.stages.annotate
+      python -m email_features.pipeline.annotate_semantic
       data/interim/emails.json data/interim/semantic_labels.json
-      --method ${annotate.method}
+      --method ${annotate_semantic.method}
       --votes-file data/external/semantic_votes.json
-      --votes-output "${annotate.votes_output}"
+      --votes-output "${annotate_semantic.votes_output}"
       --provider ${llm.provider}
       --model "${llm.model}"
       --reasoning-effort "${llm.reasoning_effort}"
       --store ${llm.store}
       --timeout ${llm.timeout}
       --retries ${llm.retries}
-      --max-characters ${annotate.max_characters}
+      --max-characters ${annotate_semantic.max_characters}
     deps:
       - data/interim/emails.json
       - data/external/semantic_votes.json
-      - src/email_features/stages/annotate.py
+      - src/email_features/pipeline/annotate_semantic.py
       - src/email_features/files.py
-      - src/email_features/config.py
-      - src/email_features/text.py
       - src/email_features/html_text.py
-      - src/email_features/annotation.py
-      - src/email_features/votes.py
-      - src/email_features/votes_recorded.py
-      - src/email_features/votes_llm.py
       - src/email_features/llm.py
-      - src/email_features/semantic_prompts.py
+      - src/email_features/semantic.py
+      - src/email_features/voting.py
     params:
-      - annotate
+      - annotate_semantic
       - llm
     outs:
       - data/interim/semantic_labels.json
 
-  code_annotate:
+  annotate_coded:
     cmd: >-
-      python -m email_features.stages.code_annotate
+      python -m email_features.pipeline.annotate_coded
       data/interim/emails.json data/interim/coded_labels.json
-      --method ${code_annotate.method}
-      --votes-file "${code_annotate.votes_file}"
-      --votes-output "${code_annotate.votes_output}"
+      --method ${annotate_coded.method}
+      --votes-file "${annotate_coded.votes_file}"
+      --votes-output "${annotate_coded.votes_output}"
       --provider ${llm.provider}
       --model "${llm.model}"
       --reasoning-effort "${llm.reasoning_effort}"
       --store ${llm.store}
       --timeout ${llm.timeout}
       --retries ${llm.retries}
-      --max-characters ${code_annotate.max_characters}
+      --max-characters ${annotate_coded.max_characters}
     deps:
       - data/interim/emails.json
-      - src/email_features/stages/code_annotate.py
-      - src/email_features/files.py
-      - src/email_features/config.py
-      - src/email_features/html_text.py
-      - src/email_features/text.py
+      - src/email_features/pipeline/annotate_coded.py
       - src/email_features/catalog.py
-      - src/email_features/resources/feature_catalog.json
-      - src/email_features/semantic_prompts.py
-      - src/email_features/coded_prompts.py
-      - src/email_features/coded_annotation.py
-      - src/email_features/coded_votes.py
-      - src/email_features/coded_votes_recorded.py
-      - src/email_features/coded_votes_llm.py
+      - src/email_features/coded.py
+      - src/email_features/files.py
+      - src/email_features/html_text.py
       - src/email_features/llm.py
-      - src/email_features/votes_recorded.py
+      - src/email_features/voting.py
+      - src/email_features/resources/feature_catalog.json
     params:
-      - code_annotate
+      - annotate_coded
       - llm
     outs:
       - data/interim/coded_labels.json
-
-  coded_features:
-    foreach:
-      - context
-      - annotated_cues
-    do:
-      cmd: >-
-        python -m email_features.features.${item}
-        data/interim/emails.json data/interim/coded_labels.json
-        data/interim/features/${item}.json
-      deps:
-        - data/interim/emails.json
-        - data/interim/coded_labels.json
-        - src/email_features/family_cli.py
-        - src/email_features/files.py
-        - src/email_features/features/${item}.py
-        - src/email_features/catalog.py
-        - src/email_features/coded_prompts.py
-        - src/email_features/resources/feature_catalog.json
-      outs:
-        - data/interim/features/${item}.json
 
   features:
     foreach:
@@ -129,78 +94,95 @@ stages:
       - sentiment
     do:
       cmd: >-
-        python -m email_features.features.${item}
+        python -m email_features.pipeline.features_${item}
         data/interim/emails.json data/interim/features/${item}.json
       deps:
         - data/interim/emails.json
-        - src/email_features/family_cli.py
-        - src/email_features/files.py
-        - src/email_features/features/${item}.py
-        - src/email_features/text.py
-        - src/email_features/html_text.py
-        - src/email_features/sentences.py
-        - src/email_features/links.py
+        - src/email_features/pipeline/features_${item}.py
         - src/email_features/catalog.py
+        - src/email_features/files.py
+        - src/email_features/html_text.py
+        - src/email_features/links.py
+        - src/email_features/sentences.py
+        - src/email_features/text.py
         - src/email_features/resources/feature_catalog.json
         - src/email_features/resources/lexicons.json
       outs:
         - data/interim/features/${item}.json
 
-  semantic_features:
-    foreach:
-      - semantic_dimensions
-      - persuasion
-      - emotions
-    do:
-      cmd: >-
-        python -m email_features.features.${item}
-        data/interim/semantic_labels.json data/interim/features/${item}.json
-      deps:
-        - data/interim/semantic_labels.json
-        - src/email_features/family_cli.py
-        - src/email_features/files.py
-        - src/email_features/features/${item}.py
-        - src/email_features/catalog.py
-        - src/email_features/resources/feature_catalog.json
-      outs:
-        - data/interim/features/${item}.json
-
-  assemble:
+  assemble_emails:
     cmd: >-
-      python -m email_features.stages.assemble
-      data/interim/features data/processed/EmailFeatures.csv
+      python -m email_features.pipeline.assemble_emails
+      data/interim/features data/dist/emails.csv
       --emails data/interim/emails.json
-      --labels data/interim/semantic_labels.json
+      --semantic-labels data/interim/semantic_labels.json
+      --coded-labels data/interim/coded_labels.json
       --manifest data/interim/release.json
-      --float-precision ${assemble.float_precision}
+      --float-precision ${assemble_emails.float_precision}
     deps:
       - data/interim/emails.json
       - data/interim/semantic_labels.json
-      - data/interim/features/context.json
-      - data/interim/features/annotated_cues.json
+      - data/interim/coded_labels.json
       - data/interim/features/text.json
       - data/interim/features/html.json
       - data/interim/features/urls.json
       - data/interim/features/lexical.json
       - data/interim/features/readability.json
       - data/interim/features/sentiment.json
-      - data/interim/features/semantic_dimensions.json
-      - data/interim/features/persuasion.json
-      - data/interim/features/emotions.json
-      - src/email_features/stages/assemble.py
-      - src/email_features/files.py
-      - src/email_features/config.py
+      - src/email_features/pipeline/assemble_emails.py
       - src/email_features/catalog.py
+      - src/email_features/coded.py
+      - src/email_features/files.py
+      - src/email_features/html_text.py
+      - src/email_features/llm.py
+      - src/email_features/voting.py
       - src/email_features/resources/feature_catalog.json
     params:
-      - assemble
+      - assemble_emails
     outs:
-      - data/processed/EmailFeatures.csv
+      - data/dist/emails.csv
       - data/interim/release.json
+
+  participant_metrics:
+    cmd: >-
+      python -m email_features.pipeline.participant_metrics
+      data/raw/users.csv data/raw/emails_users_pivot.csv
+      data/dist/emails.csv data/dist/users.csv
+    deps:
+      - data/raw/users.csv
+      - data/raw/emails_users_pivot.csv
+      - data/dist/emails.csv
+      - src/email_features/pipeline/participant_metrics.py
+      - src/email_features/files.py
+      - src/email_features/participants.py
+    outs:
+      - data/dist/users.csv
+
+  join_responses:
+    cmd: >-
+      python -m email_features.pipeline.join_responses
+      data/raw/emails_users_pivot.csv data/dist/users.csv
+      data/dist/emails.csv data/dist/users_responses_to_emails.csv
+      --report reports/RESPONSE_JOIN.json
+      --pivot-prefix "${join_responses.pivot_prefix}"
+      --user-prefix "${join_responses.user_prefix}"
+      --stimulus-prefix "${join_responses.stimulus_prefix}"
+    deps:
+      - data/raw/emails_users_pivot.csv
+      - data/dist/users.csv
+      - data/dist/emails.csv
+      - src/email_features/pipeline/join_responses.py
+      - src/email_features/files.py
+    params:
+      - join_responses
+    outs:
+      - data/dist/users_responses_to_emails.csv
+      - reports/RESPONSE_JOIN.json:
+          cache: false
 
   validate:
     cmd: >-
-      python -m email_features.stages.validate
+      python -m email_features.pipeline.validate
       reports/TECHNICAL_VALIDATION.json
       --emails data/dist/emails.csv
       --users data/dist/users.csv
@@ -211,10 +193,14 @@ stages:
       - data/dist/users.csv
       - data/dist/users_responses_to_emails.csv
       - data/interim/release.json
-      - src/email_features/stages/validate.py
-      - src/email_features/files.py
+      - src/email_features/pipeline/validate.py
       - src/email_features/catalog.py
-      - src/email_features/semantic_prompts.py
+      - src/email_features/files.py
+      - src/email_features/html_text.py
+      - src/email_features/llm.py
+      - src/email_features/participants.py
+      - src/email_features/semantic.py
+      - src/email_features/voting.py
       - src/email_features/resources/feature_catalog.json
     outs:
       - reports/TECHNICAL_VALIDATION.json:
@@ -222,77 +208,24 @@ stages:
 
   validation_report:
     cmd: >-
-      python -m email_features.stages.validation_report
+      python -m email_features.pipeline.validation_report
       reports/TECHNICAL_VALIDATION.json reports/TECHNICAL_VALIDATION.md
     deps:
       - reports/TECHNICAL_VALIDATION.json
-      - src/email_features/stages/validation_report.py
+      - src/email_features/pipeline/validation_report.py
     outs:
       - reports/TECHNICAL_VALIDATION.md:
           cache: false
 
-  participant_metrics:
-    cmd: >-
-      python -m email_features.stages.participant_metrics
-      data/raw/users.csv data/raw/emails_users_pivot.csv
-      data/processed/EmailFeatures.csv data/processed/users.csv
-    deps:
-      - data/raw/users.csv
-      - data/raw/emails_users_pivot.csv
-      - data/processed/EmailFeatures.csv
-      - src/email_features/stages/participant_metrics.py
-      - src/email_features/files.py
-    outs:
-      - data/processed/users.csv
-
-  join_responses:
-    cmd: >-
-      python -m email_features.stages.join_responses
-      data/raw/emails_users_pivot.csv data/processed/users.csv
-      data/processed/EmailFeatures.csv data/processed/EmailUserResponses.csv
-      --report reports/RESPONSE_JOIN.json
-      --pivot-prefix "${join_responses.pivot_prefix}"
-      --user-prefix "${join_responses.user_prefix}"
-      --stimulus-prefix "${join_responses.stimulus_prefix}"
-    deps:
-      - data/raw/emails_users_pivot.csv
-      - data/processed/users.csv
-      - data/processed/EmailFeatures.csv
-      - src/email_features/stages/join_responses.py
-      - src/email_features/joins.py
-      - src/email_features/files.py
-    params:
-      - join_responses
-    outs:
-      - data/processed/EmailUserResponses.csv
-      - reports/RESPONSE_JOIN.json:
-          cache: false
-
-  dist:
-    cmd: >-
-      python -m email_features.stages.dist data/dist
-      --emails data/processed/EmailFeatures.csv
-      --users data/processed/users.csv
-      --responses data/processed/EmailUserResponses.csv
-    deps:
-      - data/processed/EmailFeatures.csv
-      - data/processed/users.csv
-      - data/processed/EmailUserResponses.csv
-      - src/email_features/stages/dist.py
-    outs:
-      - data/dist/emails.csv
-      - data/dist/users.csv
-      - data/dist/users_responses_to_emails.csv
-
   figure_email_examples:
     cmd: >-
-      python -m email_features.stages.figure_email_examples
+      python -m email_features.pipeline.figure_email_examples
       data/interim/emails.json reports/figures
       --genuine-id ${figure_email_examples.genuine_id}
       --phishing-id ${figure_email_examples.phishing_id}
     deps:
       - data/interim/emails.json
-      - src/email_features/stages/figure_email_examples.py
+      - src/email_features/pipeline/figure_email_examples.py
       - src/email_features/files.py
     params:
       - figure_email_examples
@@ -304,13 +237,13 @@ stages:
 
   figure_age_distribution:
     cmd: >-
-      python -m email_features.stages.figure_age_distribution
+      python -m email_features.pipeline.figure_age_distribution
       data/dist/users.csv reports/figures/age_distribution.pdf
       --bin-width ${figure_age_distribution.bin_width}
     deps:
       - data/dist/users.csv
-      - src/email_features/stages/figure_age_distribution.py
-      - src/email_features/figure_style.py
+      - src/email_features/pipeline/figure_age_distribution.py
+      - src/email_features/figures.py
     params:
       - figure_age_distribution
     outs:
@@ -319,83 +252,56 @@ stages:
 
   figure_difficulty_distribution:
     cmd: >-
-      python -m email_features.stages.figure_difficulty_distribution
+      python -m email_features.pipeline.figure_difficulty_distribution
       data/dist/emails.csv reports/figures/difficulty_distribution.pdf
     deps:
       - data/dist/emails.csv
-      - src/email_features/stages/figure_difficulty_distribution.py
+      - src/email_features/pipeline/figure_difficulty_distribution.py
     outs:
       - reports/figures/difficulty_distribution.pdf:
           cache: false
 
   figure_gender_distribution:
     cmd: >-
-      python -m email_features.stages.figure_gender_distribution
+      python -m email_features.pipeline.figure_gender_distribution
       data/dist/users.csv reports/figures/gender_distribution.pdf
     deps:
       - data/dist/users.csv
-      - src/email_features/stages/figure_gender_distribution.py
-      - src/email_features/figure_style.py
+      - src/email_features/pipeline/figure_gender_distribution.py
+      - src/email_features/figures.py
     outs:
       - reports/figures/gender_distribution.pdf:
           cache: false
 
   figure_internet_hours_distribution:
     cmd: >-
-      python -m email_features.stages.figure_internet_hours_distribution
+      python -m email_features.pipeline.figure_internet_hours_distribution
       data/dist/users.csv reports/figures/internet_hours_distribution.pdf
     deps:
       - data/dist/users.csv
-      - src/email_features/stages/figure_internet_hours_distribution.py
-      - src/email_features/figure_style.py
+      - src/email_features/pipeline/figure_internet_hours_distribution.py
+      - src/email_features/figures.py
     outs:
       - reports/figures/internet_hours_distribution.pdf:
           cache: false
 
-  figure_accuracy_distribution:
-    cmd: >-
-      python -m email_features.stages.figure_accuracy_distribution
-      data/dist/users.csv reports/figures/accuracy_distribution.pdf
-    deps:
-      - data/dist/users.csv
-      - src/email_features/stages/figure_accuracy_distribution.py
-      - src/email_features/figure_style.py
-    outs:
-      - reports/figures/accuracy_distribution.pdf:
-          cache: false
-
-  figure_bfi_distribution:
-    cmd: >-
-      python -m email_features.stages.figure_bfi_distribution
-      data/dist/users.csv reports/figures/bfi_distribution.pdf
-    deps:
-      - data/dist/users.csv
-      - src/email_features/stages/figure_bfi_distribution.py
-      - src/email_features/figure_style.py
-    outs:
-      - reports/figures/bfi_distribution.pdf:
-          cache: false
-
-  figure_tei_distribution:
-    cmd: >-
-      python -m email_features.stages.figure_tei_distribution
-      data/dist/users.csv reports/figures/tei_distribution.pdf
-    deps:
-      - data/dist/users.csv
-      - src/email_features/stages/figure_tei_distribution.py
-      - src/email_features/figure_style.py
-    outs:
-      - reports/figures/tei_distribution.pdf:
-          cache: false
-
-  figure_stp_distribution:
-    cmd: >-
-      python -m email_features.stages.figure_stp_distribution
-      data/dist/users.csv reports/figures/stp_distribution.pdf
-    deps:
-      - data/dist/users.csv
-      - src/email_features/stages/figure_stp_distribution.py
-      - src/email_features/figure_style.py
-    outs:
-      - reports/figures/stp_distribution.pdf:
-          cache: false
+  figure_boxplots:
+    foreach: ${figure_boxplots}
+    do:
+      cmd: >-
+        python -m email_features.pipeline.figure_boxplots
+        data/dist/users.csv reports/figures/${key}_distribution.pdf
+        --columns ${item.columns}
+        --y-min ${item.y_min}
+        --y-max ${item.y_max}
+        --y-label "${item.y_label}"
+        --panel ${item.panel}
+      deps:
+        - data/dist/users.csv
+        - src/email_features/pipeline/figure_boxplots.py
+        - src/email_features/figures.py
+      params:
+        - figure_boxplots.${key}
+      outs:
+        - reports/figures/${key}_distribution.pdf:
+            cache: false

@@ -15,9 +15,7 @@ PACKAGE_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = PACKAGE_DIR.parents[1]
 RESOURCES = PACKAGE_DIR / "resources"
 DATA_EXTERNAL = PROJECT_ROOT / "data" / "external"
-DATA_PROCESSED = PROJECT_ROOT / "data" / "processed"
 DATA_DIST = PROJECT_ROOT / "data" / "dist"
-REPORTS = PROJECT_ROOT / "reports"
 
 ENCODING = "utf-8-sig"
 LINE_TERMINATOR = "\r\n"

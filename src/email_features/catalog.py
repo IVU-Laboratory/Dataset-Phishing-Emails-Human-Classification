@@ -1,43 +1,26 @@
-"""Authoritative ordered schema for the published email-feature table."""
+"""Authoritative ordered schema of the published email-feature table."""
 
 import json
 
-from email_features.files import RESOURCES
-
-PACKAGE = "email_features.features."
-SEMANTIC = {"semantic_dimensions", "persuasion", "emotions"}
-CODED = {"context", "annotated_cues"}  # also take the coded judgment labels
+from email_features.files import RESOURCES, write_json
 
 ENTRIES = json.loads((RESOURCES / "feature_catalog.json").read_text("utf-8"))
 COLUMNS = [entry["name"] for entry in ENTRIES]
 FAMILIES = {}
-MODULES = {}
 for entry in ENTRIES:
     FAMILIES.setdefault(entry["family"], []).append(entry["name"])
-    MODULES[entry["family"]] = entry["module"]
 assert len(COLUMNS) == len(set(COLUMNS))
 
 
-def family_modules():
-    """Short feature-module names (e.g. 'urls') in published order."""
-    return list(dict.fromkeys(module.removeprefix(PACKAGE) for module in MODULES.values()))
-
-
-def check_family_output(name, rows, results):
-    """A family must return one record per email with exactly its declared columns."""
+def write_family(path, family, rows, results):
+    """Write the values of a feature family: one record per email with exactly the declared columns."""
     if len(results) != len(rows):
-        raise AssertionError(f"Module changed row count: {name}")
-    declared = set(module_columns(name))
+        raise AssertionError(f"Family changed row count: {family}")
+    declared = set(FAMILIES[family])
     for values in results:
         if set(values) != declared:
-            raise AssertionError(f"Unexpected fields from {name}: {set(values) ^ declared}")
-
-
-def module_columns(name):
-    """Columns declared for a feature module, in catalog order."""
-    return [
-        column
-        for family, columns in FAMILIES.items()
-        if MODULES[family] == PACKAGE + name
-        for column in columns
-    ]
+            raise AssertionError(f"Unexpected fields from {family}: {set(values) ^ declared}")
+    write_json(
+        path,
+        [{"id": row["id"], "values": values} for row, values in zip(rows, results, strict=True)],
+    )

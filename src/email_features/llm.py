@@ -6,13 +6,25 @@ variable that is already set in the shell wins. Copy `.env.example` to `.env` to
 functions that need them.
 """
 
+from dataclasses import dataclass
 import os
 
-from email_features.config import LLMConfig
 from email_features.files import PROJECT_ROOT
 
 PROVIDERS = ("openai",)
 KEY_VARIABLE = {"openai": "OPENAI_API_KEY"}
+
+
+@dataclass
+class LLMConfig:
+    """Which language model answers, and how. A None option is not sent, so the provider default applies."""
+
+    provider: str
+    model: str | None
+    reasoning_effort: str | None
+    store: bool
+    timeout: float
+    retries: int
 
 
 def load_environment():
@@ -72,16 +84,18 @@ def boolean(text):
 def add_arguments(parser):
     """The command-line options of the `llm` section of params.yaml."""
     group = parser.add_argument_group("language model (the `llm` section of params.yaml)")
-    group.add_argument("--provider", choices=PROVIDERS, default="openai")
+    group.add_argument("--provider", choices=PROVIDERS, required=True)
     group.add_argument(
-        "--model", help="Model identifier or dated snapshot (required for --method llm)"
+        "--model",
+        required=True,
+        help="Model identifier or dated snapshot; empty unless --method llm",
     )
     group.add_argument(
-        "--reasoning-effort", default="", help="Reasoning models only; empty = not sent"
+        "--reasoning-effort", required=True, help="Reasoning models only; empty = not sent"
     )
-    group.add_argument("--store", type=boolean, default=False, help="true or false")
-    group.add_argument("--timeout", type=float, default=120.0)
-    group.add_argument("--retries", type=int, default=2)
+    group.add_argument("--store", type=boolean, required=True, help="true or false")
+    group.add_argument("--timeout", type=float, required=True)
+    group.add_argument("--retries", type=int, required=True)
 
 
 def config_from(args, parser):
