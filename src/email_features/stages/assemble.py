@@ -5,10 +5,9 @@ from pathlib import Path
 
 import pandas as pd
 
+from email_features.catalog import COLUMNS, family_modules, module_columns
 from email_features.config import FLOAT_PRECISION
-from email_features.feature_spec import COLUMNS, family_modules, module_columns
-from email_features.feature_table import write_feature_csv
-from email_features.interim import read_json, write_json
+from email_features.files import read_json, write_feature_csv, write_json
 
 
 def assemble(features_dir, email_ids):

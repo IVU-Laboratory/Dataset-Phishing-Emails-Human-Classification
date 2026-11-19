@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from email_features.tables import read_table
+from email_features.files import read_table
 
 METRICS = (
     "total_accuracy",

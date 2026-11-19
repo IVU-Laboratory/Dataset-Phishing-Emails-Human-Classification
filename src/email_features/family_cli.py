@@ -12,8 +12,8 @@ The output is an interim file with the `id` and the family's values of each emai
 import argparse
 from pathlib import Path
 
-from email_features.feature_spec import CODED, SEMANTIC, check_family_output
-from email_features.interim import read_json, write_json
+from email_features.catalog import CODED, SEMANTIC, check_family_output
+from email_features.files import read_json, write_json
 
 
 def run(name, compute, argv=None):

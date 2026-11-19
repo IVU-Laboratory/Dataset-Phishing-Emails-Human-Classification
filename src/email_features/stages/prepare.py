@@ -3,10 +3,8 @@
 import argparse
 
 from email_features.config import SourceConfig
+from email_features.files import DATA_EXTERNAL, read_rows, sha256_of, write_json
 from email_features.input_sources import resolve_explicit_sources
-from email_features.interim import sha256_of, write_json
-from email_features.paths import DATA_EXTERNAL
-from email_features.tables import read_rows
 
 
 def main(argv=None):

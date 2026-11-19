@@ -4,9 +4,8 @@ import argparse
 
 from email_features.annotation import annotate
 from email_features.config import AnnotationConfig
-from email_features.interim import read_json, write_json
+from email_features.files import DATA_EXTERNAL, read_json, write_json
 from email_features.llm import add_arguments, config_from
-from email_features.paths import DATA_EXTERNAL
 
 
 def main(argv=None):

@@ -9,7 +9,7 @@ functions that need them.
 import os
 
 from email_features.config import LLMConfig
-from email_features.paths import PROJECT_ROOT
+from email_features.files import PROJECT_ROOT
 
 PROVIDERS = ("openai",)
 KEY_VARIABLE = {"openai": "OPENAI_API_KEY"}

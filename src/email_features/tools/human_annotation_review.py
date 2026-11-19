@@ -15,8 +15,8 @@ import pandas as pd
 from sklearn.metrics import cohen_kappa_score
 
 from email_features.coded_prompts import BOOLEAN, CATEGORICAL, CODED_NAMES, COUNT
+from email_features.files import read_table, write_table
 from email_features.semantic_prompts import BINARY, DIMENSIONS, FEATURES
-from email_features.tables import read_table, write_table
 
 SEMANTIC = tuple("sem_" + name + "_final" for name in FEATURES)
 JUDGMENT_FIELDS = CODED_NAMES + SEMANTIC

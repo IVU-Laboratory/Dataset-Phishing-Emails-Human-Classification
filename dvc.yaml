@@ -17,13 +17,11 @@ stages:
       - data/raw/emails.zip
       - data/external/html_mapping.csv
       - src/email_features/stages/prepare.py
-      - src/email_features/interim.py
+      - src/email_features/files.py
       - src/email_features/config.py
-      - src/email_features/tables.py
-      - src/email_features/text_utils.py
+      - src/email_features/text.py
       - src/email_features/html_text.py
       - src/email_features/input_sources.py
-      - src/email_features/paths.py
     params:
       - prepare
     outs:
@@ -47,11 +45,10 @@ stages:
       - data/interim/emails.json
       - data/external/semantic_votes.json
       - src/email_features/stages/annotate.py
-      - src/email_features/interim.py
+      - src/email_features/files.py
       - src/email_features/config.py
-      - src/email_features/text_utils.py
+      - src/email_features/text.py
       - src/email_features/html_text.py
-      - src/email_features/paths.py
       - src/email_features/annotation.py
       - src/email_features/votes.py
       - src/email_features/votes_recorded.py
@@ -81,12 +78,11 @@ stages:
     deps:
       - data/interim/emails.json
       - src/email_features/stages/code_annotate.py
-      - src/email_features/interim.py
+      - src/email_features/files.py
       - src/email_features/config.py
       - src/email_features/html_text.py
-      - src/email_features/text_utils.py
-      - src/email_features/paths.py
-      - src/email_features/feature_spec.py
+      - src/email_features/text.py
+      - src/email_features/catalog.py
       - src/email_features/resources/feature_catalog.json
       - src/email_features/semantic_prompts.py
       - src/email_features/coded_prompts.py
@@ -115,11 +111,10 @@ stages:
         - data/interim/emails.json
         - data/interim/coded_labels.json
         - src/email_features/family_cli.py
-        - src/email_features/interim.py
+        - src/email_features/files.py
         - src/email_features/features/${item}.py
-        - src/email_features/feature_spec.py
+        - src/email_features/catalog.py
         - src/email_features/coded_prompts.py
-        - src/email_features/paths.py
         - src/email_features/resources/feature_catalog.json
       outs:
         - data/interim/features/${item}.json
@@ -139,15 +134,13 @@ stages:
       deps:
         - data/interim/emails.json
         - src/email_features/family_cli.py
-        - src/email_features/interim.py
+        - src/email_features/files.py
         - src/email_features/features/${item}.py
-        - src/email_features/text_utils.py
+        - src/email_features/text.py
         - src/email_features/html_text.py
         - src/email_features/sentences.py
-        - src/email_features/domains.py
         - src/email_features/links.py
-        - src/email_features/feature_spec.py
-        - src/email_features/paths.py
+        - src/email_features/catalog.py
         - src/email_features/resources/feature_catalog.json
         - src/email_features/resources/lexicons.json
       outs:
@@ -165,10 +158,9 @@ stages:
       deps:
         - data/interim/semantic_labels.json
         - src/email_features/family_cli.py
-        - src/email_features/interim.py
+        - src/email_features/files.py
         - src/email_features/features/${item}.py
-        - src/email_features/feature_spec.py
-        - src/email_features/paths.py
+        - src/email_features/catalog.py
         - src/email_features/resources/feature_catalog.json
       outs:
         - data/interim/features/${item}.json
@@ -196,12 +188,9 @@ stages:
       - data/interim/features/persuasion.json
       - data/interim/features/emotions.json
       - src/email_features/stages/assemble.py
-      - src/email_features/interim.py
-      - src/email_features/feature_table.py
-      - src/email_features/tables.py
+      - src/email_features/files.py
       - src/email_features/config.py
-      - src/email_features/feature_spec.py
-      - src/email_features/paths.py
+      - src/email_features/catalog.py
       - src/email_features/resources/feature_catalog.json
     params:
       - assemble
@@ -223,10 +212,8 @@ stages:
       - data/dist/users_responses_to_emails.csv
       - data/interim/release.json
       - src/email_features/stages/validate.py
-      - src/email_features/interim.py
-      - src/email_features/tables.py
-      - src/email_features/feature_spec.py
-      - src/email_features/paths.py
+      - src/email_features/files.py
+      - src/email_features/catalog.py
       - src/email_features/semantic_prompts.py
       - src/email_features/resources/feature_catalog.json
     outs:
@@ -254,7 +241,7 @@ stages:
       - data/raw/emails_users_pivot.csv
       - data/processed/EmailFeatures.csv
       - src/email_features/stages/participant_metrics.py
-      - src/email_features/tables.py
+      - src/email_features/files.py
     outs:
       - data/processed/users.csv
 
@@ -273,7 +260,7 @@ stages:
       - data/processed/EmailFeatures.csv
       - src/email_features/stages/join_responses.py
       - src/email_features/joins.py
-      - src/email_features/tables.py
+      - src/email_features/files.py
     params:
       - join_responses
     outs:
@@ -306,7 +293,7 @@ stages:
     deps:
       - data/interim/emails.json
       - src/email_features/stages/figure_email_examples.py
-      - src/email_features/interim.py
+      - src/email_features/files.py
     params:
       - figure_email_examples
     outs:

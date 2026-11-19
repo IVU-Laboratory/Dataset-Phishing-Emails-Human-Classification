@@ -2,7 +2,7 @@
 
 from nltk.tokenize.punkt import PunktParameters, PunktSentenceTokenizer
 
-from email_features.text_utils import EMAIL_RE, URL_RE, flat_text, words
+from email_features.text import EMAIL_RE, URL_RE, flat_text, words
 
 ABBREVIATIONS = {
     "mr",

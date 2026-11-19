@@ -12,7 +12,7 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-from email_features.interim import read_json
+from email_features.files import read_json
 
 PAGE_WIDTH_PX = 760
 

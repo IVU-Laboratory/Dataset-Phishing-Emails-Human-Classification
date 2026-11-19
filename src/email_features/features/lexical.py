@@ -4,10 +4,10 @@ import json
 
 from tqdm import tqdm
 
-from email_features.feature_spec import FAMILIES
+from email_features.catalog import FAMILIES
+from email_features.files import RESOURCES
 from email_features.html_text import all_text
-from email_features.paths import RESOURCES
-from email_features.text_utils import count_phrases, phrase_pattern
+from email_features.text import count_phrases, phrase_pattern
 
 FIELDS = FAMILIES["Thematic lexical signals"]
 LEXICONS = json.loads((RESOURCES / "lexicons.json").read_text("utf-8"))["LEXICONS"]

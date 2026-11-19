@@ -8,7 +8,7 @@ from tqdm import tqdm
 
 from email_features.html_text import clean_text
 from email_features.sentences import sentences
-from email_features.text_utils import (
+from email_features.text import (
     EMAIL_RE,
     URL_RE,
     count_phrases,

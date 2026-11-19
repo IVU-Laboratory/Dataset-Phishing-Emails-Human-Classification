@@ -1,6 +1,6 @@
 """Four message-level emotion cues and a contextual sentiment label."""
 
-from email_features.feature_spec import FAMILIES
+from email_features.catalog import FAMILIES
 
 FIELDS = FAMILIES["Emotional cues and overall tone"]
 

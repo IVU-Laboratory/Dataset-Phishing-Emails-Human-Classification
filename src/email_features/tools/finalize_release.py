@@ -13,9 +13,14 @@ import pandas as pd
 from email_features.annotation import aggregate_semantic_labels
 from email_features.coded_annotation import aggregate
 from email_features.coded_votes_recorded import recorded_votes as recorded_coded_votes
-from email_features.interim import read_json, sha256_of
-from email_features.paths import DATA_PROCESSED, PROJECT_ROOT
-from email_features.tables import read_table, write_table
+from email_features.files import (
+    DATA_PROCESSED,
+    PROJECT_ROOT,
+    read_json,
+    read_table,
+    sha256_of,
+    write_table,
+)
 from email_features.tools.human_annotation_review import (
     JUDGMENT_FIELDS,
     apply_consensus,

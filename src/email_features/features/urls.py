@@ -7,9 +7,14 @@ from urllib.parse import parse_qsl, unquote
 
 from tqdm import tqdm
 
-from email_features.domains import domain_parts, is_top_level_domain
-from email_features.feature_spec import FAMILIES
-from email_features.links import comparable_display, links_in_html, normalized_url_key
+from email_features.catalog import FAMILIES
+from email_features.links import (
+    comparable_display,
+    domain_parts,
+    is_top_level_domain,
+    links_in_html,
+    normalized_url_key,
+)
 
 FIELDS = FAMILIES["URL syntax and destination cues"]
 SENSITIVE = ["secure", "account", "webscr", "login", "ebayisapi", "signin", "banking", "confirm"]

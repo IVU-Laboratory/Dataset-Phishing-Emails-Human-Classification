@@ -1,7 +1,7 @@
 """Email identifier, sender and study-context fields supplied with each record."""
 
+from email_features.catalog import FAMILIES
 from email_features.coded_prompts import CATEGORICAL
-from email_features.feature_spec import FAMILIES
 
 FIELDS = FAMILIES["Email context and experimental labels"]
 MISSING = (None, "", "NULL", "null", "NaN")

@@ -1,6 +1,6 @@
 """Annotated message cues: the 27 content-cue labels, taken from the coded judgment labels."""
 
-from email_features.feature_spec import FAMILIES
+from email_features.catalog import FAMILIES
 
 FIELDS = FAMILIES["Annotated message cues"]
 

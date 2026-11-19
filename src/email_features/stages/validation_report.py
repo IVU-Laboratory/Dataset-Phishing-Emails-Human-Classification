@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
-from email_features.paths import REPORTS
+from email_features.files import REPORTS
 
 DIFFICULTY_ORDER = {"easy": 0, "medium": 1, "hard": 2}
 

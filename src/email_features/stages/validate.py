@@ -7,12 +7,10 @@ from pathlib import Path
 
 import pandas as pd
 
-from email_features.feature_spec import COLUMNS, ENTRIES, FAMILIES
-from email_features.interim import read_json, sha256_of
-from email_features.paths import REPORTS
+from email_features.catalog import COLUMNS, ENTRIES, FAMILIES
+from email_features.files import REPORTS, read_json, read_table, sha256_of
 from email_features.semantic_prompts import FEATURES, READINGS
 from email_features.stages.participant_metrics import DECIMALS, METRICS, classification_metrics
-from email_features.tables import read_table
 
 MISSING_MARKERS = ["", "NULL", "null", "NaN"]
 GENDERS = {"Male", "Female", "Others", "Prefer not to say"}

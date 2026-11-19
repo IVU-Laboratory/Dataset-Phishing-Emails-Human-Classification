@@ -1,6 +1,6 @@
 """Six binary persuasion-technique cues: multiple cues may coexist in one email."""
 
-from email_features.feature_spec import FAMILIES
+from email_features.catalog import FAMILIES
 
 FIELDS = FAMILIES["Persuasion cues"]
 

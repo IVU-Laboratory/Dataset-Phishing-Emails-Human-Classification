@@ -5,10 +5,9 @@ import re
 from bs4 import Comment
 from tqdm import tqdm
 
-from email_features.domains import domain_parts, sender_host
 from email_features.html_text import body_dom
-from email_features.links import links_in_html
-from email_features.text_utils import count_phrases, phrase_pattern
+from email_features.links import domain_parts, links_in_html, sender_host
+from email_features.text import count_phrases, phrase_pattern
 
 CTA = phrase_pattern(
     [

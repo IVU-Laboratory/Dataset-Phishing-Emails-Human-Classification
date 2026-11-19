@@ -2,7 +2,7 @@
 
 import json
 
-from email_features.paths import RESOURCES
+from email_features.files import RESOURCES
 
 PACKAGE = "email_features.features."
 SEMANTIC = {"semantic_dimensions", "persuasion", "emotions"}

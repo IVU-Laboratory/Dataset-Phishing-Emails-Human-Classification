@@ -1,6 +1,6 @@
 """Twelve ordinal (0..4) contextual content dimensions for each email."""
 
-from email_features.feature_spec import FAMILIES
+from email_features.catalog import FAMILIES
 
 FIELDS = FAMILIES["Contextual semantic dimensions"]
 

@@ -9,9 +9,9 @@ from bs4 import BeautifulSoup
 from sklearn.feature_extraction.text import TfidfVectorizer
 from tqdm import tqdm
 
+from email_features.files import read_table
 from email_features.html_text import clean_text
-from email_features.tables import read_table
-from email_features.text_utils import flat_text
+from email_features.text import flat_text
 
 HTML_SUFFIXES = [".html", ".htm"]
 

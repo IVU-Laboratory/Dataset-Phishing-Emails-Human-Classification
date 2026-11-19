@@ -4,7 +4,7 @@ The three-lens proposal protocol is followed by the independent human review and
 workflow shared with all 54 judgment fields. Model proposals alone do not certify human validation.
 """
 
-from email_features.feature_spec import ENTRIES
+from email_features.catalog import ENTRIES
 
 CODED_NAMES = tuple(
     entry["name"]
