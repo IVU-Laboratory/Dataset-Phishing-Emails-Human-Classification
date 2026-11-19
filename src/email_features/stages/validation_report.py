@@ -14,6 +14,14 @@ def compositions(counts):
     return "; ".join(f"{label}: {n}" for label, n in sorted(counts.items(), key=lambda i: -i[1]))
 
 
+def balance(counts):
+    """'name: phishing/legitimate' for each value of a topic or difficulty."""
+    return "; ".join(
+        f"{name} {n['phishing']}/{n['legitimate']}"
+        for name, n in sorted(counts.items(), key=lambda i: DIFFICULTY_ORDER.get(i[0], 0))
+    )
+
+
 def render_markdown(stats):
     class_counts = stats["class_counts"]
     constant = stats["constant_fields"]
@@ -39,7 +47,9 @@ def render_markdown(stats):
             f"({methods['study_metadata']} study metadata, {methods['deterministic']} deterministic, "
             f"{methods['human_in_the_loop']} HITL)."
         ),
-        (f"- **Blank cells:** {stats['blank_cells']} of {stats['total_cells']:,}."),
+        f"- **Emails per topic (phishing/legitimate):** {balance(stats['emails_per_topic'])}.",
+        f"- **Emails per intended difficulty (phishing/legitimate):** {balance(stats['emails_per_difficulty'])}.",
+        f"- **Blank cells:** {stats['blank_cells']} of {stats['total_cells']:,}.",
         (
             f"- **Constant columns:** {len(constant)}: "
             + (", ".join(f"`{name}`" for name in constant) or "none")
@@ -59,6 +69,10 @@ def render_markdown(stats):
             f"- **Participants:** {stats['participants']}, unique identifiers, "
             f"{stats['participants_with_responses']} with responses; "
             f"{'all values within the expected ranges' if not stats['participant_values_out_of_range'] else 'values out of range: ' + ', '.join(stats['participant_values_out_of_range'])}."
+        ),
+        (
+            "- **Performance measures:** recomputed from the responses, "
+            f"{stats['participants_with_unmatched_performance']} participants differ from the released values."
         ),
         (
             f"- **Responses:** {stats['responses']:,}; confidence from "

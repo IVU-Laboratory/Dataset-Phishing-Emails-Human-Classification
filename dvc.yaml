@@ -244,10 +244,24 @@ stages:
       - reports/TECHNICAL_VALIDATION.md:
           cache: false
 
+  participant_metrics:
+    cmd: >-
+      python -m email_features.stages.participant_metrics
+      data/raw/users.csv data/raw/emails_users_pivot.csv
+      data/processed/EmailFeatures.csv data/processed/users.csv
+    deps:
+      - data/raw/users.csv
+      - data/raw/emails_users_pivot.csv
+      - data/processed/EmailFeatures.csv
+      - src/email_features/stages/participant_metrics.py
+      - src/email_features/tables.py
+    outs:
+      - data/processed/users.csv
+
   join_responses:
     cmd: >-
       python -m email_features.stages.join_responses
-      data/raw/emails_users_pivot.csv data/raw/users.csv
+      data/raw/emails_users_pivot.csv data/processed/users.csv
       data/processed/EmailFeatures.csv data/processed/EmailUserResponses.csv
       --report reports/RESPONSE_JOIN.json
       --pivot-prefix "${join_responses.pivot_prefix}"
@@ -255,7 +269,7 @@ stages:
       --stimulus-prefix "${join_responses.stimulus_prefix}"
     deps:
       - data/raw/emails_users_pivot.csv
-      - data/raw/users.csv
+      - data/processed/users.csv
       - data/processed/EmailFeatures.csv
       - src/email_features/stages/join_responses.py
       - src/email_features/joins.py
@@ -271,11 +285,11 @@ stages:
     cmd: >-
       python -m email_features.stages.dist data/dist
       --emails data/processed/EmailFeatures.csv
-      --users data/raw/users.csv
+      --users data/processed/users.csv
       --responses data/processed/EmailUserResponses.csv
     deps:
       - data/processed/EmailFeatures.csv
-      - data/raw/users.csv
+      - data/processed/users.csv
       - data/processed/EmailUserResponses.csv
       - src/email_features/stages/dist.py
     outs:

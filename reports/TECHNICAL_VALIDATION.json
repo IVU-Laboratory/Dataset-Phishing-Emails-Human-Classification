@@ -24,6 +24,46 @@
     "1": 18
   },
   "reciprocal_pairs": 12,
+  "emails_per_topic": {
+    "Action required": {
+      "phishing": 3,
+      "legitimate": 3
+    },
+    "Failed login attempts": {
+      "phishing": 3,
+      "legitimate": 3
+    },
+    "Gift card": {
+      "phishing": 3,
+      "legitimate": 3
+    },
+    "Payment required": {
+      "phishing": 3,
+      "legitimate": 3
+    },
+    "Suspicious activity": {
+      "phishing": 3,
+      "legitimate": 3
+    },
+    "Tracking information": {
+      "phishing": 3,
+      "legitimate": 3
+    }
+  },
+  "emails_per_difficulty": {
+    "easy": {
+      "phishing": 6,
+      "legitimate": 9
+    },
+    "hard": {
+      "phishing": 6,
+      "legitimate": 0
+    },
+    "medium": {
+      "phishing": 6,
+      "legitimate": 9
+    }
+  },
   "constant_fields": [
     "sem_internal_communication_cues_final",
     "sem_pp_social_proof_final",
@@ -85,6 +125,7 @@
   "participant_ids_unique": true,
   "response_ids_unique": true,
   "participant_values_out_of_range": [],
+  "participants_with_unmatched_performance": 0,
   "confidence_range": [
     1,
     7

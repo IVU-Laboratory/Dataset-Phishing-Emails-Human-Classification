@@ -11,6 +11,7 @@ from email_features.feature_spec import COLUMNS, ENTRIES, FAMILIES
 from email_features.interim import read_json, sha256_of
 from email_features.paths import REPORTS
 from email_features.semantic_prompts import FEATURES, READINGS
+from email_features.stages.participant_metrics import DECIMALS, METRICS, classification_metrics
 from email_features.tables import read_table
 
 MISSING_MARKERS = ["", "NULL", "null", "NaN"]
@@ -36,6 +37,17 @@ def counterpart_pairs(table):
     return pairs
 
 
+def phishing_legitimate_counts(table, column):
+    """{value of `column`: {"phishing": n, "legitimate": n}} over the emails."""
+    counts = pd.crosstab(table[column], table["phishing"]).reindex(
+        columns=["1", "0"], fill_value=0
+    )
+    return {
+        value: {"phishing": int(row["1"]), "legitimate": int(row["0"])}
+        for value, row in counts.iterrows()
+    }
+
+
 def email_stats(table):
     """Integrity statistics of the email table."""
     fields = list(table.columns)
@@ -54,6 +66,8 @@ def email_stats(table):
         "column_groups": {family: len(names) for family, names in FAMILIES.items()},
         "class_counts": {label: int(count) for label, count in class_counts.items()},
         "reciprocal_pairs": len(pairs) // 2,
+        "emails_per_topic": phishing_legitimate_counts(table, "topic"),
+        "emails_per_difficulty": phishing_legitimate_counts(table, "difficulty_level"),
         "constant_fields": [field for field in fields if table[field].nunique() == 1],
         "identical_value_pattern_groups": identical_column_groups(table),
         "blank_cells": int(blank.sum()),
@@ -91,6 +105,17 @@ def users_out_of_range(users):
     return bad
 
 
+def participants_off_recomputed_measures(users, responses):
+    """Participants whose published performance measures differ from those recomputed from the responses."""
+    labels = responses.drop_duplicates("email_id").set_index("email_id")["stimulus_phishing"]
+    recomputed = classification_metrics(
+        responses[["user_id", "email_id", "user_classification"]], labels
+    ).round(DECIMALS)
+    published = users.set_index("user_id")[list(METRICS)].astype(float)
+    difference = (recomputed.reindex(published.index) - published).abs()
+    return int((difference > 1e-9).any(axis=1).sum())
+
+
 def response_stats(users, responses):
     """Statistics of the participant--email responses: sampling, repeated records and accuracy."""
     responses = responses.assign(
@@ -121,6 +146,9 @@ def response_stats(users, responses):
         "participant_ids_unique": bool(users["user_id"].is_unique),
         "response_ids_unique": bool(responses["ID"].is_unique),
         "participant_values_out_of_range": users_out_of_range(users),
+        "participants_with_unmatched_performance": participants_off_recomputed_measures(
+            users, responses
+        ),
         "confidence_range": [
             int(responses["confidence"].min()),
             int(responses["confidence"].max()),
