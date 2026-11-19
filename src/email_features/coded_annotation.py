@@ -1,4 +1,4 @@
-"""Coded labels of the 31 judgment fields: baseline values, or three readings with a majority kept.
+"""Coded labels of the 31 judgment fields: the values of the study CSV, or three readings with a majority kept.
 
 Only model proposals are made here. Independent human labels and a consensus are acquired
 separately by `email_features.tools.human_annotation_review`.
@@ -17,7 +17,7 @@ MISSING = ("", "null", "nan", "none")
 
 
 def source_annotations(rows):
-    """The baseline labels supplied with the study CSV. No model proposals, no human review."""
+    """The final (human-consensus) labels supplied with the study CSV. No model is run."""
     labels = []
     for row in rows:
         record = {}

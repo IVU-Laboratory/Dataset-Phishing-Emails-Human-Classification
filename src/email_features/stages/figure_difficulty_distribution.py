@@ -1,6 +1,6 @@
 """Stage `figure_difficulty_distribution`: two-level donut chart of the email corpus as a vector PDF.
 
-The inner ring splits the emails into genuine and phishing. The outer ring splits each of them
+The inner ring splits the emails into legitimate and phishing. The outer ring splits each of them
 by difficulty level. Every difficulty segment is labelled with its share within its own class and
 its share of the whole corpus.
 """
@@ -10,7 +10,7 @@ import argparse
 import matplotlib.pyplot as plt
 import pandas as pd
 
-CLASS_ORDER = [(0, "Genuine"), (1, "Phishing")]
+CLASS_ORDER = [(0, "Legitimate"), (1, "Phishing")]
 DIFFICULTY_ORDER = ["easy", "medium", "hard"]
 CLASS_COLORS = {0: "#3498c3", 1: "#f7af72"}  # accent colours of the Scientific Data template
 TEXT_COLOR = "#222222"

@@ -99,24 +99,24 @@
   },
   "key_checks": {
     "users": {
-      "email_stimuli": 541,
-      "participant_records": 6492,
-      "matched_response_records": 6492,
-      "unmatched_response_records": 0,
-      "blank_email_foreign_keys": 0,
-      "unknown_email_ids": [],
-      "email_id_dtype": "string; exact match after trimming external whitespace",
-      "join_cardinality": "many-to-one (responses -> email features)"
+      "lookup_rows": 541,
+      "response_rows": 6492,
+      "matched_response_rows": 6492,
+      "unmatched_response_rows": 0,
+      "blank_foreign_keys": 0,
+      "unknown_keys": [],
+      "key_matching": "string; exact match after trimming external whitespace",
+      "join_cardinality": "many-to-one (responses -> lookup table)"
     },
     "emails": {
-      "email_stimuli": 36,
-      "participant_records": 6492,
-      "matched_response_records": 6492,
-      "unmatched_response_records": 0,
-      "blank_email_foreign_keys": 0,
-      "unknown_email_ids": [],
-      "email_id_dtype": "string; exact match after trimming external whitespace",
-      "join_cardinality": "many-to-one (responses -> email features)"
+      "lookup_rows": 36,
+      "response_rows": 6492,
+      "matched_response_rows": 6492,
+      "unmatched_response_rows": 0,
+      "blank_foreign_keys": 0,
+      "unknown_keys": [],
+      "key_matching": "string; exact match after trimming external whitespace",
+      "join_cardinality": "many-to-one (responses -> lookup table)"
     }
   },
   "join_cardinality": "many-to-one (pivot -> users) and many-to-one (pivot -> email features)"

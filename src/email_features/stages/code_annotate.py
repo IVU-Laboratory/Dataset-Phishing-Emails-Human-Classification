@@ -16,7 +16,7 @@ def main(argv=None):
         "--method",
         choices=["source", "recorded", "llm", "none"],
         default="source",
-        help="source = labels of the study CSV; recorded = replay --votes-file; llm = new readings",
+        help="source = final consensus labels of the study CSV; recorded = replay --votes-file; llm = new readings",
     )
     parser.add_argument(
         "--votes-file", help="Recorded coded votes (required for --method recorded)"

@@ -13,7 +13,7 @@
     "family": "Email context and experimental labels",
     "module": "email_features.features.context",
     "definition": "Email class label.",
-    "values": "1 = phishing; 0 = genuine.",
+    "values": "1 = phishing; 0 = legitimate.",
     "acquisition_method": "study_metadata",
     "review_protocol": "study_design"
   },
@@ -517,7 +517,7 @@
     "family": "Text composition, style, and references",
     "module": "email_features.features.text",
     "definition": "Count of selected special or non-ASCII characters in visible body text.",
-    "values": "Each character matching [.,!?@\\:GBP$EUR/-;*%+_] OR non-ASCII counted once; actual ASCII set in code.",
+    "values": "Each character in the set .,!?@\\:£$€/-;*%+_ or any non-ASCII character is counted once.",
     "acquisition_method": "deterministic",
     "review_protocol": "not_applicable"
   },
@@ -805,7 +805,7 @@
     "family": "URL syntax and destination cues",
     "module": "email_features.features.urls",
     "definition": "Maximum of number of sensitive/security terms in URL across extracted web links.",
-    "values": "Substring occurrences of fixed eight-term list in extract_url.py; max across valid web URL occurrences.",
+    "values": "Substring occurrences of a fixed list of eight terms (secure, account, webscr, login, ebayisapi, signin, banking, confirm); max across valid web URL occurrences.",
     "acquisition_method": "deterministic",
     "review_protocol": "not_applicable"
   },

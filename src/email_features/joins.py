@@ -17,14 +17,14 @@ def verify_keys(features, responses, *, email_key="id", response_key="email_id")
     matched = foreign.isin(ids)
     unmatched = ~blank & ~matched
     return {
-        "email_stimuli": len(ids),
-        "participant_records": len(foreign),
-        "matched_response_records": int(matched.sum()),
-        "unmatched_response_records": int(unmatched.sum()),
-        "blank_email_foreign_keys": int(blank.sum()),
-        "unknown_email_ids": sorted(set(foreign[unmatched])),
-        "email_id_dtype": "string; exact match after trimming external whitespace",
-        "join_cardinality": "many-to-one (responses -> email features)",
+        "lookup_rows": len(ids),
+        "response_rows": len(foreign),
+        "matched_response_rows": int(matched.sum()),
+        "unmatched_response_rows": int(unmatched.sum()),
+        "blank_foreign_keys": int(blank.sum()),
+        "unknown_keys": sorted(set(foreign[unmatched])),
+        "key_matching": "string; exact match after trimming external whitespace",
+        "join_cardinality": "many-to-one (responses -> lookup table)",
     }
 
 
@@ -37,7 +37,7 @@ def perform_join(
     an empty prefix keeps the original names, and any name collision raises ValueError.
     """
     report = verify_keys(features, responses, email_key=email_key, response_key=response_key)
-    if report["unmatched_response_records"] or report["blank_email_foreign_keys"]:
+    if report["unmatched_response_rows"] or report["blank_foreign_keys"]:
         raise ValueError(
             f"Cannot join on {response_key}: missing/unmatched foreign keys; inspect validation report"
         )
