@@ -1,13 +1,15 @@
 """Join the response pivot table with the users table and the email features.
 
-The pivot table (one row per response) is the base of the join: every pivot row is kept, and the
-matching user row and email-feature row are attached to it. Any unmatched or blank key stops the
-stage. Joins are many-to-one on string keys, with the checks that make them safe.
+The pivot table (one row per response) is the base of the join: the matching user row and
+email-feature row are attached to each pivot row. A pivot row whose `user_id` is blank or not in the
+users table is dropped with a warning (this removes the responses of excluded participants). An
+unmatched or blank `email_id` stops the stage. Joins are many-to-one on string keys.
 """
 
 import argparse
 import json
 from pathlib import Path
+import sys
 
 import pandas as pd
 
@@ -98,6 +100,16 @@ def join_responses(
         raise ValueError(f"Pivot {PIVOT_ID} values must be unique and nonempty")
 
     user_checks = verify_keys(users, pivot, email_key=USER_KEY, response_key=USER_KEY)
+    pivot_rows = len(pivot)
+    known = pivot[USER_KEY].str.strip().isin(users[USER_KEY].str.strip())
+    if not known.all():
+        unknown = sorted(set(pivot.loc[~known, USER_KEY].str.strip()))
+        print(
+            f"Warning: dropped {(~known).sum()} responses of users that do not exist: "
+            + ", ".join(user_id or "(blank)" for user_id in unknown),
+            file=sys.stderr,
+        )
+    pivot = pivot[known]
     email_checks = verify_keys(features, pivot, email_key=FEATURES_KEY, response_key=EMAIL_KEY)
 
     # Joins use the raw key names; pivot columns are renamed afterwards.
@@ -116,7 +128,7 @@ def join_responses(
 
     users_without_responses = set(users[USER_KEY].str.strip()) - set(pivot[USER_KEY].str.strip())
     report = {
-        "pivot_rows": len(pivot),
+        "pivot_rows": pivot_rows,
         "users_rows": len(users),
         "email_rows": len(features),
         "joined_rows": len(joined),
@@ -133,10 +145,8 @@ def join_responses(
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pivot_csv", help="Response pivot table (one row per user-email response)")
-    parser.add_argument("users_csv", help="Users table, unique by user_id")
-    parser.add_argument(
-        "features_csv", help="Processed email feature CSV written by assemble_emails"
-    )
+    parser.add_argument("users_csv", help="Participant table written by clean_participants")
+    parser.add_argument("features_csv", help="Email feature CSV written by assemble_emails")
     parser.add_argument("output_csv", help="Joined UTF-8 CSV, one row per pivot row")
     parser.add_argument(
         "--report", required=True, help="JSON report with key checks and join counts"
