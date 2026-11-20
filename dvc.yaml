@@ -239,14 +239,14 @@ stages:
     cmd: >-
       python -m email_features.pipeline.figure_email_examples
       data/interim/emails.json reports/figures
-      --genuine-id ${figure_email_examples.genuine_id}
-      --phishing-id ${figure_email_examples.phishing_id}
+      --genuine-id ${figures.email_examples.genuine_id}
+      --phishing-id ${figures.email_examples.phishing_id}
     deps:
       - data/interim/emails.json
       - src/email_features/pipeline/figure_email_examples.py
       - src/email_features/files.py
     params:
-      - figure_email_examples
+      - figures.email_examples
     outs:
       - reports/figures/genuine_example.pdf:
           cache: false
@@ -257,13 +257,13 @@ stages:
     cmd: >-
       python -m email_features.pipeline.figure_age_distribution
       data/dist/users.csv reports/figures/age_distribution.pdf
-      --bin-width ${figure_age_distribution.bin_width}
+      --bin-width ${figures.age_distribution.bin_width}
     deps:
       - data/dist/users.csv
       - src/email_features/pipeline/figure_age_distribution.py
       - src/email_features/figures.py
     params:
-      - figure_age_distribution
+      - figures.age_distribution
     outs:
       - reports/figures/age_distribution.pdf:
           cache: false
@@ -304,7 +304,7 @@ stages:
           cache: false
 
   figure_boxplots:
-    foreach: ${figure_boxplots}
+    foreach: ${figures.boxplots}
     do:
       cmd: >-
         python -m email_features.pipeline.figure_boxplots
@@ -319,7 +319,7 @@ stages:
         - src/email_features/pipeline/figure_boxplots.py
         - src/email_features/figures.py
       params:
-        - figure_boxplots.${key}
+        - figures.boxplots.${key}
       outs:
         - reports/figures/${key}_distribution.pdf:
             cache: false

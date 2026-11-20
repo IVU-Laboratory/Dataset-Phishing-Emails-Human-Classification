@@ -33,38 +33,39 @@ assemble_emails:
 
 join_responses:
   pivot_prefix: ""           # prefix for the response (pivot) columns; "" = none
-  user_prefix: "user_"       # prefix for the columns from users.csv; "" = none
-  stimulus_prefix: "stimulus_"  # prefix for the columns from EmailFeatures.csv; "" = none
+  user_prefix: "user_"       # prefix for the participant columns; "" = none
+  stimulus_prefix: "stimulus_"  # prefix for the email columns; "" = none
 
-figure_email_examples:
-  genuine_id: "9"            # Nord Account password reset (genuine)
-  phishing_id: "20"          # Facebook account-verification alert (lookalike sender address)
+figures:
+  email_examples:
+    genuine_id: "9"            # Nord Account password reset (genuine)
+    phishing_id: "20"          # Facebook account-verification alert (lookalike sender address)
 
-figure_age_distribution:
-  bin_width: 5               # histogram bin width, in years
+  age_distribution:
+    bin_width: 5               # histogram bin width, in years
 
-figure_boxplots:                # one box plot of the users table per key; columns are comma-separated
-  accuracy:
-    columns: total_accuracy,phishing_accuracy,genuine_accuracy
-    y_min: 0
-    y_max: 1
-    y_label: Accuracy
-    panel: standard
-  bfi:
-    columns: bfi_extraversion,bfi_agreeableness,bfi_conscientiousness,bfi_negative_emotionality,bfi_open_mindedness
-    y_min: 1
-    y_max: 5
-    y_label: BFI score (1–5)
-    panel: standard
-  tei:
-    columns: tei_total_tei,tei_well_being,tei_self_control,tei_emotionality,tei_sociability
-    y_min: 1
-    y_max: 7
-    y_label: TEI score (1–7)
-    panel: standard
-  stp:
-    columns: stp_lack_of_premeditation,stp_need_for_consistency,stp_sensation_seeking,stp_lack_of_self_control,stp_social_influence,stp_need_for_avoidance_of_similarity,stp_risk_preferences,stp_positive_attitudes_towards_advertising,stp_need_for_cognition,stp_need_for_uniqueness
-    y_min: 1
-    y_max: 7
-    y_label: STP score (1–7)
-    panel: wide
+  boxplots:                # one box plot of the users table per key; columns are comma-separated
+    accuracy:
+      columns: total_accuracy,phishing_accuracy,genuine_accuracy
+      y_min: 0
+      y_max: 1
+      y_label: Accuracy
+      panel: standard
+    bfi:
+      columns: bfi_extraversion,bfi_agreeableness,bfi_conscientiousness,bfi_negative_emotionality,bfi_open_mindedness
+      y_min: 1
+      y_max: 5
+      y_label: BFI score (1–5)
+      panel: standard
+    tei:
+      columns: tei_total_tei,tei_well_being,tei_self_control,tei_emotionality,tei_sociability
+      y_min: 1
+      y_max: 7
+      y_label: TEI score (1–7)
+      panel: standard
+    stp:
+      columns: stp_lack_of_premeditation,stp_need_for_consistency,stp_sensation_seeking,stp_lack_of_self_control,stp_social_influence,stp_need_for_avoidance_of_similarity,stp_risk_preferences,stp_positive_attitudes_towards_advertising,stp_need_for_cognition,stp_need_for_uniqueness
+      y_min: 1
+      y_max: 7
+      y_label: STP score (1–7)
+      panel: wide
