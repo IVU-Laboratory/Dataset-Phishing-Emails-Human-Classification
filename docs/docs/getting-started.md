@@ -12,4 +12,4 @@
 
         make repro
 
-The final dataset is written to `data/processed/EmailFeatures.csv`.
+The final dataset is written to `data/dist/emails.csv`.
