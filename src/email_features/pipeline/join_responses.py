@@ -89,12 +89,23 @@ def duplicate_pairs(pivot):
 
 
 def join_responses(
-    pivot, users, features, *, pivot_prefix="", user_prefix="user_", stimulus_prefix="stimulus_"
+    pivot,
+    users,
+    features,
+    *,
+    pivot_prefix="",
+    user_prefix="user_",
+    stimulus_prefix="stimulus_",
+    exclude_stimulus_columns=(),
 ):
-    """Join three DataFrames of strings; returns (joined table, report)."""
+    """Join three DataFrames of strings; returns (joined table, report).
+
+    The `exclude_stimulus_columns` of the email table are not copied into the joined table.
+    """
     for key in (PIVOT_ID, USER_KEY, EMAIL_KEY):
         if key not in pivot.columns:
             raise ValueError(f"Missing pivot column: {key}")
+    features = features.drop(columns=list(exclude_stimulus_columns))
     ids = pivot[PIVOT_ID].str.strip()
     if (ids == "").any() or ids.duplicated().any():
         raise ValueError(f"Pivot {PIVOT_ID} values must be unique and nonempty")
@@ -162,6 +173,12 @@ def main(argv=None):
         default="stimulus_",
         help="Prefix for the email feature columns; empty = none",
     )
+    parser.add_argument(
+        "--stimulus_columns",
+        nargs="*",
+        default=[],
+        help="Email columns to leave out of the joined table (the exclude section of params.yaml)",
+    )
     args = parser.parse_args(argv)
     joined, report = join_responses(
         read_table(args.pivot_csv),
@@ -170,6 +187,7 @@ def main(argv=None):
         pivot_prefix=args.pivot_prefix,
         user_prefix=args.user_prefix,
         stimulus_prefix=args.stimulus_prefix,
+        exclude_stimulus_columns=args.stimulus_columns,
     )
     write_table(args.output_csv, joined)
     report_path = Path(args.report)

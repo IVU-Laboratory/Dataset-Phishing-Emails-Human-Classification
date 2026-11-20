@@ -35,6 +35,8 @@ join_responses:
   pivot_prefix: ""           # prefix for the response (pivot) columns; "" = none
   user_prefix: "user_"       # prefix for the participant columns; "" = none
   stimulus_prefix: "stimulus_"  # prefix for the email columns; "" = none
+  exclude:
+    stimulus_columns: [content]  # email columns not copied into the responses (content would add 69 MB)
 
 figures:
   email_examples:

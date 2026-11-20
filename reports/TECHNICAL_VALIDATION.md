@@ -5,10 +5,10 @@ Checks computed by the `validate` stage on the released files. The paper's Techn
 ## Email corpus and features
 
 - **Stimuli:** 36 HTML emails (18 legitimate; 18 phishing), 12 reciprocal counterpart pairs, unique identifiers.
-- **Columns:** 142, matching the feature catalog in names and order (7 study metadata, 81 deterministic, 54 HITL).
+- **Columns:** 143, matching the feature catalog in names and order (8 study metadata, 81 deterministic, 54 HITL).
 - **Emails per topic (phishing/legitimate):** Action required 3/3; Failed login attempts 3/3; Gift card 3/3; Payment required 3/3; Suspicious activity 3/3; Tracking information 3/3.
 - **Emails per intended difficulty (phishing/legitimate):** easy 6/9; medium 6/9; hard 6/0.
-- **Blank cells:** 70 of 5,112.
+- **Blank cells:** 70 of 5,148.
 - **Constant columns:** 3: `sem_internal_communication_cues_final`, `sem_pp_social_proof_final`, `sem_et_anger_final`.
 - **LLM readings of the message-text descriptors:** 2,484 judgments, 808 unanimous and 20 two-to-one provisional labels, 0 without a majority. All readings come from one model, so this is consistency across prompts, not inter-rater reliability.
 

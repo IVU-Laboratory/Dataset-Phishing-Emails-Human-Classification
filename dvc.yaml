@@ -166,6 +166,7 @@ stages:
       --pivot-prefix "${join_responses.pivot_prefix}"
       --user-prefix "${join_responses.user_prefix}"
       --stimulus-prefix "${join_responses.stimulus_prefix}"
+      ${join_responses.exclude}
     deps:
       - data/raw/emails_users_pivot.csv
       - data/interim/participants.csv

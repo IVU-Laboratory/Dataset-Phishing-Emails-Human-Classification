@@ -72,6 +72,14 @@
     "review_protocol": "study_design"
   },
   {
+    "name": "content",
+    "family": "Email context and experimental labels",
+    "definition": "HTML source of the email, as used by every step of the pipeline (the original HTML mapped to the study email).",
+    "values": "HTML text.",
+    "acquisition_method": "study_metadata",
+    "review_protocol": "study_design"
+  },
+  {
     "name": "emotional_trigger",
     "family": "Email context and experimental labels",
     "definition": "Single categorical label describing the emotional theme assigned to the message.",

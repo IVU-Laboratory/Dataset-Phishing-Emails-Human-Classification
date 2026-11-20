@@ -1,13 +1,13 @@
 {
   "acquisition_method_counts": {
-    "study_metadata": 7,
+    "study_metadata": 8,
     "human_in_the_loop": 54,
     "deterministic": 81
   },
   "row_count": 36,
-  "field_count": 142,
+  "field_count": 143,
   "column_groups": {
-    "Email context and experimental labels": 11,
+    "Email context and experimental labels": 12,
     "Annotated message cues": 27,
     "Text composition, style, and references": 22,
     "HTML structure and interactive elements": 13,
@@ -82,7 +82,7 @@
     ]
   ],
   "blank_cells": 70,
-  "total_cells": 5112,
+  "total_cells": 5148,
   "fields_with_missing_values": {
     "counterpart_email_id": 12,
     "sender_link_domain_mismatch": 2,
@@ -190,7 +190,7 @@
       "accuracy": 0.7638888888888888
     }
   ],
-  "emails_csv_sha256": "c750bf669bbcf0a500f8685a8fd43cdc80451480945c3cba63f2d082b53ad63b",
+  "emails_csv_sha256": "d4956e0fb387518cdc8aab1f4fa389a98fd3d5e8e226d53ddba65cfe702d2788",
   "users_csv_sha256": "ee64be8cccd00312291398c346fcc5374e701ac002746ac836a700e3962cf4bf",
   "responses_csv_sha256": "e466bd750d43a1f457fe507eadac0c81321c8d4e3ca519ff8107ffe00e679b2f",
   "source_html_archive_sha256": "4ece631c9cdf6586c87a74d781e8622717e0d6439f5693697a5812f9e60145f4",

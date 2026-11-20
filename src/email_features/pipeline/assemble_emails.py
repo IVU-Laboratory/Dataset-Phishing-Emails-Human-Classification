@@ -61,8 +61,14 @@ def main(argv=None):
     semantic = read_json(args.semantic_labels)
     coded = values_of(read_json(args.coded_labels)["labels"], ids, args.coded_labels)
 
+    # The released `content` is the HTML that the whole pipeline uses, not the study CSV field.
     context = [
-        {key: values[key] if key in CATEGORICAL else parse(key, row.get(key)) for key in CONTEXT}
+        {
+            key: values[key]
+            if key in CATEGORICAL
+            else parse(key, row["html"] if key == "content" else row.get(key))
+            for key in CONTEXT
+        }
         for row, values in zip(rows, coded, strict=True)
     ]
     cues = [
