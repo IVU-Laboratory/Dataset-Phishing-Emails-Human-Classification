@@ -1,7 +1,8 @@
 schema: '2.0'
 stages:
   features@text:
-    cmd: python -m email_features.pipeline.features_text data/interim/emails.json data/interim/features/text.json
+    cmd: python -m email_features.pipeline.features_text 
+      data/interim/emails.json data/interim/features/text.json
     deps:
     - path: data/interim/emails.json
       hash: md5
@@ -13,8 +14,8 @@ stages:
       size: 996
     - path: src/email_features/files.py
       hash: md5
-      md5: 9fc7cc14d65724563853484825074937
-      size: 3082
+      md5: 5c92b0f37a42986f34e1cdb9c0756c07
+      size: 3367
     - path: src/email_features/html_text.py
       hash: md5
       md5: a99e98d6009566d36a7afc99e862712c
@@ -29,8 +30,8 @@ stages:
       size: 6177
     - path: src/email_features/resources/feature_catalog.json
       hash: md5
-      md5: 31c1628c9979c47d826edde3c1c81f4e
-      size: 52618
+      md5: e7e438fb68210dd9da4e38c93d9cf5e0
+      size: 52947
     - path: src/email_features/resources/lexicons.json
       hash: md5
       md5: 9eea385db679c79b38c53ad4a5bef1c2
@@ -49,7 +50,8 @@ stages:
       md5: 02619048e5e4a320ced7900e75384371
       size: 23620
   features@html:
-    cmd: python -m email_features.pipeline.features_html data/interim/emails.json data/interim/features/html.json
+    cmd: python -m email_features.pipeline.features_html 
+      data/interim/emails.json data/interim/features/html.json
     deps:
     - path: data/interim/emails.json
       hash: md5
@@ -61,8 +63,8 @@ stages:
       size: 996
     - path: src/email_features/files.py
       hash: md5
-      md5: 9fc7cc14d65724563853484825074937
-      size: 3082
+      md5: 5c92b0f37a42986f34e1cdb9c0756c07
+      size: 3367
     - path: src/email_features/html_text.py
       hash: md5
       md5: a99e98d6009566d36a7afc99e862712c
@@ -77,8 +79,8 @@ stages:
       size: 4054
     - path: src/email_features/resources/feature_catalog.json
       hash: md5
-      md5: 31c1628c9979c47d826edde3c1c81f4e
-      size: 52618
+      md5: e7e438fb68210dd9da4e38c93d9cf5e0
+      size: 52947
     - path: src/email_features/resources/lexicons.json
       hash: md5
       md5: 9eea385db679c79b38c53ad4a5bef1c2
@@ -97,7 +99,8 @@ stages:
       md5: e7f46c5a160b59432d6cbcc1bb2c322b
       size: 14758
   features@urls:
-    cmd: python -m email_features.pipeline.features_urls data/interim/emails.json data/interim/features/urls.json
+    cmd: python -m email_features.pipeline.features_urls 
+      data/interim/emails.json data/interim/features/urls.json
     deps:
     - path: data/interim/emails.json
       hash: md5
@@ -109,8 +112,8 @@ stages:
       size: 996
     - path: src/email_features/files.py
       hash: md5
-      md5: 9fc7cc14d65724563853484825074937
-      size: 3082
+      md5: 5c92b0f37a42986f34e1cdb9c0756c07
+      size: 3367
     - path: src/email_features/html_text.py
       hash: md5
       md5: a99e98d6009566d36a7afc99e862712c
@@ -125,8 +128,8 @@ stages:
       size: 6841
     - path: src/email_features/resources/feature_catalog.json
       hash: md5
-      md5: 31c1628c9979c47d826edde3c1c81f4e
-      size: 52618
+      md5: e7e438fb68210dd9da4e38c93d9cf5e0
+      size: 52947
     - path: src/email_features/resources/lexicons.json
       hash: md5
       md5: 9eea385db679c79b38c53ad4a5bef1c2
@@ -145,7 +148,8 @@ stages:
       md5: 2b53ddcdd515841ab182c31b556bc18f
       size: 38497
   features@lexical:
-    cmd: python -m email_features.pipeline.features_lexical data/interim/emails.json data/interim/features/lexical.json
+    cmd: python -m email_features.pipeline.features_lexical 
+      data/interim/emails.json data/interim/features/lexical.json
     deps:
     - path: data/interim/emails.json
       hash: md5
@@ -157,8 +161,8 @@ stages:
       size: 996
     - path: src/email_features/files.py
       hash: md5
-      md5: 9fc7cc14d65724563853484825074937
-      size: 3082
+      md5: 5c92b0f37a42986f34e1cdb9c0756c07
+      size: 3367
     - path: src/email_features/html_text.py
       hash: md5
       md5: a99e98d6009566d36a7afc99e862712c
@@ -173,8 +177,8 @@ stages:
       size: 1309
     - path: src/email_features/resources/feature_catalog.json
       hash: md5
-      md5: 31c1628c9979c47d826edde3c1c81f4e
-      size: 52618
+      md5: e7e438fb68210dd9da4e38c93d9cf5e0
+      size: 52947
     - path: src/email_features/resources/lexicons.json
       hash: md5
       md5: 9eea385db679c79b38c53ad4a5bef1c2
@@ -193,7 +197,8 @@ stages:
       md5: bcfefaf698b7d351a2febf96240c15e2
       size: 11697
   features@readability:
-    cmd: python -m email_features.pipeline.features_readability data/interim/emails.json data/interim/features/readability.json
+    cmd: python -m email_features.pipeline.features_readability 
+      data/interim/emails.json data/interim/features/readability.json
     deps:
     - path: data/interim/emails.json
       hash: md5
@@ -205,8 +210,8 @@ stages:
       size: 996
     - path: src/email_features/files.py
       hash: md5
-      md5: 9fc7cc14d65724563853484825074937
-      size: 3082
+      md5: 5c92b0f37a42986f34e1cdb9c0756c07
+      size: 3367
     - path: src/email_features/html_text.py
       hash: md5
       md5: a99e98d6009566d36a7afc99e862712c
@@ -221,8 +226,8 @@ stages:
       size: 4140
     - path: src/email_features/resources/feature_catalog.json
       hash: md5
-      md5: 31c1628c9979c47d826edde3c1c81f4e
-      size: 52618
+      md5: e7e438fb68210dd9da4e38c93d9cf5e0
+      size: 52947
     - path: src/email_features/resources/lexicons.json
       hash: md5
       md5: 9eea385db679c79b38c53ad4a5bef1c2
@@ -241,7 +246,8 @@ stages:
       md5: 80ee34b91b25768fe7cbf356468cbb8e
       size: 7921
   features@sentiment:
-    cmd: python -m email_features.pipeline.features_sentiment data/interim/emails.json data/interim/features/sentiment.json
+    cmd: python -m email_features.pipeline.features_sentiment 
+      data/interim/emails.json data/interim/features/sentiment.json
     deps:
     - path: data/interim/emails.json
       hash: md5
@@ -253,8 +259,8 @@ stages:
       size: 996
     - path: src/email_features/files.py
       hash: md5
-      md5: 9fc7cc14d65724563853484825074937
-      size: 3082
+      md5: 5c92b0f37a42986f34e1cdb9c0756c07
+      size: 3367
     - path: src/email_features/html_text.py
       hash: md5
       md5: a99e98d6009566d36a7afc99e862712c
@@ -269,8 +275,8 @@ stages:
       size: 1293
     - path: src/email_features/resources/feature_catalog.json
       hash: md5
-      md5: 31c1628c9979c47d826edde3c1c81f4e
-      size: 52618
+      md5: e7e438fb68210dd9da4e38c93d9cf5e0
+      size: 52947
     - path: src/email_features/resources/lexicons.json
       hash: md5
       md5: 9eea385db679c79b38c53ad4a5bef1c2
@@ -289,20 +295,23 @@ stages:
       md5: 9bb9301685d21460a625c86f697a069e
       size: 4446
   validate:
-    cmd: python -m email_features.pipeline.validate reports/TECHNICAL_VALIDATION.json --emails data/dist/emails.csv --users data/dist/users.csv --responses data/dist/users_responses_to_emails.csv --manifest data/interim/release.json
+    cmd: python -m email_features.pipeline.validate 
+      reports/TECHNICAL_VALIDATION.json --emails data/dist/emails.csv --users 
+      data/dist/users.csv --responses data/dist/users_responses_to_emails.csv 
+      --manifest data/interim/release.json
     deps:
     - path: data/dist/emails.csv
       hash: md5
-      md5: 578acefb16aaaedea206395c97fbf814
-      size: 22909
+      md5: 6a8ec44208f0a37e7503cdcad7cd7e4f
+      size: 412342
     - path: data/dist/users.csv
       hash: md5
       md5: 9da4776e4b5a38cd9a8af06374733a1d
       size: 106086
     - path: data/dist/users_responses_to_emails.csv
       hash: md5
-      md5: 75ba0f99e4f3caf996ee8361afdd934b
-      size: 4934430
+      md5: 8b6775ec5c18b67a28e1b39602a5102e
+      size: 76760672
     - path: data/interim/release.json
       hash: md5
       md5: 7421267cfd588069768ad8f06ffa212e
@@ -313,8 +322,8 @@ stages:
       size: 996
     - path: src/email_features/files.py
       hash: md5
-      md5: 9fc7cc14d65724563853484825074937
-      size: 3082
+      md5: 5c92b0f37a42986f34e1cdb9c0756c07
+      size: 3367
     - path: src/email_features/html_text.py
       hash: md5
       md5: a99e98d6009566d36a7afc99e862712c
@@ -333,8 +342,8 @@ stages:
       size: 10132
     - path: src/email_features/resources/feature_catalog.json
       hash: md5
-      md5: 31c1628c9979c47d826edde3c1c81f4e
-      size: 52618
+      md5: e7e438fb68210dd9da4e38c93d9cf5e0
+      size: 52947
     - path: src/email_features/semantic.py
       hash: md5
       md5: 72c4222bee18ffadb49a00000c543e33
@@ -346,14 +355,15 @@ stages:
     outs:
     - path: reports/TECHNICAL_VALIDATION.json
       hash: md5
-      md5: 3d9a7a2935e6e237fdab7fac12437eaf
+      md5: 3ea71e8d0db7dbb1e778bb3dccf250f5
       size: 5314
   validation_report:
-    cmd: python -m email_features.pipeline.validation_report reports/TECHNICAL_VALIDATION.json reports/TECHNICAL_VALIDATION.md
+    cmd: python -m email_features.pipeline.validation_report 
+      reports/TECHNICAL_VALIDATION.json reports/TECHNICAL_VALIDATION.md
     deps:
     - path: reports/TECHNICAL_VALIDATION.json
       hash: md5
-      md5: 3d9a7a2935e6e237fdab7fac12437eaf
+      md5: 3ea71e8d0db7dbb1e778bb3dccf250f5
       size: 5314
     - path: src/email_features/pipeline/validation_report.py
       hash: md5
@@ -362,16 +372,19 @@ stages:
     outs:
     - path: reports/TECHNICAL_VALIDATION.md
       hash: md5
-      md5: 1be5c70006e24c779ff3f668f7a58789
+      md5: da8db64f5475a2d5c83e0af2a37d838e
       size: 3632
   join_responses:
-    cmd: python -m email_features.pipeline.join_responses data/raw/emails_users_pivot.csv data/dist/users.csv data/dist/emails.csv data/dist/users_responses_to_emails.csv --report reports/RESPONSE_JOIN.json --pivot-prefix "" --user-prefix "user_" --stimulus-prefix "stimulus_"
+    cmd: 'python -m email_features.pipeline.join_responses data/raw/emails_users_pivot.csv
+      data/interim/participants.csv data/dist/emails.csv data/dist/users_responses_to_emails.csv
+      --report reports/RESPONSE_JOIN.json --pivot-prefix "" --user-prefix "user_"
+      --stimulus-prefix "stimulus_" '
     deps:
     - path: data/dist/emails.csv
       hash: md5
-      md5: 578acefb16aaaedea206395c97fbf814
-      size: 22909
-    - path: data/dist/users.csv
+      md5: 6a8ec44208f0a37e7503cdcad7cd7e4f
+      size: 412342
+    - path: data/interim/participants.csv
       hash: md5
       md5: 9da4776e4b5a38cd9a8af06374733a1d
       size: 106086
@@ -381,29 +394,32 @@ stages:
       size: 130887
     - path: src/email_features/files.py
       hash: md5
-      md5: 9fc7cc14d65724563853484825074937
-      size: 3082
+      md5: 5c92b0f37a42986f34e1cdb9c0756c07
+      size: 3367
     - path: src/email_features/pipeline/join_responses.py
       hash: md5
-      md5: a31cc0bf3243cf1a858f00f3341f93ea
-      size: 7081
+      md5: 9c00f358f0a5e43da41b85d450bfe78b
+      size: 8096
     params:
       params.yaml:
         join_responses:
           pivot_prefix: ''
           user_prefix: user_
           stimulus_prefix: stimulus_
+          exclude:
+            stimulus_columns: []
     outs:
     - path: data/dist/users_responses_to_emails.csv
       hash: md5
-      md5: 75ba0f99e4f3caf996ee8361afdd934b
-      size: 4934430
+      md5: 8b6775ec5c18b67a28e1b39602a5102e
+      size: 76760672
     - path: reports/RESPONSE_JOIN.json
       hash: md5
-      md5: 5b79cadc07893ea3377e7436327f64de
+      md5: edf6e4b17bfd0560cba1c3513ebfdb6f
       size: 2394
   figure_email_examples:
-    cmd: python -m email_features.pipeline.figure_email_examples data/interim/emails.json reports/figures --genuine-id 9 --phishing-id 20
+    cmd: python -m email_features.pipeline.figure_email_examples 
+      data/interim/emails.json reports/figures --genuine-id 9 --phishing-id 20
     deps:
     - path: data/interim/emails.json
       hash: md5
@@ -411,15 +427,15 @@ stages:
       size: 766701
     - path: src/email_features/files.py
       hash: md5
-      md5: 9fc7cc14d65724563853484825074937
-      size: 3082
+      md5: 5c92b0f37a42986f34e1cdb9c0756c07
+      size: 3367
     - path: src/email_features/pipeline/figure_email_examples.py
       hash: md5
       md5: 1e3bcfed4f1d6ddb40504d5a2c44ee5a
       size: 3731
     params:
       params.yaml:
-        figure_email_examples:
+        figures.email_examples:
           genuine_id: '9'
           phishing_id: '20'
     outs:
@@ -432,7 +448,8 @@ stages:
       md5: 44b9cc41c5c94f36b85027b9a9359566
       size: 33918
   figure_age_distribution:
-    cmd: python -m email_features.pipeline.figure_age_distribution data/dist/users.csv reports/figures/age_distribution.pdf --bin-width 5
+    cmd: python -m email_features.pipeline.figure_age_distribution 
+      data/dist/users.csv reports/figures/age_distribution.pdf --bin-width 5
     deps:
     - path: data/dist/users.csv
       hash: md5
@@ -448,7 +465,7 @@ stages:
       size: 1518
     params:
       params.yaml:
-        figure_age_distribution:
+        figures.age_distribution:
           bin_width: 5
     outs:
     - path: reports/figures/age_distribution.pdf
@@ -456,12 +473,13 @@ stages:
       md5: 572fdea0453f99830969185c0d3ec056
       size: 12830
   figure_difficulty_distribution:
-    cmd: python -m email_features.pipeline.figure_difficulty_distribution data/dist/emails.csv reports/figures/difficulty_distribution.pdf
+    cmd: python -m email_features.pipeline.figure_difficulty_distribution 
+      data/dist/emails.csv reports/figures/difficulty_distribution.pdf
     deps:
     - path: data/dist/emails.csv
       hash: md5
-      md5: 578acefb16aaaedea206395c97fbf814
-      size: 22909
+      md5: 6a8ec44208f0a37e7503cdcad7cd7e4f
+      size: 412342
     - path: src/email_features/pipeline/figure_difficulty_distribution.py
       hash: md5
       md5: e2fd97666dcc3476517c3d4542076a5c
@@ -472,7 +490,8 @@ stages:
       md5: 9f1cbad0f2a961e6c20a2e141f90e599
       size: 18845
   figure_gender_distribution:
-    cmd: python -m email_features.pipeline.figure_gender_distribution data/dist/users.csv reports/figures/gender_distribution.pdf
+    cmd: python -m email_features.pipeline.figure_gender_distribution 
+      data/dist/users.csv reports/figures/gender_distribution.pdf
     deps:
     - path: data/dist/users.csv
       hash: md5
@@ -492,7 +511,8 @@ stages:
       md5: 8a87471768a2f89e43552eb7996127fe
       size: 11363
   figure_internet_hours_distribution:
-    cmd: python -m email_features.pipeline.figure_internet_hours_distribution data/dist/users.csv reports/figures/internet_hours_distribution.pdf
+    cmd: python -m email_features.pipeline.figure_internet_hours_distribution 
+      data/dist/users.csv reports/figures/internet_hours_distribution.pdf
     deps:
     - path: data/dist/users.csv
       hash: md5
@@ -512,39 +532,172 @@ stages:
       md5: a294d1fa3b8a76b55b0ecc8a77be27ce
       size: 11245
   participant_metrics:
-    cmd: python -m email_features.pipeline.participant_metrics data/raw/users.csv data/raw/emails_users_pivot.csv data/dist/emails.csv data/dist/users.csv
+    cmd: python -m email_features.pipeline.participant_metrics 
+      data/interim/participants.csv data/dist/users_responses_to_emails.csv 
+      data/dist/users.csv --pivot-prefix "" --stimulus-prefix "stimulus_"
     deps:
-    - path: data/dist/emails.csv
+    - path: data/dist/users_responses_to_emails.csv
       hash: md5
-      md5: 578acefb16aaaedea206395c97fbf814
-      size: 22909
-    - path: data/raw/emails_users_pivot.csv
-      hash: md5
-      md5: eb887fd7c72478a4309fdd856bce3e43
-      size: 130887
-    - path: data/raw/users.csv
+      md5: 8b6775ec5c18b67a28e1b39602a5102e
+      size: 76760672
+    - path: data/interim/participants.csv
       hash: md5
       md5: 9da4776e4b5a38cd9a8af06374733a1d
       size: 106086
     - path: src/email_features/files.py
       hash: md5
-      md5: 9fc7cc14d65724563853484825074937
-      size: 3082
+      md5: 5c92b0f37a42986f34e1cdb9c0756c07
+      size: 3367
     - path: src/email_features/participants.py
       hash: md5
       md5: 19b47936f95ead094f7787cfc277522f
       size: 2041
     - path: src/email_features/pipeline/participant_metrics.py
       hash: md5
-      md5: 5829dd3456d43cd3d233fa44f1373f59
-      size: 2602
+      md5: 62bd395793ed5c9a485387ecc33bb5c1
+      size: 2782
+    params:
+      params.yaml:
+        join_responses.pivot_prefix: ''
+        join_responses.stimulus_prefix: stimulus_
     outs:
     - path: data/dist/users.csv
       hash: md5
       md5: 9da4776e4b5a38cd9a8af06374733a1d
       size: 106086
+  figure_boxplots@accuracy:
+    cmd: python -m email_features.pipeline.figure_boxplots data/dist/users.csv 
+      reports/figures/accuracy_distribution.pdf --columns 
+      total_accuracy,phishing_accuracy,genuine_accuracy --y-min 0 --y-max 1 
+      --y-label "Accuracy" --panel standard
+    deps:
+    - path: data/dist/users.csv
+      hash: md5
+      md5: 9da4776e4b5a38cd9a8af06374733a1d
+      size: 106086
+    - path: src/email_features/figures.py
+      hash: md5
+      md5: 860f911cec7dfd21fe3713f7e5cf86d1
+      size: 2597
+    - path: src/email_features/pipeline/figure_boxplots.py
+      hash: md5
+      md5: 396586cf30d3a87353c9c38152032592
+      size: 1233
+    params:
+      params.yaml:
+        figures.boxplots.accuracy:
+          columns: total_accuracy,phishing_accuracy,genuine_accuracy
+          y_min: 0
+          y_max: 1
+          y_label: Accuracy
+          panel: standard
+    outs:
+    - path: reports/figures/accuracy_distribution.pdf
+      hash: md5
+      md5: 96e94c1ce059ddb78168a8b0f1f4c554
+      size: 11161
+  figure_boxplots@bfi:
+    cmd: python -m email_features.pipeline.figure_boxplots data/dist/users.csv 
+      reports/figures/bfi_distribution.pdf --columns 
+      bfi_extraversion,bfi_agreeableness,bfi_conscientiousness,bfi_negative_emotionality,bfi_open_mindedness
+      --y-min 1 --y-max 5 --y-label "BFI score (1–5)" --panel standard
+    deps:
+    - path: data/dist/users.csv
+      hash: md5
+      md5: 9da4776e4b5a38cd9a8af06374733a1d
+      size: 106086
+    - path: src/email_features/figures.py
+      hash: md5
+      md5: 860f911cec7dfd21fe3713f7e5cf86d1
+      size: 2597
+    - path: src/email_features/pipeline/figure_boxplots.py
+      hash: md5
+      md5: 396586cf30d3a87353c9c38152032592
+      size: 1233
+    params:
+      params.yaml:
+        figures.boxplots.bfi:
+          columns: 
+            bfi_extraversion,bfi_agreeableness,bfi_conscientiousness,bfi_negative_emotionality,bfi_open_mindedness
+          y_min: 1
+          y_max: 5
+          y_label: BFI score (1–5)
+          panel: standard
+    outs:
+    - path: reports/figures/bfi_distribution.pdf
+      hash: md5
+      md5: 93a698e07afb85d50c7e9cea3531a138
+      size: 16254
+  figure_boxplots@tei:
+    cmd: python -m email_features.pipeline.figure_boxplots data/dist/users.csv 
+      reports/figures/tei_distribution.pdf --columns 
+      tei_total_tei,tei_well_being,tei_self_control,tei_emotionality,tei_sociability
+      --y-min 1 --y-max 7 --y-label "TEI score (1–7)" --panel standard
+    deps:
+    - path: data/dist/users.csv
+      hash: md5
+      md5: 9da4776e4b5a38cd9a8af06374733a1d
+      size: 106086
+    - path: src/email_features/figures.py
+      hash: md5
+      md5: 860f911cec7dfd21fe3713f7e5cf86d1
+      size: 2597
+    - path: src/email_features/pipeline/figure_boxplots.py
+      hash: md5
+      md5: 396586cf30d3a87353c9c38152032592
+      size: 1233
+    params:
+      params.yaml:
+        figures.boxplots.tei:
+          columns: 
+            tei_total_tei,tei_well_being,tei_self_control,tei_emotionality,tei_sociability
+          y_min: 1
+          y_max: 7
+          y_label: TEI score (1–7)
+          panel: standard
+    outs:
+    - path: reports/figures/tei_distribution.pdf
+      hash: md5
+      md5: 883e33ed0856777b277d9279c75b5745
+      size: 17027
+  figure_boxplots@stp:
+    cmd: python -m email_features.pipeline.figure_boxplots data/dist/users.csv 
+      reports/figures/stp_distribution.pdf --columns 
+      stp_lack_of_premeditation,stp_need_for_consistency,stp_sensation_seeking,stp_lack_of_self_control,stp_social_influence,stp_need_for_avoidance_of_similarity,stp_risk_preferences,stp_positive_attitudes_towards_advertising,stp_need_for_cognition,stp_need_for_uniqueness
+      --y-min 1 --y-max 7 --y-label "STP score (1–7)" --panel wide
+    deps:
+    - path: data/dist/users.csv
+      hash: md5
+      md5: 9da4776e4b5a38cd9a8af06374733a1d
+      size: 106086
+    - path: src/email_features/figures.py
+      hash: md5
+      md5: 860f911cec7dfd21fe3713f7e5cf86d1
+      size: 2597
+    - path: src/email_features/pipeline/figure_boxplots.py
+      hash: md5
+      md5: 396586cf30d3a87353c9c38152032592
+      size: 1233
+    params:
+      params.yaml:
+        figures.boxplots.stp:
+          columns: 
+            stp_lack_of_premeditation,stp_need_for_consistency,stp_sensation_seeking,stp_lack_of_self_control,stp_social_influence,stp_need_for_avoidance_of_similarity,stp_risk_preferences,stp_positive_attitudes_towards_advertising,stp_need_for_cognition,stp_need_for_uniqueness
+          y_min: 1
+          y_max: 7
+          y_label: STP score (1–7)
+          panel: wide
+    outs:
+    - path: reports/figures/stp_distribution.pdf
+      hash: md5
+      md5: 140dffc3e663fb7221b097234353fad6
+      size: 18906
   prepare_emails:
-    cmd: python -m email_features.pipeline.prepare_emails data/raw/emails.csv data/interim/emails.json --source zip --html-zip data/raw/emails.zip --html-map data/external/html_mapping.csv --mapping-min-similarity 0.8 --mapping-ngram-min 3 --mapping-ngram-max 5 --wrapper-slack-chars 150 --max-html-bytes 10000000 --max-archive-bytes 100000000
+    cmd: python -m email_features.pipeline.prepare_emails data/raw/emails.csv 
+      data/interim/emails.json --html-zip data/raw/emails.zip --html-map 
+      data/external/html_mapping.csv --mapping-min-similarity 0.8 
+      --mapping-ngram-min 3 --mapping-ngram-max 5 --wrapper-slack-chars 150 
+      --max-html-bytes 10000000 --max-archive-bytes 100000000
     deps:
     - path: data/external/html_mapping.csv
       hash: md5
@@ -560,16 +713,16 @@ stages:
       size: 501189
     - path: src/email_features/files.py
       hash: md5
-      md5: 9fc7cc14d65724563853484825074937
-      size: 3082
+      md5: 5c92b0f37a42986f34e1cdb9c0756c07
+      size: 3367
     - path: src/email_features/html_text.py
       hash: md5
       md5: a99e98d6009566d36a7afc99e862712c
       size: 3831
     - path: src/email_features/pipeline/prepare_emails.py
       hash: md5
-      md5: 6dd1cc207f93f7b80a2992046fbe9d36
-      size: 8373
+      md5: ea8981fb58609e3e4158dc9ad6cfdde4
+      size: 7171
     - path: src/email_features/text.py
       hash: md5
       md5: 6e9fd97c83e08ae419f70f58db57f095
@@ -577,7 +730,6 @@ stages:
     params:
       params.yaml:
         prepare_emails:
-          source: zip
           mapping_min_similarity: 0.8
           mapping_ngram_min: 3
           mapping_ngram_max: 5
@@ -590,7 +742,11 @@ stages:
       md5: c3a3201ad45b798516de08d415cd277d
       size: 766701
   annotate_semantic:
-    cmd: python -m email_features.pipeline.annotate_semantic data/interim/emails.json data/interim/semantic_labels.json --method recorded --votes-file data/external/semantic_votes.json --votes-output "" --provider openai --model "gpt-6.1-sol" --reasoning-effort "high" --store false --timeout 120.0 --retries 2 --max-characters 120000
+    cmd: python -m email_features.pipeline.annotate_semantic 
+      data/interim/emails.json data/interim/semantic_labels.json --method 
+      recorded --votes-file data/external/semantic_votes.json --votes-output "" 
+      --provider openai --model "gpt-6.1-sol" --reasoning-effort "high" --store 
+      false --timeout 120.0 --retries 2 --max-characters 120000
     deps:
     - path: data/external/semantic_votes.json
       hash: md5
@@ -602,8 +758,8 @@ stages:
       size: 766701
     - path: src/email_features/files.py
       hash: md5
-      md5: 9fc7cc14d65724563853484825074937
-      size: 3082
+      md5: 5c92b0f37a42986f34e1cdb9c0756c07
+      size: 3367
     - path: src/email_features/html_text.py
       hash: md5
       md5: a99e98d6009566d36a7afc99e862712c
@@ -643,7 +799,11 @@ stages:
       md5: 77e110880238bcc0e62dba5a961ddb6f
       size: 32311
   annotate_coded:
-    cmd: python -m email_features.pipeline.annotate_coded data/interim/emails.json data/interim/coded_labels.json --method source --votes-file "" --votes-output "" --provider openai --model "gpt-6.1-sol" --reasoning-effort "high" --store false --timeout 120.0 --retries 2 --max-characters 120000
+    cmd: python -m email_features.pipeline.annotate_coded 
+      data/interim/emails.json data/interim/coded_labels.json --method source 
+      --votes-file "" --votes-output "" --provider openai --model "gpt-6.1-sol" 
+      --reasoning-effort "high" --store false --timeout 120.0 --retries 2 
+      --max-characters 120000
     deps:
     - path: data/interim/emails.json
       hash: md5
@@ -659,8 +819,8 @@ stages:
       size: 9132
     - path: src/email_features/files.py
       hash: md5
-      md5: 9fc7cc14d65724563853484825074937
-      size: 3082
+      md5: 5c92b0f37a42986f34e1cdb9c0756c07
+      size: 3367
     - path: src/email_features/html_text.py
       hash: md5
       md5: a99e98d6009566d36a7afc99e862712c
@@ -675,8 +835,8 @@ stages:
       size: 2316
     - path: src/email_features/resources/feature_catalog.json
       hash: md5
-      md5: 31c1628c9979c47d826edde3c1c81f4e
-      size: 52618
+      md5: e7e438fb68210dd9da4e38c93d9cf5e0
+      size: 52947
     - path: src/email_features/voting.py
       hash: md5
       md5: 225da909b5effea23d78c6a4c2229266
@@ -701,7 +861,11 @@ stages:
       md5: fb7225e138dd6b3ca3f1356f3e5e55fe
       size: 40433
   assemble_emails:
-    cmd: python -m email_features.pipeline.assemble_emails data/interim/features data/dist/emails.csv --emails data/interim/emails.json --semantic-labels data/interim/semantic_labels.json --coded-labels data/interim/coded_labels.json --manifest data/interim/release.json --float-precision 8
+    cmd: python -m email_features.pipeline.assemble_emails data/interim/features
+      data/dist/emails.csv --emails data/interim/emails.json --semantic-labels 
+      data/interim/semantic_labels.json --coded-labels 
+      data/interim/coded_labels.json --manifest data/interim/release.json 
+      --float-precision 8
     deps:
     - path: data/interim/coded_labels.json
       hash: md5
@@ -749,8 +913,8 @@ stages:
       size: 9132
     - path: src/email_features/files.py
       hash: md5
-      md5: 9fc7cc14d65724563853484825074937
-      size: 3082
+      md5: 5c92b0f37a42986f34e1cdb9c0756c07
+      size: 3367
     - path: src/email_features/html_text.py
       hash: md5
       md5: a99e98d6009566d36a7afc99e862712c
@@ -761,12 +925,12 @@ stages:
       size: 4002
     - path: src/email_features/pipeline/assemble_emails.py
       hash: md5
-      md5: 79350143605ec6fa9014fed17a6f9d8e
-      size: 3833
+      md5: 7660a7088641c08053adb5405e1368c8
+      size: 4024
     - path: src/email_features/resources/feature_catalog.json
       hash: md5
-      md5: 31c1628c9979c47d826edde3c1c81f4e
-      size: 52618
+      md5: e7e438fb68210dd9da4e38c93d9cf5e0
+      size: 52947
     - path: src/email_features/voting.py
       hash: md5
       md5: 225da909b5effea23d78c6a4c2229266
@@ -778,121 +942,38 @@ stages:
     outs:
     - path: data/dist/emails.csv
       hash: md5
-      md5: 578acefb16aaaedea206395c97fbf814
-      size: 22909
+      md5: 6a8ec44208f0a37e7503cdcad7cd7e4f
+      size: 412342
     - path: data/interim/release.json
       hash: md5
       md5: 7421267cfd588069768ad8f06ffa212e
       size: 278
-  figure_boxplots@accuracy:
-    cmd: python -m email_features.pipeline.figure_boxplots data/dist/users.csv reports/figures/accuracy_distribution.pdf --columns total_accuracy,phishing_accuracy,genuine_accuracy --y-min 0 --y-max 1 --y-label "Accuracy" --panel standard
+  clean_participants:
+    cmd: 'python -m email_features.pipeline.clean_participants data/raw/users.csv
+      data/interim/participants.csv '
     deps:
-    - path: data/dist/users.csv
+    - path: data/raw/users.csv
       hash: md5
       md5: 9da4776e4b5a38cd9a8af06374733a1d
       size: 106086
-    - path: src/email_features/figures.py
+    - path: src/email_features/files.py
       hash: md5
-      md5: 860f911cec7dfd21fe3713f7e5cf86d1
-      size: 2597
-    - path: src/email_features/pipeline/figure_boxplots.py
+      md5: 5c92b0f37a42986f34e1cdb9c0756c07
+      size: 3367
+    - path: src/email_features/participants.py
       hash: md5
-      md5: 396586cf30d3a87353c9c38152032592
-      size: 1233
+      md5: 19b47936f95ead094f7787cfc277522f
+      size: 2041
+    - path: src/email_features/pipeline/clean_participants.py
+      hash: md5
+      md5: d6aa700ea0a89c179c2adb261ca0be91
+      size: 1224
     params:
       params.yaml:
-        figure_boxplots.accuracy:
-          columns: total_accuracy,phishing_accuracy,genuine_accuracy
-          y_min: 0
-          y_max: 1
-          y_label: Accuracy
-          panel: standard
+        clean_participants:
+          exclude_user_ids: []
     outs:
-    - path: reports/figures/accuracy_distribution.pdf
-      hash: md5
-      md5: 96e94c1ce059ddb78168a8b0f1f4c554
-      size: 11161
-  figure_boxplots@bfi:
-    cmd: python -m email_features.pipeline.figure_boxplots data/dist/users.csv reports/figures/bfi_distribution.pdf --columns bfi_extraversion,bfi_agreeableness,bfi_conscientiousness,bfi_negative_emotionality,bfi_open_mindedness --y-min 1 --y-max 5 --y-label "BFI score (1–5)" --panel standard
-    deps:
-    - path: data/dist/users.csv
+    - path: data/interim/participants.csv
       hash: md5
       md5: 9da4776e4b5a38cd9a8af06374733a1d
       size: 106086
-    - path: src/email_features/figures.py
-      hash: md5
-      md5: 860f911cec7dfd21fe3713f7e5cf86d1
-      size: 2597
-    - path: src/email_features/pipeline/figure_boxplots.py
-      hash: md5
-      md5: 396586cf30d3a87353c9c38152032592
-      size: 1233
-    params:
-      params.yaml:
-        figure_boxplots.bfi:
-          columns: bfi_extraversion,bfi_agreeableness,bfi_conscientiousness,bfi_negative_emotionality,bfi_open_mindedness
-          y_min: 1
-          y_max: 5
-          y_label: BFI score (1–5)
-          panel: standard
-    outs:
-    - path: reports/figures/bfi_distribution.pdf
-      hash: md5
-      md5: 93a698e07afb85d50c7e9cea3531a138
-      size: 16254
-  figure_boxplots@tei:
-    cmd: python -m email_features.pipeline.figure_boxplots data/dist/users.csv reports/figures/tei_distribution.pdf --columns tei_total_tei,tei_well_being,tei_self_control,tei_emotionality,tei_sociability --y-min 1 --y-max 7 --y-label "TEI score (1–7)" --panel standard
-    deps:
-    - path: data/dist/users.csv
-      hash: md5
-      md5: 9da4776e4b5a38cd9a8af06374733a1d
-      size: 106086
-    - path: src/email_features/figures.py
-      hash: md5
-      md5: 860f911cec7dfd21fe3713f7e5cf86d1
-      size: 2597
-    - path: src/email_features/pipeline/figure_boxplots.py
-      hash: md5
-      md5: 396586cf30d3a87353c9c38152032592
-      size: 1233
-    params:
-      params.yaml:
-        figure_boxplots.tei:
-          columns: tei_total_tei,tei_well_being,tei_self_control,tei_emotionality,tei_sociability
-          y_min: 1
-          y_max: 7
-          y_label: TEI score (1–7)
-          panel: standard
-    outs:
-    - path: reports/figures/tei_distribution.pdf
-      hash: md5
-      md5: 883e33ed0856777b277d9279c75b5745
-      size: 17027
-  figure_boxplots@stp:
-    cmd: python -m email_features.pipeline.figure_boxplots data/dist/users.csv reports/figures/stp_distribution.pdf --columns stp_lack_of_premeditation,stp_need_for_consistency,stp_sensation_seeking,stp_lack_of_self_control,stp_social_influence,stp_need_for_avoidance_of_similarity,stp_risk_preferences,stp_positive_attitudes_towards_advertising,stp_need_for_cognition,stp_need_for_uniqueness --y-min 1 --y-max 7 --y-label "STP score (1–7)" --panel wide
-    deps:
-    - path: data/dist/users.csv
-      hash: md5
-      md5: 9da4776e4b5a38cd9a8af06374733a1d
-      size: 106086
-    - path: src/email_features/figures.py
-      hash: md5
-      md5: 860f911cec7dfd21fe3713f7e5cf86d1
-      size: 2597
-    - path: src/email_features/pipeline/figure_boxplots.py
-      hash: md5
-      md5: 396586cf30d3a87353c9c38152032592
-      size: 1233
-    params:
-      params.yaml:
-        figure_boxplots.stp:
-          columns: stp_lack_of_premeditation,stp_need_for_consistency,stp_sensation_seeking,stp_lack_of_self_control,stp_social_influence,stp_need_for_avoidance_of_similarity,stp_risk_preferences,stp_positive_attitudes_towards_advertising,stp_need_for_cognition,stp_need_for_uniqueness
-          y_min: 1
-          y_max: 7
-          y_label: STP score (1–7)
-          panel: wide
-    outs:
-    - path: reports/figures/stp_distribution.pdf
-      hash: md5
-      md5: 140dffc3e663fb7221b097234353fad6
-      size: 18906
