@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "email_rows": 36,
+  "user_rows": 541,
+  "response_rows": 6492,
+  "semantic_fields_checked": 23,
+  "constant_semantic_fields": [
+    "sem_internal_communication_cues_final",
+    "sem_et_anger_final"
+  ],
+  "social_proof_positive_emails": 1,
+  "errors": []
+}
