@@ -1,0 +1,19 @@
+{
+  "scope": "23 independently supplied semantic descriptor ratings",
+  "n_emails": 36,
+  "n_descriptors": 23,
+  "n_double_rated_pairs": 828,
+  "n_agreements": 802,
+  "n_disagreements": 26,
+  "exact_agreement": 0.9685990338164251,
+  "n_estimable_coefficients": 23,
+  "median_per_feature_cohens_kappa": 0.94444444,
+  "q1": 0.84210526,
+  "q3": 1.0,
+  "weights": "quadratic for 12 ordinal fields; unweighted for 10 binary and one nominal field",
+  "individual_adjudication_rationale_records_complete": false,
+  "historical_independence_requires_external_research_evidence": true,
+  "sha256_source_emails": "d4956e0fb387518cdc8aab1f4fa389a98fd3d5e8e226d53ddba65cfe702d2788",
+  "sha256_review_records": "ce41968e850f5fbc50476f8cbf68c1f812c8da5ba6c7524dca514031e14d94a6",
+  "n_changed_semantic_cells": 6
+}

@@ -9,7 +9,7 @@ Checks computed by the `validate` stage on the released files. The paper's Techn
 - **Emails per topic (phishing/legitimate):** Action required 3/3; Failed login attempts 3/3; Gift card 3/3; Payment required 3/3; Suspicious activity 3/3; Tracking information 3/3.
 - **Emails per intended difficulty (phishing/legitimate):** easy 6/9; medium 6/9; hard 6/0.
 - **Blank cells:** 70 of 5,148.
-- **Constant columns:** 3: `sem_internal_communication_cues_final`, `sem_pp_social_proof_final`, `sem_et_anger_final`.
+- **Constant columns:** 2: `sem_internal_communication_cues_final`, `sem_et_anger_final`.
 - **LLM readings of the message-text descriptors:** 2,484 judgments, 808 unanimous and 20 two-to-one provisional labels, 0 without a majority. All readings come from one model, so this is consistency across prompts, not inter-rater reliability.
 
 ## Participants and responses

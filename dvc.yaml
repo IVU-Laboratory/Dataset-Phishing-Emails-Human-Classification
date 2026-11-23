@@ -112,7 +112,7 @@ stages:
   assemble_emails:
     cmd: >-
       python -m email_features.pipeline.assemble_emails
-      data/interim/features data/dist/emails.csv
+      data/interim/features data/interim/emails_pre_review.csv
       --emails data/interim/emails.json
       --semantic-labels data/interim/semantic_labels.json
       --coded-labels data/interim/coded_labels.json
@@ -139,8 +139,30 @@ stages:
     params:
       - assemble_emails
     outs:
-      - data/dist/emails.csv
+      - data/interim/emails_pre_review.csv
       - data/interim/release.json
+
+  finalize_semantic_review:
+    cmd: >-
+      python scripts/apply_semantic23_review.py
+      --source-emails data/interim/emails_pre_review.csv
+      --ratings data/external/human_ratings_semantic23.csv
+      --output-emails data/dist/emails.csv
+      --agreement reports/HUMAN_AGREEMENT_23.json
+      --per-feature reports/Supplementary_Table_S1.csv
+      --changes reports/SEMANTIC23_CONSENSUS_CHANGES.csv
+    deps:
+      - data/interim/emails_pre_review.csv
+      - data/external/human_ratings_semantic23.csv
+      - scripts/apply_semantic23_review.py
+    outs:
+      - data/dist/emails.csv
+      - reports/HUMAN_AGREEMENT_23.json:
+          cache: false
+      - reports/Supplementary_Table_S1.csv:
+          cache: false
+      - reports/SEMANTIC23_CONSENSUS_CHANGES.csv:
+          cache: false
 
   clean_participants:
     cmd: >-
