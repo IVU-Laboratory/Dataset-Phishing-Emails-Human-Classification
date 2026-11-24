@@ -1,8 +1,10 @@
 {
   "acquisition_method_counts": {
     "study_metadata": 8,
-    "human_in_the_loop": 54,
-    "deterministic": 81
+    "stimulus_design": 4,
+    "direct_coding": 27,
+    "deterministic": 81,
+    "human_in_the_loop": 23
   },
   "row_count": 36,
   "field_count": 143,

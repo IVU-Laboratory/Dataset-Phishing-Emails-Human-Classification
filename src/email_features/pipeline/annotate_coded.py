@@ -1,8 +1,8 @@
-"""Produce the 31 coded judgment labels of all emails.
+"""Produce four stimulus-design descriptors and 27 directly coded cues for all emails.
 
-Methods: `source` takes the final consensus labels of the study CSV, `recorded` replays recorded
-readings, `llm` requests new readings from a language model and records them in --votes-output,
-`none` leaves every label missing.
+The released pipeline uses `source` to replay values from the study CSV.
+Optional `recorded` and `llm` modes use model-proposal readings, and `none`
+leaves labels missing. These optional modes are not the release acquisition route.
 """
 
 import argparse
