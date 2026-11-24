@@ -17,6 +17,7 @@ MISSING_MARKERS = ["", "NULL", "null", "NaN"]
 GENDERS = {"Male", "Female", "Others", "Prefer not to say"}
 DIFFICULTIES = ("easy", "medium", "hard")
 TOPIC_COUNT = 6
+SCORE_PREFIXES = ("bfi_", "stp_", "tei_")
 
 
 def identical_column_groups(table):
@@ -115,6 +116,19 @@ def participants_off_recomputed_measures(users, responses):
     return int((difference > 1e-9).any(axis=1).sum())
 
 
+def participants_with_changed_scores(users, source_users):
+    """Participants whose psychometric scores differ from the source participant table.
+
+    The scores are imported, not recomputed, so every bfi_, stp_ and tei_ value must be unchanged.
+    """
+    columns = [c for c in users.columns if c.startswith(SCORE_PREFIXES)]
+    source = source_users.set_index("user_id")[columns]
+    released = users.set_index("user_id")[columns]
+    if set(source.index) != set(released.index):
+        raise ValueError("The released and the source participants differ")
+    return int((source.reindex(released.index) != released).any(axis=1).sum())
+
+
 def response_stats(users, responses):
     """Statistics of the participant--email responses: sampling, repeated records and accuracy."""
     responses = responses.assign(
@@ -189,7 +203,7 @@ def response_stats(users, responses):
     }
 
 
-def compute_stats(emails_file, users_file, responses_file, manifest):
+def compute_stats(emails_file, users_file, responses_file, source_users_file, manifest):
     """Statistics of the released CSVs. `manifest` is the JSON the assemble stage wrote."""
     sources = manifest["sources"]
     agreement = manifest["agreement"] or {}
@@ -203,6 +217,9 @@ def compute_stats(emails_file, users_file, responses_file, manifest):
         "recorded_semantic_2_of_3_categories": agreement.get("two_of_three"),
         "recorded_semantic_no_majority_categories": agreement.get("no_majority"),
         **response_stats(read_table(users_file), read_table(responses_file)),
+        "participants_with_changed_psychometric_scores": participants_with_changed_scores(
+            read_table(users_file), read_table(source_users_file)
+        ),
         "emails_csv_sha256": sha256_of(emails_file),
         "users_csv_sha256": sha256_of(users_file),
         "responses_csv_sha256": sha256_of(responses_file),
@@ -220,12 +237,17 @@ def main(argv=None):
         "--responses", required=True, help="Released users_responses_to_emails.csv"
     )
     parser.add_argument(
+        "--source-users", required=True, help="Source participant table, before the pipeline"
+    )
+    parser.add_argument(
         "--manifest",
         required=True,
         help="Interim JSON with the source hashes and vote agreement, written by assemble_emails",
     )
     args = parser.parse_args(argv)
-    stats = compute_stats(args.emails, args.users, args.responses, read_json(args.manifest))
+    stats = compute_stats(
+        args.emails, args.users, args.responses, args.source_users, read_json(args.manifest)
+    )
     Path(args.output_json).write_text(
         json.dumps(stats, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )

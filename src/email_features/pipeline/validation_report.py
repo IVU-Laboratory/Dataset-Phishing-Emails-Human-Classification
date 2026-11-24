@@ -72,6 +72,10 @@ def render_markdown(stats):
             f"{'all values within the expected ranges' if not stats['participant_values_out_of_range'] else 'values out of range: ' + ', '.join(stats['participant_values_out_of_range'])}."
         ),
         (
+            "- **Psychometric scores:** compared with the source participant table, "
+            f"{stats['participants_with_changed_psychometric_scores']} participants differ."
+        ),
+        (
             "- **Performance measures:** recomputed from the responses, "
             f"{stats['participants_with_unmatched_performance']} participants differ from the released values."
         ),

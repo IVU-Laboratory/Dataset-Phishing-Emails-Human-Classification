@@ -228,8 +228,10 @@ stages:
       --emails data/dist/emails.csv
       --users data/dist/users.csv
       --responses data/dist/users_responses_to_emails.csv
+      --source-users data/raw/users.csv
       --manifest data/interim/release.json
     deps:
+      - data/raw/users.csv
       - data/dist/emails.csv
       - data/dist/users.csv
       - data/dist/users_responses_to_emails.csv
