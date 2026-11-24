@@ -15,6 +15,7 @@ Checks computed by the `validate` stage on the released files. The paper's Techn
 ## Participants and responses
 
 - **Participants:** 541, unique identifiers, 541 with responses; all values within the expected ranges.
+- **Psychometric scores:** compared with the source participant table, 0 participants differ.
 - **Performance measures:** recomputed from the responses, 0 participants differ from the released values.
 - **Responses:** 6,492; confidence from 1 to 7.
 - **Topics:** all six appear in the set of 541 participants.

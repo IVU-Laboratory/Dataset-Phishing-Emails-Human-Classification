@@ -189,6 +189,7 @@
       "accuracy": 0.7638888888888888
     }
   ],
+  "participants_with_changed_psychometric_scores": 0,
   "emails_csv_sha256": "30ddc97a8052db1387f69c3fb55786e92e814de13aaf21d109065e849066f39f",
   "users_csv_sha256": "ee64be8cccd00312291398c346fcc5374e701ac002746ac836a700e3962cf4bf",
   "responses_csv_sha256": "28273297e9879b427eb95e2eaa1d4e83df13b9a51e5fd0cef583518fd510f4f1",
