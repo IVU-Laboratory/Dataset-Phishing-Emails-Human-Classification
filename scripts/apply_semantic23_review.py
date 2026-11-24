@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Apply independently supplied reviewer consensus to semantic fields in the DVC pipeline.
 
+This is the human-in-the-loop stop of the pipeline: the stage runs only once the ratings file
+exists and is a complete review of the form written by semantic_review_template; otherwise it
+stops with a HUMAN REVIEW REQUIRED message and writes nothing.
 Reads the existing assembled email matrix and 828 original reviewer records. Enforces
 exactly 23 semantic descriptors over 36 emails and matching original source labels.
 Emits the final email matrix, feature-level agreement, and non-destructive change log.
@@ -13,6 +16,7 @@ import csv
 import hashlib
 import json
 import math
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -69,6 +73,37 @@ def write_csv(path, fields, records, crlf=False):
         w.writerows(records)
 
 
+HUMAN_COLUMNS = ('reviewer_a','reviewer_b','consensus')
+
+
+def stop(message):
+    """End the stage with an explanation; the pipeline waits here for the human review."""
+    sys.exit('HUMAN REVIEW REQUIRED: ' + message)
+
+
+def check_review_is_ready(template_path, ratings_path):
+    """Stop, with what to do next, unless the ratings are a complete review of this template."""
+    if not Path(ratings_path).exists():
+        stop(f'fill reviewer_a, reviewer_b and consensus in a copy of {template_path}, save it as '
+             f'{ratings_path}, then run dvc repro again.')
+    _, template = read_csv(template_path)
+    _, ratings = read_csv(ratings_path)
+    slot = lambda r: (r.get('email_id'), r.get('feature'))
+    proposals = {slot(r): (r['existing_value'], r['llm_proposal']) for r in template}
+    given = {slot(r): (r.get('existing_value'), r.get('llm_proposal')) for r in ratings}
+    if len(given) != len(ratings) or given.keys() != proposals.keys():
+        stop(f'{ratings_path} does not have the slots of {template_path}; start again from the '
+             'current template.')
+    stale = sum(given[k] != proposals[k] for k in proposals)
+    if stale:
+        stop(f'the proposals changed: {stale} of {len(proposals)} slots in {ratings_path} differ '
+             f'from {template_path}. Review again, starting from the current template.')
+    pending = sum(not all((r.get(c) or '').strip() for c in HUMAN_COLUMNS) for r in ratings)
+    if pending:
+        stop(f'{pending} of {len(ratings)} slots in {ratings_path} still lack reviewer_a, '
+             'reviewer_b or consensus.')
+
+
 def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
@@ -82,6 +117,7 @@ def run(args):
             raise ValueError('Will not overwrite an input file')
         p.parent.mkdir(parents=True, exist_ok=True)
 
+    check_review_is_ready(args.template, args.ratings)
     fields, emails = read_csv(args.source_emails)
     rfields, ratings = read_csv(args.ratings)
     required={'email_id','feature','existing_value','llm_proposal','reviewer_a','reviewer_b','consensus'}
@@ -103,7 +139,9 @@ def run(args):
         if k[0] not in email_map or k[1] not in DOMAINS:
             raise ValueError(f'Unrecognized email/feature key: {k}')
         for col in ('existing_value','llm_proposal','reviewer_a','reviewer_b','consensus'):
-            if r[col] not in DOMAINS[k[1]]:
+            # NA marks a value a reviewer judged unobservable; it is never a valid consensus
+            allowed = DOMAINS[k[1]] | ({'NA'} if col in ('reviewer_a','reviewer_b') else set())
+            if r[col] not in allowed:
                 raise ValueError(f'Out-of-domain or missing {col} for {k}: {r[col]!r}')
         if r['llm_proposal']!=r['existing_value']:
             raise ValueError(f'LLM proposal and original label disagree for {k}; verify source provenance')
@@ -120,17 +158,23 @@ def run(args):
 
     comparisons=0;agreements=0;per=[]
     for feat in FEATURES:
-        a=[rated[(str(i),feat)]['reviewer_a'] for i in range(1,37)]
-        b=[rated[(str(i),feat)]['reviewer_b'] for i in range(1,37)]
-        n=sum(x==y for x,y in zip(a,b))
-        comparisons+=36;agreements+=n
-        if feat in ORDINAL:
-            k=cohen_kappa_score(list(map(int,a)),list(map(int,b)),labels=list(range(5)),weights='quadratic')
-        else:
-            k=cohen_kappa_score(a,b,labels=sorted(DOMAINS[feat]))
+        pairs=[(rated[(str(i),feat)]['reviewer_a'],rated[(str(i),feat)]['reviewer_b']) for i in range(1,37)]
+        # A pair with an unobservable (NA) rating is excluded from agreement and kappa, and counted
+        comparable=[(x,y) for x,y in pairs if 'NA' not in (x,y)]
+        a=[x for x,_ in comparable]
+        b=[y for _,y in comparable]
+        n=sum(x==y for x,y in comparable)
+        comparisons+=len(comparable);agreements+=n
+        k=float('nan')
+        if comparable:
+            if feat in ORDINAL:
+                k=cohen_kappa_score(list(map(int,a)),list(map(int,b)),labels=list(range(5)),weights='quadratic')
+            else:
+                k=cohen_kappa_score(a,b,labels=sorted(DOMAINS[feat]))
         per.append(dict(feature=feat,weighting='quadratic' if feat in ORDINAL else 'unweighted',
-                        n_double_rated=36,n_comparable=36,n_excluded_na=0,
-                        exact_agreement=round(n/36,8),disagreements=36-n,
+                        n_double_rated=36,n_comparable=len(comparable),n_excluded_na=36-len(comparable),
+                        exact_agreement=round(n/len(comparable),8) if comparable else '',
+                        disagreements=len(comparable)-n,
                         cohens_kappa=round(float(k),8) if math.isfinite(k) else '',
                         status='ESTIMABLE' if math.isfinite(k) else 'UNDEFINED'))
     estimable=[r['cohens_kappa'] for r in per if r['cohens_kappa']!='']
@@ -175,6 +219,7 @@ def run(args):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--source-emails',required=True)
+    p.add_argument('--template',required=True,help='Blank review form written by semantic_review_template')
     p.add_argument('--ratings',required=True)
     p.add_argument('--output-emails',required=True)
     p.add_argument('--agreement',required=True)

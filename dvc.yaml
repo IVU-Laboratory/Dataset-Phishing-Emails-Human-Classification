@@ -142,10 +142,26 @@ stages:
       - data/interim/emails_pre_review.csv
       - data/interim/release.json
 
+  semantic_review_template:
+    desc: >-
+      Human-in-the-loop stop. Writes the blank review form for the 23 semantic descriptors. The
+      reviewers fill a copy and save it as data/external/human_ratings_semantic23.csv, then
+      finalize_semantic_review applies their decisions.
+    cmd: >-
+      python -m email_features.pipeline.semantic_review_template
+      data/interim/semantic_labels.json data/interim/semantic_review_template.csv
+    deps:
+      - data/interim/semantic_labels.json
+      - src/email_features/pipeline/semantic_review_template.py
+      - src/email_features/semantic.py
+    outs:
+      - data/interim/semantic_review_template.csv
+
   finalize_semantic_review:
     cmd: >-
       python scripts/apply_semantic23_review.py
       --source-emails data/interim/emails_pre_review.csv
+      --template data/interim/semantic_review_template.csv
       --ratings data/external/human_ratings_semantic23.csv
       --output-emails data/dist/emails.csv
       --agreement reports/HUMAN_AGREEMENT_23.json
@@ -153,6 +169,7 @@ stages:
       --changes reports/SEMANTIC23_CONSENSUS_CHANGES.csv
     deps:
       - data/interim/emails_pre_review.csv
+      - data/interim/semantic_review_template.csv
       - data/external/human_ratings_semantic23.csv
       - scripts/apply_semantic23_review.py
     outs:
