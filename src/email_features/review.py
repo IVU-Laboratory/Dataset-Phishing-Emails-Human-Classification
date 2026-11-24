@@ -1,8 +1,9 @@
-"""Human-in-the-loop audit of the 54 judgment-based email-feature columns: the review grid.
+"""Optional full-grid review utilities for 54 non-deterministic email fields.
 
-The model's three readings are *proposals*, not three independent human raters. Independent
-reviewer A/B labels and a consensus must be explicitly supplied. Nothing here fabricates reviewer
-labels or declares an unreviewed dataset to be human-validated.
+This optional review grid is not the released 23-descriptor semantic HITL protocol.
+In the release, four design descriptors and 27 directly coded cues were imported
+from the source, while only the 23 semantic fields underwent LLM-assisted human
+review. This module does not establish that all 54 fields were double-reviewed.
 """
 
 import math
@@ -185,7 +186,7 @@ def apply_consensus(feature_fields, feature_rows, review):
     if len(set(ids)) != len(ids):
         raise ValueError("Duplicate ids in feature data")
     if not set(JUDGMENT_FIELDS).issubset(feature_fields):
-        raise ValueError("Feature matrix must include all 54 HITL judgment columns")
+        raise ValueError("Feature matrix must include all 54 non-deterministic columns")
     if set(review) != {(email_id, name) for email_id in ids for name in JUDGMENT_FIELDS}:
         raise ValueError("Human review grid does not match dataset identifiers or feature names")
     for key, row in review.items():

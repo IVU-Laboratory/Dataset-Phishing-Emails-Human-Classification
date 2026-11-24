@@ -20,16 +20,16 @@
     "family": "Email context and experimental labels",
     "definition": "Topic assigned to the email, such as payments, login attempts, tracking, suspicious activity, required actions, or gift cards.",
     "values": "Categorical text.",
-    "acquisition_method": "human_in_the_loop",
-    "review_protocol": "three_llm_lenses__two_independent_human_reviews__consensus"
+    "acquisition_method": "stimulus_design",
+    "review_protocol": "study_design"
   },
   {
     "name": "difficulty_level",
     "family": "Email context and experimental labels",
     "definition": "Difficulty category assigned to the email.",
     "values": "easy / medium / hard.",
-    "acquisition_method": "human_in_the_loop",
-    "review_protocol": "three_llm_lenses__two_independent_human_reviews__consensus"
+    "acquisition_method": "stimulus_design",
+    "review_protocol": "study_design"
   },
   {
     "name": "counterpart",
@@ -84,232 +84,232 @@
     "family": "Email context and experimental labels",
     "definition": "Single categorical label describing the emotional theme assigned to the message.",
     "values": "Fear / Happiness / Surprise in this dataset.",
-    "acquisition_method": "human_in_the_loop",
-    "review_protocol": "three_llm_lenses__two_independent_human_reviews__consensus"
+    "acquisition_method": "stimulus_design",
+    "review_protocol": "study_design"
   },
   {
     "name": "persuasion_principle",
     "family": "Email context and experimental labels",
     "definition": "Single categorical label describing the main persuasion principle assigned to the message.",
     "values": "Authority / Scarcity / Reciprocity in this dataset.",
-    "acquisition_method": "human_in_the_loop",
-    "review_protocol": "three_llm_lenses__two_independent_human_reviews__consensus"
+    "acquisition_method": "stimulus_design",
+    "review_protocol": "study_design"
   },
   {
     "name": "sender_name_unrelated",
     "family": "Annotated message cues",
     "definition": "Flags a sender display name that does not fit the represented sender or message context.",
     "values": "Boolean: True = flagged; False = not flagged.",
-    "acquisition_method": "human_in_the_loop",
-    "review_protocol": "three_llm_lenses__two_independent_human_reviews__consensus"
+    "acquisition_method": "direct_coding",
+    "review_protocol": "not_documented"
   },
   {
     "name": "similar_domain_used",
     "family": "Annotated message cues",
     "definition": "Flags use of a domain resembling another expected or recognized domain.",
     "values": "Boolean: True = flagged; False = not flagged.",
-    "acquisition_method": "human_in_the_loop",
-    "review_protocol": "three_llm_lenses__two_independent_human_reviews__consensus"
+    "acquisition_method": "direct_coding",
+    "review_protocol": "not_documented"
   },
   {
     "name": "branding_elements_missing",
     "family": "Annotated message cues",
     "definition": "Flags expected branding elements absent from the message.",
     "values": "Boolean: True = flagged; False = not flagged.",
-    "acquisition_method": "human_in_the_loop",
-    "review_protocol": "three_llm_lenses__two_independent_human_reviews__consensus"
+    "acquisition_method": "direct_coding",
+    "review_protocol": "not_documented"
   },
   {
     "name": "design_unprofessional",
     "family": "Annotated message cues",
     "definition": "Flags an unprofessional or inconsistent visual presentation.",
     "values": "Boolean: True = flagged; False = not flagged.",
-    "acquisition_method": "human_in_the_loop",
-    "review_protocol": "three_llm_lenses__two_independent_human_reviews__consensus"
+    "acquisition_method": "direct_coding",
+    "review_protocol": "not_documented"
   },
   {
     "name": "missing_generic_greeting",
     "family": "Annotated message cues",
     "definition": "Greeting-related anomaly indicator. The precise polarity of the recorded coding is not fully specified.",
     "values": "Boolean recorded flag; interpret polarity cautiously.",
-    "acquisition_method": "human_in_the_loop",
-    "review_protocol": "three_llm_lenses__two_independent_human_reviews__consensus"
+    "acquisition_method": "direct_coding",
+    "review_protocol": "not_documented"
   },
   {
     "name": "missing_personalization",
     "family": "Annotated message cues",
     "definition": "Flags the absence of recipient-specific personalization.",
     "values": "Boolean: True = flagged; False = not flagged.",
-    "acquisition_method": "human_in_the_loop",
-    "review_protocol": "three_llm_lenses__two_independent_human_reviews__consensus"
+    "acquisition_method": "direct_coding",
+    "review_protocol": "not_documented"
   },
   {
     "name": "missing_sender_detail",
     "family": "Annotated message cues",
     "definition": "Flags missing sender-identification or contact details.",
     "values": "Boolean: True = flagged; False = not flagged.",
-    "acquisition_method": "human_in_the_loop",
-    "review_protocol": "three_llm_lenses__two_independent_human_reviews__consensus"
+    "acquisition_method": "direct_coding",
+    "review_protocol": "not_documented"
   },
   {
     "name": "work_related",
     "family": "Annotated message cues",
     "definition": "Indicates that the message concerns work or professional activities.",
     "values": "Boolean: True = present; False = absent.",
-    "acquisition_method": "human_in_the_loop",
-    "review_protocol": "three_llm_lenses__two_independent_human_reviews__consensus"
+    "acquisition_method": "direct_coding",
+    "review_protocol": "not_documented"
   },
   {
     "name": "from_authority",
     "family": "Annotated message cues",
     "definition": "Indicates that the sender is presented as an authority figure or institution.",
     "values": "Boolean: True = present; False = absent.",
-    "acquisition_method": "human_in_the_loop",
-    "review_protocol": "three_llm_lenses__two_independent_human_reviews__consensus"
+    "acquisition_method": "direct_coding",
+    "review_protocol": "not_documented"
   },
   {
     "name": "spelling_errors_count",
     "family": "Annotated message cues",
     "definition": "Number of spelling errors annotated in the email.",
     "values": "Non-negative integer count.",
-    "acquisition_method": "human_in_the_loop",
-    "review_protocol": "three_llm_lenses__two_independent_human_reviews__consensus"
+    "acquisition_method": "direct_coding",
+    "review_protocol": "not_documented"
   },
   {
     "name": "grammar_errors_count",
     "family": "Annotated message cues",
     "definition": "Number of grammatical errors annotated in the email.",
     "values": "Non-negative integer count.",
-    "acquisition_method": "human_in_the_loop",
-    "review_protocol": "three_llm_lenses__two_independent_human_reviews__consensus"
+    "acquisition_method": "direct_coding",
+    "review_protocol": "not_documented"
   },
   {
     "name": "inconsistencies_count",
     "family": "Annotated message cues",
     "definition": "Number of internal inconsistencies annotated in the message.",
     "values": "Non-negative integer count.",
-    "acquisition_method": "human_in_the_loop",
-    "review_protocol": "three_llm_lenses__two_independent_human_reviews__consensus"
+    "acquisition_method": "direct_coding",
+    "review_protocol": "not_documented"
   },
   {
     "name": "dangerous_attachments_count",
     "family": "Annotated message cues",
     "definition": "Number of attachments annotated as dangerous.",
     "values": "Non-negative integer count; refers to annotation, not verified MIME attachments.",
-    "acquisition_method": "human_in_the_loop",
-    "review_protocol": "three_llm_lenses__two_independent_human_reviews__consensus"
+    "acquisition_method": "direct_coding",
+    "review_protocol": "not_documented"
   },
   {
     "name": "hidden_url_text_count",
     "family": "Annotated message cues",
     "definition": "Number of annotated cases of misleading, hidden, or otherwise suspicious link text.",
     "values": "Non-negative integer count; broader than literal displayed-URL mismatch.",
-    "acquisition_method": "human_in_the_loop",
-    "review_protocol": "three_llm_lenses__two_independent_human_reviews__consensus"
+    "acquisition_method": "direct_coding",
+    "review_protocol": "not_documented"
   },
   {
     "name": "similar_domain_links_count",
     "family": "Annotated message cues",
     "definition": "Number of annotated links using domains similar to an expected domain.",
     "values": "Non-negative integer count.",
-    "acquisition_method": "human_in_the_loop",
-    "review_protocol": "three_llm_lenses__two_independent_human_reviews__consensus"
+    "acquisition_method": "direct_coding",
+    "review_protocol": "not_documented"
   },
   {
     "name": "branding_imitation_count",
     "family": "Annotated message cues",
     "definition": "Number of annotated instances of brand imitation.",
     "values": "Non-negative integer count.",
-    "acquisition_method": "human_in_the_loop",
-    "review_protocol": "three_llm_lenses__two_independent_human_reviews__consensus"
+    "acquisition_method": "direct_coding",
+    "review_protocol": "not_documented"
   },
   {
     "name": "branding_outdated_count",
     "family": "Annotated message cues",
     "definition": "Number of annotated cues involving outdated branding.",
     "values": "Non-negative integer count.",
-    "acquisition_method": "human_in_the_loop",
-    "review_protocol": "three_llm_lenses__two_independent_human_reviews__consensus"
+    "acquisition_method": "direct_coding",
+    "review_protocol": "not_documented"
   },
   {
     "name": "fake_security_icons_count",
     "family": "Annotated message cues",
     "definition": "Number of annotated deceptive security icons or symbols.",
     "values": "Non-negative integer count.",
-    "acquisition_method": "human_in_the_loop",
-    "review_protocol": "three_llm_lenses__two_independent_human_reviews__consensus"
+    "acquisition_method": "direct_coding",
+    "review_protocol": "not_documented"
   },
   {
     "name": "legal_language_count",
     "family": "Annotated message cues",
     "definition": "Number of annotated legal or regulatory language cues.",
     "values": "Non-negative integer count.",
-    "acquisition_method": "human_in_the_loop",
-    "review_protocol": "three_llm_lenses__two_independent_human_reviews__consensus"
+    "acquisition_method": "direct_coding",
+    "review_protocol": "not_documented"
   },
   {
     "name": "unrelated_detail_count",
     "family": "Annotated message cues",
     "definition": "Number of annotated details unrelated to the main message purpose.",
     "values": "Non-negative integer count.",
-    "acquisition_method": "human_in_the_loop",
-    "review_protocol": "three_llm_lenses__two_independent_human_reviews__consensus"
+    "acquisition_method": "direct_coding",
+    "review_protocol": "not_documented"
   },
   {
     "name": "sensitive_info_requests_count",
     "family": "Annotated message cues",
     "definition": "Number of annotated requests for sensitive or confidential information.",
     "values": "Non-negative integer count.",
-    "acquisition_method": "human_in_the_loop",
-    "review_protocol": "three_llm_lenses__two_independent_human_reviews__consensus"
+    "acquisition_method": "direct_coding",
+    "review_protocol": "not_documented"
   },
   {
     "name": "time_pressure_count",
     "family": "Annotated message cues",
     "definition": "Number of annotated cues that pressure the recipient to act quickly.",
     "values": "Non-negative integer count.",
-    "acquisition_method": "human_in_the_loop",
-    "review_protocol": "three_llm_lenses__two_independent_human_reviews__consensus"
+    "acquisition_method": "direct_coding",
+    "review_protocol": "not_documented"
   },
   {
     "name": "threats_count",
     "family": "Annotated message cues",
     "definition": "Number of annotated threats or statements of negative consequences.",
     "values": "Non-negative integer count.",
-    "acquisition_method": "human_in_the_loop",
-    "review_protocol": "three_llm_lenses__two_independent_human_reviews__consensus"
+    "acquisition_method": "direct_coding",
+    "review_protocol": "not_documented"
   },
   {
     "name": "help_appeals_count",
     "family": "Annotated message cues",
     "definition": "Number of annotated appeals asking for assistance or help.",
     "values": "Non-negative integer count.",
-    "acquisition_method": "human_in_the_loop",
-    "review_protocol": "three_llm_lenses__two_independent_human_reviews__consensus"
+    "acquisition_method": "direct_coding",
+    "review_protocol": "not_documented"
   },
   {
     "name": "too_good_to_be_true_offers_count",
     "family": "Annotated message cues",
     "definition": "Number of annotated unusually attractive or implausible offers.",
     "values": "Non-negative integer count.",
-    "acquisition_method": "human_in_the_loop",
-    "review_protocol": "three_llm_lenses__two_independent_human_reviews__consensus"
+    "acquisition_method": "direct_coding",
+    "review_protocol": "not_documented"
   },
   {
     "name": "personalized_offer",
     "family": "Annotated message cues",
     "definition": "Indicates an offer framed as tailored to a recipient.",
     "values": "Boolean: True = present; False = absent.",
-    "acquisition_method": "human_in_the_loop",
-    "review_protocol": "three_llm_lenses__two_independent_human_reviews__consensus"
+    "acquisition_method": "direct_coding",
+    "review_protocol": "not_documented"
   },
   {
     "name": "limited_time_offer_count",
     "family": "Annotated message cues",
     "definition": "Number of annotated offers restricted by a stated time limit.",
     "values": "Non-negative integer count.",
-    "acquisition_method": "human_in_the_loop",
-    "review_protocol": "three_llm_lenses__two_independent_human_reviews__consensus"
+    "acquisition_method": "direct_coding",
+    "review_protocol": "not_documented"
   },
   {
     "name": "subject_chars",

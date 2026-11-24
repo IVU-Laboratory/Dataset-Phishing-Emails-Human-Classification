@@ -1,8 +1,7 @@
-"""Coded labels of the 31 judgment fields: the values of the study CSV, or three readings with a majority kept.
+"""Source labels for four stimulus-design descriptors and 27 directly coded cues.
 
-The three-lens proposal protocol is followed by the independent human review and adjudication
-workflow shared with all 54 judgment fields. Model proposals alone do not certify human validation;
-independent human labels and a consensus are acquired separately by `scripts/`.
+The released pipeline replays these values from the study CSV. Optional model-based proposal
+methods are available for exploratory re-annotation, not used to produce the released labels.
 """
 
 from email_features.catalog import ENTRIES
@@ -21,7 +20,7 @@ from email_features.voting import (
 CODED_NAMES = tuple(
     entry["name"]
     for entry in ENTRIES
-    if entry["acquisition_method"] == "human_in_the_loop" and not entry["name"].startswith("sem_")
+    if entry["acquisition_method"] in {"stimulus_design", "direct_coding"}
 )
 CATEGORICAL = {
     "topic": (
@@ -166,7 +165,7 @@ def user_prompt(text):
 
 
 def source_labels(rows):
-    """The final (human-consensus) labels supplied with the study CSV. No model is run."""
+    """Replay the 4 design descriptors and 27 directly coded cues from the study CSV."""
     labels = []
     for row in rows:
         record = {}

@@ -42,8 +42,11 @@ def render_markdown(stats):
         ),
         (
             f"- **Columns:** {stats['field_count']}, matching the feature catalog in names and order "
-            f"({methods['study_metadata']} study metadata, {methods['deterministic']} deterministic, "
-            f"{methods['human_in_the_loop']} HITL)."
+            f"({methods['study_metadata']} study metadata, "
+            f"{methods['stimulus_design']} stimulus-design descriptors, "
+            f"{methods['deterministic']} deterministic features, "
+            f"{methods['direct_coding']} directly coded cues, "
+            f"{methods['human_in_the_loop']} LLM-assisted HITL semantic descriptors)."
         ),
         f"- **Emails per topic (phishing/legitimate):** {balance(stats['emails_per_topic'])}.",
         f"- **Emails per intended difficulty (phishing/legitimate):** {balance(stats['emails_per_difficulty'])}.",
