@@ -30,8 +30,8 @@ stages:
       size: 6177
     - path: src/email_features/resources/feature_catalog.json
       hash: md5
-      md5: 83b32e251dab1b44dd5c40a27cc59638
-      size: 51459
+      md5: f4475c262243d1c7f946367fe88b8908
+      size: 52673
     - path: src/email_features/resources/lexicons.json
       hash: md5
       md5: 9eea385db679c79b38c53ad4a5bef1c2
@@ -79,8 +79,8 @@ stages:
       size: 4054
     - path: src/email_features/resources/feature_catalog.json
       hash: md5
-      md5: 83b32e251dab1b44dd5c40a27cc59638
-      size: 51459
+      md5: f4475c262243d1c7f946367fe88b8908
+      size: 52673
     - path: src/email_features/resources/lexicons.json
       hash: md5
       md5: 9eea385db679c79b38c53ad4a5bef1c2
@@ -128,8 +128,8 @@ stages:
       size: 6841
     - path: src/email_features/resources/feature_catalog.json
       hash: md5
-      md5: 83b32e251dab1b44dd5c40a27cc59638
-      size: 51459
+      md5: f4475c262243d1c7f946367fe88b8908
+      size: 52673
     - path: src/email_features/resources/lexicons.json
       hash: md5
       md5: 9eea385db679c79b38c53ad4a5bef1c2
@@ -177,8 +177,8 @@ stages:
       size: 1309
     - path: src/email_features/resources/feature_catalog.json
       hash: md5
-      md5: 83b32e251dab1b44dd5c40a27cc59638
-      size: 51459
+      md5: f4475c262243d1c7f946367fe88b8908
+      size: 52673
     - path: src/email_features/resources/lexicons.json
       hash: md5
       md5: 9eea385db679c79b38c53ad4a5bef1c2
@@ -226,8 +226,8 @@ stages:
       size: 4140
     - path: src/email_features/resources/feature_catalog.json
       hash: md5
-      md5: 83b32e251dab1b44dd5c40a27cc59638
-      size: 51459
+      md5: f4475c262243d1c7f946367fe88b8908
+      size: 52673
     - path: src/email_features/resources/lexicons.json
       hash: md5
       md5: 9eea385db679c79b38c53ad4a5bef1c2
@@ -275,8 +275,8 @@ stages:
       size: 1293
     - path: src/email_features/resources/feature_catalog.json
       hash: md5
-      md5: 83b32e251dab1b44dd5c40a27cc59638
-      size: 51459
+      md5: f4475c262243d1c7f946367fe88b8908
+      size: 52673
     - path: src/email_features/resources/lexicons.json
       hash: md5
       md5: 9eea385db679c79b38c53ad4a5bef1c2
@@ -342,8 +342,8 @@ stages:
       size: 10132
     - path: src/email_features/resources/feature_catalog.json
       hash: md5
-      md5: 83b32e251dab1b44dd5c40a27cc59638
-      size: 51459
+      md5: f4475c262243d1c7f946367fe88b8908
+      size: 52673
     - path: src/email_features/semantic.py
       hash: md5
       md5: 72c4222bee18ffadb49a00000c543e33
@@ -835,8 +835,8 @@ stages:
       size: 2352
     - path: src/email_features/resources/feature_catalog.json
       hash: md5
-      md5: 83b32e251dab1b44dd5c40a27cc59638
-      size: 51459
+      md5: f4475c262243d1c7f946367fe88b8908
+      size: 52673
     - path: src/email_features/voting.py
       hash: md5
       md5: 225da909b5effea23d78c6a4c2229266
@@ -929,8 +929,8 @@ stages:
       size: 4024
     - path: src/email_features/resources/feature_catalog.json
       hash: md5
-      md5: 83b32e251dab1b44dd5c40a27cc59638
-      size: 51459
+      md5: f4475c262243d1c7f946367fe88b8908
+      size: 52673
     - path: src/email_features/voting.py
       hash: md5
       md5: 225da909b5effea23d78c6a4c2229266

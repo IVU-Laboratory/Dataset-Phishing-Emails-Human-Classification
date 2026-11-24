@@ -723,7 +723,7 @@
     "name": "url_sensitive_word_count_max",
     "family": "URL syntax and destination cues",
     "definition": "Maximum of number of sensitive/security terms in URL across extracted web links.",
-    "values": "Substring occurrences of a fixed list of eight terms (secure, account, webscr, login, ebayisapi, signin, banking, confirm); max across valid web URL occurrences.",
+    "values": "Maximum total case-insensitive substring occurrences of secure, account, webscr, login, ebayisapi, signin, banking and confirm in a raw extracted URL. Matches need not be complete words.",
     "acquisition_method": "deterministic",
     "review_protocol": "not_applicable"
   },
@@ -794,40 +794,40 @@
   {
     "name": "url_has_domain_dash_any",
     "family": "URL syntax and destination cues",
-    "definition": "Any-occurrence indicator of hostname containing a hyphen across extracted web links.",
-    "values": "1 = condition observed in at least one parsed URL; 0 = not observed when assessable; blank = indeterminate.",
+    "definition": "Any-occurrence indicator of a hyphen in the URL hostname.",
+    "values": "Checks the full normalized hostname, including subdomains, rather than only the registrable domain. Reported as 1 if at least one extracted supported web URL satisfies the condition, 0 if web URLs are present but none satisfies it, and blank if no supported web URL is extracted.",
     "acquisition_method": "deterministic",
     "review_protocol": "not_applicable"
   },
   {
     "name": "url_action_word_present_any",
     "family": "URL syntax and destination cues",
-    "definition": "Any-occurrence indicator of action-related keyword in a URL across extracted web links.",
-    "values": "1 = condition observed in at least one parsed URL; 0 = not observed when assessable; blank = indeterminate.",
+    "definition": "Any-occurrence indicator of one of four action-related substrings in an extracted web URL.",
+    "values": "Case-insensitive substring search for click, here, login or update in the raw URL. Matches are not restricted to complete words. Reported as 1 if at least one extracted supported web URL satisfies the condition, 0 if web URLs are present but none satisfies it, and blank if no supported web URL is extracted.",
     "acquisition_method": "deterministic",
     "review_protocol": "not_applicable"
   },
   {
     "name": "url_nested_link_present_any",
     "family": "URL syntax and destination cues",
-    "definition": "Any-occurrence indicator of nested link or URL encoded in the query across extracted web links.",
-    "values": "1 = condition observed in at least one parsed URL; 0 = not observed when assessable; blank = indeterminate.",
+    "definition": "Any-occurrence indicator of a recognizable domain embedded in the query string of an extracted web URL.",
+    "values": "1 if the percent-decoded query contains a domain-like substring recognized through the Public Suffix List; a complete nested URL is not required. The URL path and fragment are not examined. Reported as 1 if at least one extracted supported web URL satisfies the condition, 0 if web URLs are present but none satisfies it, and blank if no supported web URL is extracted.",
     "acquisition_method": "deterministic",
     "review_protocol": "not_applicable"
   },
   {
     "name": "url_mispositioned_tld_any",
     "family": "URL syntax and destination cues",
-    "definition": "Any-occurrence indicator of top-level-domain cue appearing in an unexpected location across extracted web links.",
-    "values": "1 = condition observed in at least one parsed URL; 0 = not observed when assessable; blank = indeterminate.",
+    "definition": "Any-occurrence indicator of a known TLD-like suffix appearing in a subdomain or URL path.",
+    "values": "Heuristic based on recognized dot-prefixed TLD mentions in the subdomain or percent-decoded URL path. It does not establish that the placement is malicious or objectively anomalous. Reported as 1 if at least one extracted supported web URL satisfies the condition, 0 if web URLs are present but none satisfies it, and blank if no supported web URL is extracted.",
     "acquisition_method": "deterministic",
     "review_protocol": "not_applicable"
   },
   {
     "name": "url_scheme_unknown_any",
     "family": "URL syntax and destination cues",
-    "definition": "Any-occurrence indicator of URL with an unknown or unstated scheme across extracted web links.",
-    "values": "1 = condition observed in at least one parsed URL; 0 = not observed when assessable; blank = indeterminate.",
+    "definition": "Any-occurrence indicator of an extracted web URL without an explicit HTTP(S) scheme.",
+    "values": "1 if at least one supported web URL begins with www. or // and therefore has an implicit scheme; 0 if all extracted web URLs have explicit HTTP(S) schemes; blank if no supported web URLs are extracted. Unsupported schemes such as ftp: are not classified.",
     "acquisition_method": "deterministic",
     "review_protocol": "not_applicable"
   },
@@ -931,7 +931,7 @@
     "name": "automated_readability_index",
     "family": "Readability and orthography",
     "definition": "Automated Readability Index (ARI) grade estimate.",
-    "values": "Approximate grade level based on characters per word and words per sentence.",
+    "values": "ARI = 4.71*C/W + 0.5*W/S - 21.43, where C is the number of alphanumeric characters in the visible body, W is the number of whitespace-delimited tokens containing at least one alphanumeric character, and S is the number of sentences identified by the pipeline sentence tokenizer.",
     "acquisition_method": "deterministic",
     "review_protocol": "not_applicable"
   },
