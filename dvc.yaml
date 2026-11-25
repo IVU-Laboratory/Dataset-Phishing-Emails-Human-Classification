@@ -215,10 +215,25 @@ stages:
       - reports/PIVOT_CLEANING.json:
           cache: false
 
+  participant_metrics:
+    cmd: >-
+      python -m email_features.pipeline.participant_metrics
+      data/interim/participants.csv data/interim/responses_pivot.csv
+      data/dist/emails.csv data/dist/users.csv
+    deps:
+      - data/interim/participants.csv
+      - data/interim/responses_pivot.csv
+      - data/dist/emails.csv
+      - src/email_features/pipeline/participant_metrics.py
+      - src/email_features/files.py
+      - src/email_features/participants.py
+    outs:
+      - data/dist/users.csv
+
   join_responses:
     cmd: >-
       python -m email_features.pipeline.join_responses
-      data/interim/responses_pivot.csv data/interim/participants.csv
+      data/interim/responses_pivot.csv data/dist/users.csv
       data/dist/emails.csv data/dist/users_responses_to_emails.csv
       --report reports/RESPONSE_JOIN.json
       --pivot-prefix "${join_responses.pivot_prefix}"
@@ -227,7 +242,7 @@ stages:
       ${join_responses.exclude}
     deps:
       - data/interim/responses_pivot.csv
-      - data/interim/participants.csv
+      - data/dist/users.csv
       - data/dist/emails.csv
       - src/email_features/pipeline/join_responses.py
       - src/email_features/files.py
@@ -237,25 +252,6 @@ stages:
       - data/dist/users_responses_to_emails.csv
       - reports/RESPONSE_JOIN.json:
           cache: false
-
-  participant_metrics:
-    cmd: >-
-      python -m email_features.pipeline.participant_metrics
-      data/interim/participants.csv data/dist/users_responses_to_emails.csv
-      data/dist/users.csv
-      --pivot-prefix "${join_responses.pivot_prefix}"
-      --stimulus-prefix "${join_responses.stimulus_prefix}"
-    deps:
-      - data/interim/participants.csv
-      - data/dist/users_responses_to_emails.csv
-      - src/email_features/pipeline/participant_metrics.py
-      - src/email_features/files.py
-      - src/email_features/participants.py
-    params:
-      - join_responses.pivot_prefix
-      - join_responses.stimulus_prefix
-    outs:
-      - data/dist/users.csv
 
   validate:
     cmd: >-
