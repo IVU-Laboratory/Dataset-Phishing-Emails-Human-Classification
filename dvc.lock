@@ -1091,3 +1091,51 @@ stages:
       hash: md5
       md5: ef8ff72731b78da113c3b74cd7fbb73f
       size: 1307
+  verify_semantic_release:
+    cmd: python -m email_features.pipeline.verify_semantic_release --emails 
+      data/dist/emails.csv --users data/dist/users.csv --responses 
+      data/dist/users_responses_to_emails.csv --join-report 
+      reports/RESPONSE_JOIN.json --report 
+      reports/SEMANTIC23_RELEASE_INTEGRITY.json
+    deps:
+    - path: data/dist/emails.csv
+      hash: md5
+      md5: 4e2c70a9e09e2f191c7e1add7f1476f8
+      size: 412343
+    - path: data/dist/users.csv
+      hash: md5
+      md5: cc20c2672cdc6d3d287b9e2214b65102
+      size: 106064
+    - path: data/dist/users_responses_to_emails.csv
+      hash: md5
+      md5: 179ca56cf53325854b7a601ddf39bc19
+      size: 76391131
+    - path: reports/RESPONSE_JOIN.json
+      hash: md5
+      md5: 68ea31f88b15b16abb71efdb298ce30e
+      size: 1097
+    - path: src/email_features/catalog.py
+      hash: md5
+      md5: a678b4e2494de8c61520088645437fa4
+      size: 996
+    - path: src/email_features/files.py
+      hash: md5
+      md5: 5c92b0f37a42986f34e1cdb9c0756c07
+      size: 3367
+    - path: src/email_features/pipeline/verify_semantic_release.py
+      hash: md5
+      md5: b789bb5e9095a1b3ab5a813e3fa114dc
+      size: 4632
+    - path: src/email_features/resources/feature_catalog.json
+      hash: md5
+      md5: f4475c262243d1c7f946367fe88b8908
+      size: 52673
+    - path: src/email_features/semantic.py
+      hash: md5
+      md5: 72c4222bee18ffadb49a00000c543e33
+      size: 8758
+    outs:
+    - path: reports/SEMANTIC23_RELEASE_INTEGRITY.json
+      hash: md5
+      md5: ea1864b1c1e9f02540585c4625ed49a7
+      size: 281

@@ -2,7 +2,7 @@
   "status": "PASS",
   "email_rows": 36,
   "user_rows": 541,
-  "response_rows": 6492,
+  "response_rows": 6479,
   "semantic_fields_checked": 23,
   "constant_semantic_fields": [
     "sem_internal_communication_cues_final",

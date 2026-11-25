@@ -296,6 +296,28 @@ stages:
       - reports/TECHNICAL_VALIDATION.md:
           cache: false
 
+  verify_semantic_release:
+    cmd: >-
+      python -m email_features.pipeline.verify_semantic_release
+      --emails data/dist/emails.csv
+      --users data/dist/users.csv
+      --responses data/dist/users_responses_to_emails.csv
+      --join-report reports/RESPONSE_JOIN.json
+      --report reports/SEMANTIC23_RELEASE_INTEGRITY.json
+    deps:
+      - data/dist/emails.csv
+      - data/dist/users.csv
+      - data/dist/users_responses_to_emails.csv
+      - reports/RESPONSE_JOIN.json
+      - src/email_features/pipeline/verify_semantic_release.py
+      - src/email_features/catalog.py
+      - src/email_features/files.py
+      - src/email_features/semantic.py
+      - src/email_features/resources/feature_catalog.json
+    outs:
+      - reports/SEMANTIC23_RELEASE_INTEGRITY.json:
+          cache: false
+
   figure_email_examples:
     cmd: >-
       python -m email_features.pipeline.figure_email_examples
