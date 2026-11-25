@@ -118,6 +118,8 @@ uv run dvc repro
 
 Every stage in `dvc.yaml` performs one action and hands its result to the next through a file:
 
+The human review of the semantic fields is a deliberate stop in this sequence; see *Human-in-the-loop stop* below for the form and the file the reviewers fill.
+
 | Stage | Action | Output |
 |---|---|---|
 | `prepare_emails` | Read the study CSV and put the source HTML of each email in its `html` field | `data/interim/emails.json` |
@@ -143,6 +145,17 @@ Every stage in `dvc.yaml` performs one action and hands its result to the next t
 1. Copy `data/interim/semantic_review_template.csv` and fill `reviewer_a` and `reviewer_b` (each reviewer's own rating, made independently and before any discussion) and `consensus` (the value agreed after discussing the disagreements). `NA` is allowed for a reviewer who judged a value unobservable, never for the consensus.
 2. Save it as `data/external/human_ratings_semantic23.csv`. It is a plain CSV tracked with DVC: run `uv run dvc add data/external/human_ratings_semantic23.csv`, commit the `.dvc` file, and `uv run dvc push` it so that others can `dvc pull` it.
 3. Run `uv run dvc repro`. `finalize_semantic_review` stops with a `HUMAN REVIEW REQUIRED` message, and writes nothing, if the file lacks slots of the form, was made from different proposals (for example after changing the annotation method), or still has blank human cells.
+
+The file has one row per email and descriptor (36 x 23 = 828 rows) and these columns:
+
+| Column | Filled by | Content |
+|---|---|---|
+| `email_id` | pipeline | Email `id` |
+| `feature` | pipeline | One of the 23 semantic columns (`sem_*_final`) |
+| `existing_value` | pipeline | The model proposal (majority of the three readings) |
+| `llm_proposal` | pipeline | The same proposal, shown to the reviewers; it must equal `existing_value` |
+| `reviewer_a`, `reviewer_b` | each reviewer, separately | Own rating: `0`-`4` for the 12 ordinal descriptors, `0` or `1` for the ten binary cues, `neg`, `neu` or `pos` for the sentiment; `NA` if the value cannot be observed |
+| `consensus` | the reviewers together | The agreed value, in the same domain; it must equal `reviewer_a` or `reviewer_b` and is never `NA` |
 
 Reviewers see the model proposal while rating, so the agreement measures how consistently people verify proposals, not blinded annotation reliability. The file is the whole record of the human decisions: rerunning the pipeline from it reproduces `data/dist/emails.csv` exactly.
 
