@@ -157,7 +157,7 @@ The file has one row per email and descriptor (36 x 23 = 828 rows) and these col
 | `reviewer_a`, `reviewer_b` | each reviewer, separately | Own rating: `0`-`4` for the 12 ordinal descriptors, `0` or `1` for the ten binary cues, `neg`, `neu` or `pos` for the sentiment; `NA` if the value cannot be observed |
 | `consensus` | the reviewers together | The agreed value, in the same domain; it must equal `reviewer_a` or `reviewer_b` and is never `NA` |
 
-Reviewers see the model proposal while rating, so the agreement measures how consistently people verify proposals, not blinded annotation reliability. The file is the whole record of the human decisions: rerunning the pipeline from it reproduces `data/dist/emails.csv` exactly.
+Reviewers see the model proposal while rating, so the agreement measures how consistently people verify proposals, not blinded annotation reliability. The file is the whole record of the human decisions: rerunning the pipeline from it reproduces `data/dist/emails.csv` exactly. The pipeline applies the decisions as supplied.
 
 The four design descriptors and the 27 coded cues are not part of this review; they are replayed from the study source (`annotate_coded.method: source`).
 
