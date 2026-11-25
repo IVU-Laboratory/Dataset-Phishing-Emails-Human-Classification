@@ -47,7 +47,7 @@ def check_review_is_ready(template_path, ratings_path):
     if not Path(ratings_path).exists():
         stop(
             f"fill reviewer_a, reviewer_b and consensus in a copy of {template_path}, save it as "
-            f"{ratings_path}, then run dvc repro again."
+            f"{ratings_path}, track it with `dvc add {ratings_path}`, then run dvc repro again."
         )
     template = read_table(template_path)
     ratings = read_table(ratings_path)

@@ -1012,8 +1012,8 @@ stages:
       size: 3367
     - path: src/email_features/pipeline/finalize_semantic_review.py
       hash: md5
-      md5: e6e1da125d185d4cfcb1e9a14ed12639
-      size: 11985
+      md5: 6bd574547c5d87c25a4a6b4f8c9df805
+      size: 12025
     - path: src/email_features/pipeline/semantic_review_template.py
       hash: md5
       md5: 2f385ca4ad8af82a49e42021b3133843

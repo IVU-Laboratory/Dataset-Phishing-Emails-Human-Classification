@@ -22,5 +22,3 @@ docs/site/
 .ruff_cache/
 !.env.example
 
-# Semantic reviewer agreement records contain email IDs and feature ratings, no participant data.
-!data/external/human_ratings_semantic23.csv
