@@ -43,7 +43,7 @@ packages = ["src/email_features"]
 [tool.ruff]
 line-length = 99
 src = ["src"]
-include = ["pyproject.toml", "src/email_features/**/*.py", "scripts/**/*.py"]
+include = ["pyproject.toml", "src/email_features/**/*.py"]
 
 [tool.ruff.lint]
 extend-select = ["I"]  # Add import sorting
