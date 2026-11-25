@@ -120,13 +120,14 @@ def participants_with_changed_scores(users, source_users):
     """Participants whose psychometric scores differ from the source participant table.
 
     The scores are imported, not recomputed, so every bfi_, stp_ and tei_ value must be unchanged.
+    The source table may hold participants that were excluded; the released ones must all be in it.
     """
     columns = [c for c in users.columns if c.startswith(SCORE_PREFIXES)]
     source = source_users.set_index("user_id")[columns]
     released = users.set_index("user_id")[columns]
-    if set(source.index) != set(released.index):
-        raise ValueError("The released and the source participants differ")
-    return int((source.reindex(released.index) != released).any(axis=1).sum())
+    if not set(released.index) <= set(source.index):
+        raise ValueError("A released participant is not in the source participant table")
+    return int((source.loc[released.index] != released).any(axis=1).sum())
 
 
 def response_stats(users, responses):

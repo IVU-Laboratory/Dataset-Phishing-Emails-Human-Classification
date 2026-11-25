@@ -7,7 +7,7 @@ prepare_emails:
   max_archive_bytes: 100000000  # uncompressed size limit for the HTML archive
 
 clean_participants:
-  exclude_user_ids: []       # user_id of each participant to drop; an ID that is not found only warns
+  exclude_user_ids: [1136, 1167]  # user_id of each participant to drop (excluded from the study: incomplete or repeated measurements); an ID that is not found only warns
 
 llm:
   provider: openai

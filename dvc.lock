@@ -318,8 +318,8 @@ stages:
       size: 278
     - path: data/raw/users.csv
       hash: md5
-      md5: 9da4776e4b5a38cd9a8af06374733a1d
-      size: 106086
+      md5: 5373a61c5ea81dd211cc5a24b5111eb3
+      size: 106152
     - path: src/email_features/catalog.py
       hash: md5
       md5: a678b4e2494de8c61520088645437fa4
@@ -342,8 +342,8 @@ stages:
       size: 2041
     - path: src/email_features/pipeline/validate.py
       hash: md5
-      md5: b0abfc6ff9b39270a789d75388da947e
-      size: 11160
+      md5: 529640c73e8c8621076628158a13b9e9
+      size: 11274
     - path: src/email_features/resources/feature_catalog.json
       hash: md5
       md5: f4475c262243d1c7f946367fe88b8908
@@ -953,13 +953,13 @@ stages:
       md5: b1409da7c0889d844fd9665c0592719c
       size: 278
   clean_participants:
-    cmd: 'python -m email_features.pipeline.clean_participants data/raw/users.csv
-      data/interim/participants.csv '
+    cmd: python -m email_features.pipeline.clean_participants data/raw/users.csv
+      data/interim/participants.csv --exclude_user_ids 1136 1167
     deps:
     - path: data/raw/users.csv
       hash: md5
-      md5: 9da4776e4b5a38cd9a8af06374733a1d
-      size: 106086
+      md5: 5373a61c5ea81dd211cc5a24b5111eb3
+      size: 106152
     - path: src/email_features/files.py
       hash: md5
       md5: 5c92b0f37a42986f34e1cdb9c0756c07
@@ -975,7 +975,9 @@ stages:
     params:
       params.yaml:
         clean_participants:
-          exclude_user_ids: []
+          exclude_user_ids:
+          - 1136
+          - 1167
     outs:
     - path: data/interim/participants.csv
       hash: md5
