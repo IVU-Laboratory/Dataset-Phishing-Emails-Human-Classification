@@ -159,7 +159,7 @@ stages:
 
   finalize_semantic_review:
     cmd: >-
-      python scripts/apply_semantic23_review.py
+      python -m email_features.pipeline.finalize_semantic_review
       --source-emails data/interim/emails_pre_review.csv
       --template data/interim/semantic_review_template.csv
       --ratings data/external/human_ratings_semantic23.csv
@@ -171,7 +171,12 @@ stages:
       - data/interim/emails_pre_review.csv
       - data/interim/semantic_review_template.csv
       - data/external/human_ratings_semantic23.csv
-      - scripts/apply_semantic23_review.py
+      - src/email_features/pipeline/finalize_semantic_review.py
+      - src/email_features/pipeline/semantic_review_template.py
+      - src/email_features/catalog.py
+      - src/email_features/files.py
+      - src/email_features/semantic.py
+      - src/email_features/resources/feature_catalog.json
     outs:
       - data/dist/emails.csv
       - reports/HUMAN_AGREEMENT_23.json:

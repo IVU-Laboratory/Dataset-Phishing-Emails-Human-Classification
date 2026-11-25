@@ -13,7 +13,7 @@ Code that builds the three released tables (`emails.csv`, `users.csv`, `users_re
 ├── docs                <- MkDocs site (home and getting started)
 ├── references          <- Legacy 54-field review grid template (not used for the release)
 ├── reports             <- Technical validation and figures
-├── scripts             <- `apply_semantic23_review.py` (the human review stage) and developer utilities outside the pipeline (legacy 54-field review tools)
+├── scripts             <- Developer utilities outside the pipeline (legacy 54-field review tools)
 ├── src/email_features  <- Source code (installed as a package)
 │   ├── pipeline/       <- One script per DVC stage, run as `python -m email_features.pipeline.<stage>`
 │   └── resources/      <- feature_catalog.json (ordered schema and definitions of the published fields) and lexicons.json

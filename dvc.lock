@@ -982,8 +982,8 @@ stages:
       md5: 9da4776e4b5a38cd9a8af06374733a1d
       size: 106086
   finalize_semantic_review:
-    cmd: python scripts/apply_semantic23_review.py --source-emails 
-      data/interim/emails_pre_review.csv --template 
+    cmd: python -m email_features.pipeline.finalize_semantic_review 
+      --source-emails data/interim/emails_pre_review.csv --template 
       data/interim/semantic_review_template.csv --ratings 
       data/external/human_ratings_semantic23.csv --output-emails 
       data/dist/emails.csv --agreement reports/HUMAN_AGREEMENT_23.json 
@@ -1002,10 +1002,30 @@ stages:
       hash: md5
       md5: 8c42e36dc61fbc6ba0bd33d1f983915e
       size: 31374
-    - path: scripts/apply_semantic23_review.py
+    - path: src/email_features/catalog.py
       hash: md5
-      md5: 2e42f29106fcd099486f263c5a75abef
-      size: 11329
+      md5: a678b4e2494de8c61520088645437fa4
+      size: 996
+    - path: src/email_features/files.py
+      hash: md5
+      md5: 5c92b0f37a42986f34e1cdb9c0756c07
+      size: 3367
+    - path: src/email_features/pipeline/finalize_semantic_review.py
+      hash: md5
+      md5: e6e1da125d185d4cfcb1e9a14ed12639
+      size: 11985
+    - path: src/email_features/pipeline/semantic_review_template.py
+      hash: md5
+      md5: 2f385ca4ad8af82a49e42021b3133843
+      size: 1931
+    - path: src/email_features/resources/feature_catalog.json
+      hash: md5
+      md5: f4475c262243d1c7f946367fe88b8908
+      size: 52673
+    - path: src/email_features/semantic.py
+      hash: md5
+      md5: 72c4222bee18ffadb49a00000c543e33
+      size: 8758
     outs:
     - path: data/dist/emails.csv
       hash: md5
