@@ -155,7 +155,9 @@ def join_responses(
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("pivot_csv", help="Response pivot table (one row per user-email response)")
+    parser.add_argument(
+        "pivot_csv", help="Cleaned response pivot table written by clean_pivot (one row per pair)"
+    )
     parser.add_argument("users_csv", help="Participant table written by clean_participants")
     parser.add_argument("features_csv", help="Email feature CSV written by assemble_emails")
     parser.add_argument("output_csv", help="Joined UTF-8 CSV, one row per pivot row")

@@ -23,10 +23,11 @@ Code that builds the three released tables (`emails.csv`, `users.csv`, `users_re
 └── Makefile            <- Common commands
 ```
 
-The pipeline has two routes that meet only in `join_responses`:
+The pipeline has three routes that meet only in `join_responses`:
 
 - **Emails:** the study CSV and the mapped HTML files are resolved (`prepare_emails`), labelled (`annotate_semantic`, `annotate_coded`), described by six feature families (`features_*`) and assembled into the released table (`assemble_emails`).
 - **Participants:** the participant table is cleaned (`clean_participants`) by dropping the excluded participants.
+- **Responses:** the response pivot table is cleaned (`clean_pivot`) by keeping one row per repeated (`user_id`, `email_id`) pair.
 
 `join_responses` joins the response table with both, then `participant_metrics`, `validate`, `validation_report` and the figures run on the results.
 
@@ -40,6 +41,7 @@ Each script in `src/email_features/pipeline/` does one thing: it reads the files
 | `features_<family>.py` | One computed family: `text`, `html`, `urls`, `lexical`, `readability`, `sentiment` | `data/interim/features/<family>.json` |
 | `assemble_emails.py` | The published email table in catalog order | `data/dist/emails.csv`, `data/interim/release.json` |
 | `clean_participants.py` | Drop the excluded participants | `data/interim/participants.csv` |
+| `clean_pivot.py` | Keep one row per repeated (`user_id`, `email_id`) pair of the response pivot | `data/interim/responses_pivot.csv`, `reports/PIVOT_CLEANING.json` |
 | `join_responses.py` | Responses joined with participants and email features | `data/dist/users_responses_to_emails.csv`, `reports/RESPONSE_JOIN.json` |
 | `participant_metrics.py` | The five classification measures of each participant, from the joined responses | `data/dist/users.csv` |
 | `validate.py`, `validation_report.py` | Integrity checks and the Markdown report | `reports/TECHNICAL_VALIDATION.{json,md}` |
@@ -128,13 +130,14 @@ Every stage in `dvc.yaml` performs one action and hands its result to the next t
 | `semantic_review_template` | **Human-review stop.** Write the blank review form: one slot per email and semantic descriptor, with the model proposal filled in and the three human columns empty | `data/interim/semantic_review_template.csv` |
 | `finalize_semantic_review` | Check that the human ratings file is a complete review of that form, then replace the 23 proposals by the reviewers' consensus and compute the agreement | `data/dist/emails.csv`, `reports/HUMAN_AGREEMENT_23.json`, `reports/Supplementary_Table_S1.csv`, `reports/SEMANTIC23_CONSENSUS_CHANGES.csv` |
 | `clean_participants` | Drop the participants listed in `clean_participants.exclude_user_ids` | `data/interim/participants.csv` |
-| `join_responses` | Join the response table (`emails_users_pivot.csv`) with `participants.csv` and `emails.csv`; the response table is the base, so there is one row per response | `data/dist/users_responses_to_emails.csv`, `reports/RESPONSE_JOIN.json` |
+| `clean_pivot` | Keep the earliest row (lowest `ID`) of each repeated (`user_id`, `email_id`) pair of `emails_users_pivot.csv`; stops if the rows of a pair differ in anything but `ID` | `data/interim/responses_pivot.csv`, `reports/PIVOT_CLEANING.json` |
+| `join_responses` | Join the cleaned response table (`responses_pivot.csv`) with `participants.csv` and `emails.csv`; the response table is the base, so there is one row per response | `data/dist/users_responses_to_emails.csv`, `reports/RESPONSE_JOIN.json` |
 | `participant_metrics` | Compute each participant's five classification measures (overall, phishing and legitimate accuracy, phishing precision and recall) from the joined responses; the other participant columns pass through | `data/dist/users.csv` |
 | `validate` | Integrity checks and validation statistics on the released files | `reports/TECHNICAL_VALIDATION.json` |
 | `validation_report` | Render the Markdown validation report | `reports/TECHNICAL_VALIDATION.md` |
 | `figure_*` | One figure of the paper per stage; `figure_boxplots@<key>` draws the four box-plot panels from the `figures.boxplots` section of `params.yaml` | `reports/figures/*.pdf` |
 
-**Outside the pipeline.** Recruitment, consent, the two exclusions (543 to 541 participants; `data/raw/users.csv` already excludes them), the sampling of emails, and the scoring of the questionnaires into dimension scores happened on the study platform before `data/raw/`; item-level responses are not released, so these steps cannot be reproduced here. `data/raw/users.csv` supplies the identifiers, demographics and dimension scores; the five classification measures it also contains are recomputed by `participant_metrics` from the joined responses, which reproduces them exactly (the `user_*` measure columns of the joined file carry the values of `users.csv` as supplied). Further participants can be excluded by listing their `user_id` in `clean_participants.exclude_user_ids`; an ID that is not found only prints a warning.
+**Outside the pipeline.** Recruitment, consent, the two exclusions (543 to 541 participants; `data/raw/users.csv` already excludes them), the sampling of emails, and the scoring of the questionnaires into dimension scores happened on the study platform before `data/raw/`; item-level responses are not released, so these steps cannot be reproduced here. `data/raw/users.csv` supplies the identifiers, demographics and dimension scores; the five classification measures it also contains are recomputed by `participant_metrics` from the joined responses (the `user_*` measure columns of the joined file carry the values of `users.csv` as supplied). The recomputed values equal the supplied ones except for the participants with repeated (`user_id`, `email_id`) pairs, whose measures no longer count the repeats. Further participants can be excluded by listing their `user_id` in `clean_participants.exclude_user_ids`; an ID that is not found only prints a warning.
 
 **Human-in-the-loop stop.** The 23 semantic fields are only complete after people have reviewed them, so the pipeline waits there. A fresh run goes through `semantic_review_template` and then cannot continue (DVC reports the missing dependency `data/external/human_ratings_semantic23.csv`) until the file with the human decisions exists:
 
@@ -148,7 +151,7 @@ The four design descriptors and the 27 coded cues are not part of this review; t
 
 Use `uv run dvc dag` to see the dependency graph. All tunable settings live in `params.yaml`; no stage uses randomness, so there is no random seed. Re-run `uv run dvc repro` after changing them, or use `uv run dvc params diff` to inspect changes.
 
-**Response join.** The prefixes of the joined columns are `join_responses.pivot_prefix` (default none), `user_prefix` (`user_`), and `stimulus_prefix` (`stimulus_`); the join key of each lookup table is not repeated. A response whose `user_id` is blank or not in `participants.csv` is dropped with a warning, which removes the responses of excluded participants (`RESPONSE_JOIN.json` counts them under the users key checks). The stage fails, and writes no joined file, on a blank or unmatched `email_id`, a duplicate or blank key in the users or email tables, a duplicate `ID` in the response table, or a column-name collision. The email columns listed in `join_responses.exclude.stimulus_columns` are not copied into the joined file; the list is empty, so every email column is joined, including the large `content` (`stimulus_content`), which makes the file about 74 MB. Repeated (`user_id`, `email_id`) pairs are kept and listed in `RESPONSE_JOIN.json`.
+**Response join.** The prefixes of the joined columns are `join_responses.pivot_prefix` (default none), `user_prefix` (`user_`), and `stimulus_prefix` (`stimulus_`); the join key of each lookup table is not repeated. A response whose `user_id` is blank or not in `participants.csv` is dropped with a warning, which removes the responses of excluded participants (`RESPONSE_JOIN.json` counts them under the users key checks). The stage fails, and writes no joined file, on a blank or unmatched `email_id`, a duplicate or blank key in the users or email tables, a duplicate `ID` in the response table, or a column-name collision. The email columns listed in `join_responses.exclude.stimulus_columns` are not copied into the joined file; the list is empty, so every email column is joined, including the large `content` (`stimulus_content`), which makes the file about 74 MB. Repeated (`user_id`, `email_id`) pairs are removed beforehand by `clean_pivot` and listed in `PIVOT_CLEANING.json`; `RESPONSE_JOIN.json` should list none.
 
 For a different HTML email collection, provide a compatible CSV (minimum: unique `id`, `subject`, `content`, optional `from_email`), an HTML archive and a new explicit HTML mapping (`data/external/html_mapping.csv`). Contextual ratings must then be provided through `annotate_semantic.method: llm`, or left blank with `static`/`none`.
 

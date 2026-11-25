@@ -196,10 +196,24 @@ stages:
     outs:
       - data/interim/participants.csv
 
+  clean_pivot:
+    cmd: >-
+      python -m email_features.pipeline.clean_pivot
+      data/raw/emails_users_pivot.csv data/interim/responses_pivot.csv
+      --report reports/PIVOT_CLEANING.json
+    deps:
+      - data/raw/emails_users_pivot.csv
+      - src/email_features/pipeline/clean_pivot.py
+      - src/email_features/files.py
+    outs:
+      - data/interim/responses_pivot.csv
+      - reports/PIVOT_CLEANING.json:
+          cache: false
+
   join_responses:
     cmd: >-
       python -m email_features.pipeline.join_responses
-      data/raw/emails_users_pivot.csv data/interim/participants.csv
+      data/interim/responses_pivot.csv data/interim/participants.csv
       data/dist/emails.csv data/dist/users_responses_to_emails.csv
       --report reports/RESPONSE_JOIN.json
       --pivot-prefix "${join_responses.pivot_prefix}"
@@ -207,7 +221,7 @@ stages:
       --stimulus-prefix "${join_responses.stimulus_prefix}"
       ${join_responses.exclude}
     deps:
-      - data/raw/emails_users_pivot.csv
+      - data/interim/responses_pivot.csv
       - data/interim/participants.csv
       - data/dist/emails.csv
       - src/email_features/pipeline/join_responses.py

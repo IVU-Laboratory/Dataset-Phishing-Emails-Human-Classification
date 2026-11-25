@@ -17,12 +17,12 @@ Checks computed by the `validate` stage on the released files. The paper's Techn
 - **Participants:** 541, unique identifiers, 541 with responses; all values within the expected ranges.
 - **Psychometric scores:** compared with the source participant table, 0 participants differ.
 - **Performance measures:** recomputed from the responses, 0 participants differ from the released values.
-- **Responses:** 6,492; confidence from 1 to 7.
+- **Responses:** 6,479; confidence from 1 to 7.
 - **Topics:** all six appear in the set of 541 participants.
-- **Class composition per participant:** 6 phishing / 6 legitimate: 537; 5 phishing / 7 legitimate: 4.
-- **Difficulty composition per participant:** 5 easy / 5 medium / 2 hard: 535; 4 easy / 6 medium / 2 hard: 3; 6 easy / 4 medium / 2 hard: 1; 5 easy / 6 medium / 1 hard: 1; 4 easy / 7 medium / 1 hard: 1.
-- **Evaluations per email:** 30 to 425 (median 144).
-- **Repeated participant--email records:** 9 pairs, 13 additional rows; identical classification and confidence within each pair.
+- **Class composition per participant:** 6 phishing / 6 legitimate: 532; 6 phishing / 5 legitimate: 4; 5 phishing / 5 legitimate: 3; 5 phishing / 6 legitimate: 1; 6 phishing / 4 legitimate: 1.
+- **Difficulty composition per participant:** 5 easy / 5 medium / 2 hard: 532; 5 easy / 4 medium / 2 hard: 3; 4 easy / 5 medium / 2 hard: 2; 5 easy / 3 medium / 2 hard: 1; 5 easy / 4 medium / 1 hard: 1; 4 easy / 4 medium / 2 hard: 1; 4 easy / 5 medium / 1 hard: 1.
+- **Evaluations per email:** 30 to 420 (median 144).
+- **Repeated participant--email records:** 0 pairs, 0 additional rows; identical classification and confidence within each pair.
 - **Overall accuracy:** 75.5% on all records, 75.5% without the repeats.
 
 ### Accuracy by class and intended difficulty
@@ -32,8 +32,8 @@ Checks computed by the `validate` stage on the released files. The paper's Techn
 | Phishing | Easy | 6 | 1,082 | 89.2 |
 | Phishing | Medium | 6 | 1,080 | 76.4 |
 | Phishing | Hard | 6 | 1,080 | 59.2 |
-| Legitimate | Easy | 9 | 1,620 | 69.0 |
-| Legitimate | Medium | 9 | 1,630 | 83.3 |
+| Legitimate | Easy | 9 | 1,619 | 68.9 |
+| Legitimate | Medium | 9 | 1,618 | 83.3 |
 
 ## Missing observations
 

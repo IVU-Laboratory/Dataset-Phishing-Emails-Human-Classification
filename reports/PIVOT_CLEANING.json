@@ -1,0 +1,84 @@
+{
+  "input_rows": 6492,
+  "output_rows": 6479,
+  "removed_rows": 13,
+  "repeated_pairs": 9,
+  "pairs": [
+    {
+      "user_id": "126",
+      "email_id": "8",
+      "kept_id": 284,
+      "removed_ids": [
+        285
+      ]
+    },
+    {
+      "user_id": "132",
+      "email_id": "11",
+      "kept_id": 305,
+      "removed_ids": [
+        306
+      ]
+    },
+    {
+      "user_id": "413",
+      "email_id": "6",
+      "kept_id": 2396,
+      "removed_ids": [
+        2401
+      ]
+    },
+    {
+      "user_id": "418",
+      "email_id": "2",
+      "kept_id": 2316,
+      "removed_ids": [
+        2317
+      ]
+    },
+    {
+      "user_id": "431",
+      "email_id": "2",
+      "kept_id": 2391,
+      "removed_ids": [
+        2397,
+        2403
+      ]
+    },
+    {
+      "user_id": "461",
+      "email_id": "8",
+      "kept_id": 2633,
+      "removed_ids": [
+        2635,
+        2636
+      ]
+    },
+    {
+      "user_id": "473",
+      "email_id": "2",
+      "kept_id": 2601,
+      "removed_ids": [
+        2603,
+        2605
+      ]
+    },
+    {
+      "user_id": "474",
+      "email_id": "8",
+      "kept_id": 2704,
+      "removed_ids": [
+        2705,
+        2706
+      ]
+    },
+    {
+      "user_id": "1611",
+      "email_id": "3",
+      "kept_id": 9980,
+      "removed_ids": [
+        9981
+      ]
+    }
+  ]
+}

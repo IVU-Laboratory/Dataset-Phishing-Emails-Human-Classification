@@ -129,43 +129,48 @@
     1,
     7
   ],
-  "responses": 6492,
+  "responses": 6479,
   "participants_with_all_topics": 541,
   "class_composition": {
-    "6 phishing / 6 legitimate": 537,
-    "5 phishing / 7 legitimate": 4
+    "6 phishing / 6 legitimate": 532,
+    "6 phishing / 5 legitimate": 4,
+    "5 phishing / 5 legitimate": 3,
+    "5 phishing / 6 legitimate": 1,
+    "6 phishing / 4 legitimate": 1
   },
   "difficulty_composition": {
-    "5 easy / 5 medium / 2 hard": 535,
-    "4 easy / 6 medium / 2 hard": 3,
-    "6 easy / 4 medium / 2 hard": 1,
-    "5 easy / 6 medium / 1 hard": 1,
-    "4 easy / 7 medium / 1 hard": 1
+    "5 easy / 5 medium / 2 hard": 532,
+    "5 easy / 4 medium / 2 hard": 3,
+    "4 easy / 5 medium / 2 hard": 2,
+    "5 easy / 3 medium / 2 hard": 1,
+    "5 easy / 4 medium / 1 hard": 1,
+    "4 easy / 4 medium / 2 hard": 1,
+    "4 easy / 5 medium / 1 hard": 1
   },
   "evaluations_per_email": {
     "min": 30,
-    "max": 425,
+    "max": 420,
     "median": 144.0
   },
-  "repeated_pairs": 9,
-  "repeated_extra_rows": 13,
+  "repeated_pairs": 0,
+  "repeated_extra_rows": 0,
   "repeats_with_identical_answers": true,
-  "accuracy_all_records": 0.7553912507701787,
+  "accuracy_all_records": 0.7550547924062355,
   "accuracy_without_repeats": 0.7550547924062355,
   "accuracy_by_class_and_difficulty": [
     {
       "class": "legitimate",
       "difficulty": "easy",
       "emails": 9,
-      "evaluations": 1620,
-      "accuracy": 0.6895061728395062
+      "evaluations": 1619,
+      "accuracy": 0.6893143915997529
     },
     {
       "class": "legitimate",
       "difficulty": "medium",
       "emails": 9,
-      "evaluations": 1630,
-      "accuracy": 0.8331288343558282
+      "evaluations": 1618,
+      "accuracy": 0.8325092707045736
     },
     {
       "class": "phishing",
@@ -191,8 +196,8 @@
   ],
   "participants_with_changed_psychometric_scores": 0,
   "emails_csv_sha256": "30ddc97a8052db1387f69c3fb55786e92e814de13aaf21d109065e849066f39f",
-  "users_csv_sha256": "ee64be8cccd00312291398c346fcc5374e701ac002746ac836a700e3962cf4bf",
-  "responses_csv_sha256": "28273297e9879b427eb95e2eaa1d4e83df13b9a51e5fd0cef583518fd510f4f1",
+  "users_csv_sha256": "1a9dab86243b643cac751dc395197f392a4d4a686717ab2c11287529c70a6e59",
+  "responses_csv_sha256": "c1673aefc2ddd3f8abf841dd3a0fc970cdfdc6b00504dca2374b6dab4e08ecb2",
   "source_html_archive_sha256": "4ece631c9cdf6586c87a74d781e8622717e0d6439f5693697a5812f9e60145f4",
   "source_csv_sha256": "916e69e1bacecc88b53d6505dfc0977509cd3c8168f034f5c461e773fa4e6bb2"
 }

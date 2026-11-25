@@ -50,7 +50,7 @@ def run(args):
     problems=[]
     def require(cond, reason):
         if not cond: problems.append(reason)
-    for label, fields, rows, dims in [('emails',ef,em,(143,36)),('users',uf,us,(29,541)),('responses',rf,rs,(176,6492))]:
+    for label, fields, rows, dims in [('emails',ef,em,(143,36)),('users',uf,us,(29,541)),('responses',rf,rs,(176,6479))]:
         require((len(fields),len(rows))==dims,f'{label}: expected {dims[1]} rows x {dims[0]} fields, got {len(rows)} x {len(fields)}')
     emails={r.get('id'):r for r in em}
     require(len(emails)==36,'Email identifiers must be unique')
