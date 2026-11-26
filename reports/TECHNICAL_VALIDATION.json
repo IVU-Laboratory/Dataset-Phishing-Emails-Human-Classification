@@ -121,10 +121,6 @@
   "recorded_semantic_no_majority_categories": 0,
   "participants": 541,
   "participants_with_responses": 541,
-  "participant_ids_unique": true,
-  "response_ids_unique": true,
-  "participant_values_out_of_range": [],
-  "participants_with_unmatched_performance": 0,
   "confidence_range": [
     1,
     7
@@ -152,11 +148,7 @@
     "max": 420,
     "median": 144.0
   },
-  "repeated_pairs": 0,
-  "repeated_extra_rows": 0,
-  "repeats_with_identical_answers": true,
-  "accuracy_all_records": 0.7550547924062355,
-  "accuracy_without_repeats": 0.7550547924062355,
+  "accuracy": 0.7550547924062355,
   "accuracy_by_class_and_difficulty": [
     {
       "class": "legitimate",
@@ -193,10 +185,5 @@
       "evaluations": 1080,
       "accuracy": 0.7638888888888888
     }
-  ],
-  "emails_csv_sha256": "a3d46465c925b2784ea4a242a5d9403a5ec00cd801357b3b445a3a267b72be88",
-  "users_csv_sha256": "1a9dab86243b643cac751dc395197f392a4d4a686717ab2c11287529c70a6e59",
-  "responses_csv_sha256": "564c7607017c3c2d9fbfc34f0a9516755b3c92d5290ba50cb0d89b47c98f3831",
-  "source_html_archive_sha256": "4ece631c9cdf6586c87a74d781e8622717e0d6439f5693697a5812f9e60145f4",
-  "source_csv_sha256": "9d80a5e24ffe4d5bc37579b7cac1d8c886233dab43029a739b83eed4e5786e26"
+  ]
 }

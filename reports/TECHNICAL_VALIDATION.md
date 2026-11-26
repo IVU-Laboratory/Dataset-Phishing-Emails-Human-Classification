@@ -4,8 +4,8 @@ Checks computed by the `validate` stage on the released files. The paper's Techn
 
 ## Email corpus and features
 
-- **Stimuli:** 36 HTML emails (18 legitimate; 18 phishing), 12 reciprocal counterpart pairs, unique identifiers.
-- **Columns:** 143, matching the feature catalog in names and order (8 study metadata, 4 stimulus-design descriptors, 81 deterministic features, 27 directly coded cues, 23 LLM-assisted HITL semantic descriptors).
+- **Stimuli:** 36 HTML emails (18 legitimate; 18 phishing), 12 reciprocal counterpart pairs.
+- **Columns:** 143 (8 study metadata, 4 stimulus-design descriptors, 81 deterministic features, 27 directly coded cues, 23 LLM-assisted HITL semantic descriptors).
 - **Emails per topic (phishing/legitimate):** Action required 3/3; Failed login attempts 3/3; Gift card 3/3; Payment required 3/3; Suspicious activity 3/3; Tracking information 3/3.
 - **Emails per intended difficulty (phishing/legitimate):** easy 6/9; medium 6/9; hard 6/0.
 - **Blank cells:** 70 of 5,148.
@@ -14,15 +14,13 @@ Checks computed by the `validate` stage on the released files. The paper's Techn
 
 ## Participants and responses
 
-- **Participants:** 541, unique identifiers, 541 with responses; all values within the expected ranges.
-- **Performance measures:** recomputed from the responses, 0 participants differ from the released values.
+- **Participants:** 541, 541 with responses.
 - **Responses:** 6,479; confidence from 1 to 7.
 - **Topics:** all six appear in the set of 541 participants.
 - **Class composition per participant:** 6 phishing / 6 legitimate: 532; 6 phishing / 5 legitimate: 4; 5 phishing / 5 legitimate: 3; 5 phishing / 6 legitimate: 1; 6 phishing / 4 legitimate: 1.
 - **Difficulty composition per participant:** 5 easy / 5 medium / 2 hard: 532; 5 easy / 4 medium / 2 hard: 3; 4 easy / 5 medium / 2 hard: 2; 5 easy / 3 medium / 2 hard: 1; 5 easy / 4 medium / 1 hard: 1; 4 easy / 4 medium / 2 hard: 1; 4 easy / 5 medium / 1 hard: 1.
 - **Evaluations per email:** 30 to 420 (median 144).
-- **Repeated participant--email records:** 0 pairs, 0 additional rows; identical classification and confidence within each pair.
-- **Overall accuracy:** 75.5% on all records, 75.5% without the repeats.
+- **Overall accuracy:** 75.5%.
 
 ### Accuracy by class and intended difficulty
 

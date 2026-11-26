@@ -37,11 +37,10 @@ def render_markdown(stats):
         "",
         (
             f"- **Stimuli:** {stats['row_count']} HTML emails ({class_counts.get('0', 0)} legitimate; "
-            f"{class_counts.get('1', 0)} phishing), {stats['reciprocal_pairs']} reciprocal counterpart pairs, "
-            "unique identifiers."
+            f"{class_counts.get('1', 0)} phishing), {stats['reciprocal_pairs']} reciprocal counterpart pairs."
         ),
         (
-            f"- **Columns:** {stats['field_count']}, matching the feature catalog in names and order "
+            f"- **Columns:** {stats['field_count']} "
             f"({methods['study_metadata']} study metadata, "
             f"{methods['stimulus_design']} stimulus-design descriptors, "
             f"{methods['deterministic']} deterministic features, "
@@ -67,13 +66,8 @@ def render_markdown(stats):
         "## Participants and responses",
         "",
         (
-            f"- **Participants:** {stats['participants']}, unique identifiers, "
-            f"{stats['participants_with_responses']} with responses; "
-            f"{'all values within the expected ranges' if not stats['participant_values_out_of_range'] else 'values out of range: ' + ', '.join(stats['participant_values_out_of_range'])}."
-        ),
-        (
-            "- **Performance measures:** recomputed from the responses, "
-            f"{stats['participants_with_unmatched_performance']} participants differ from the released values."
+            f"- **Participants:** {stats['participants']}, "
+            f"{stats['participants_with_responses']} with responses."
         ),
         (
             f"- **Responses:** {stats['responses']:,}; confidence from "
@@ -86,15 +80,7 @@ def render_markdown(stats):
             f"- **Evaluations per email:** {per_email['min']} to {per_email['max']} "
             f"(median {per_email['median']:g})."
         ),
-        (
-            f"- **Repeated participant--email records:** {stats['repeated_pairs']} pairs, "
-            f"{stats['repeated_extra_rows']} additional rows; "
-            f"{'identical classification and confidence within each pair' if stats['repeats_with_identical_answers'] else 'answers differ within some pairs'}."
-        ),
-        (
-            f"- **Overall accuracy:** {stats['accuracy_all_records']:.1%} on all records, "
-            f"{stats['accuracy_without_repeats']:.1%} without the repeats."
-        ),
+        f"- **Overall accuracy:** {stats['accuracy']:.1%}.",
         "",
         "### Accuracy by class and intended difficulty",
         "",

@@ -1,4 +1,4 @@
-"""Run the integrity checks on the released files and write the validation statistics."""
+"""Write descriptive statistics of the released files, and check that counterpart pairs are reciprocal."""
 
 import argparse
 from collections import Counter
@@ -7,14 +7,12 @@ from pathlib import Path
 
 import pandas as pd
 
-from email_features.catalog import COLUMNS, ENTRIES, FAMILIES
-from email_features.files import read_json, read_table, sha256_of
-from email_features.participants import DECIMALS, METRICS, classification_metrics
+from email_features.catalog import ENTRIES, FAMILIES
+from email_features.files import read_json, read_table
 from email_features.semantic import FEATURES
 from email_features.voting import READINGS
 
 MISSING_MARKERS = ["", "NULL", "null", "NaN"]
-GENDERS = {"Male", "Female", "Others", "Prefer not to say"}
 DIFFICULTIES = ("easy", "medium", "hard")
 TOPIC_COUNT = 6
 
@@ -50,10 +48,6 @@ def phishing_legitimate_counts(table, column):
 def email_stats(table):
     """Integrity statistics of the email table."""
     fields = list(table.columns)
-    if fields != COLUMNS:
-        raise ValueError("Feature catalog and CSV are not aligned")
-    if not table["id"].is_unique:
-        raise ValueError("Missing or duplicate email rows")
     blank = table.apply(lambda column: column.str.strip().isin(MISSING_MARKERS).sum())
     phishing = table["phishing"]
     class_counts = phishing.value_counts().reindex(phishing.unique())
@@ -77,44 +71,6 @@ def email_stats(table):
     }
 
 
-def users_out_of_range(users):
-    """Columns of the participant table holding a value outside the range of its question or instrument."""
-    limits = {
-        "age": (18, None),
-        "num_hours_day_internet": (1, 24),
-        "total_accuracy": (0, 1),
-        "phishing_accuracy": (0, 1),
-        "genuine_accuracy": (0, 1),
-        "phishing_precision": (0, 1),
-        "phishing_recall": (0, 1),
-    }
-    for column in users.columns:
-        if column.startswith("bfi_"):
-            limits[column] = (1, 5)
-        elif column.startswith(("stp_", "tei_")):
-            limits[column] = (1, 7)
-    numbers = users.drop(columns=["gender"]).apply(pd.to_numeric)
-    bad = [
-        column
-        for column, (low, high) in limits.items()
-        if (numbers[column] < low).any() or (high is not None and (numbers[column] > high).any())
-    ]
-    if not set(users["gender"]) <= GENDERS:
-        bad.append("gender")
-    return bad
-
-
-def participants_off_recomputed_measures(users, responses):
-    """Participants whose published performance measures differ from those recomputed from the responses."""
-    labels = responses.drop_duplicates("email_id").set_index("email_id")["stimulus_phishing"]
-    recomputed = classification_metrics(
-        responses[["user_id", "email_id", "user_classification"]], labels
-    ).round(DECIMALS)
-    published = users.set_index("user_id")[list(METRICS)].astype(float)
-    difference = (recomputed.reindex(published.index) - published).abs()
-    return int((difference > 1e-9).any(axis=1).sum())
-
-
 def response_stats(users, responses):
     """Statistics of the participant--email responses: sampling, repeated records and accuracy."""
     responses = responses.assign(
@@ -130,10 +86,6 @@ def response_stats(users, responses):
     )
     per_email = responses.groupby("email_id").size()
 
-    pair = ["user_id", "email_id"]
-    repeated = responses[responses.duplicated(pair, keep=False)]
-    extra_rows = int(responses.duplicated(pair).sum())
-    first_only = responses.drop_duplicates(pair)
     difficulty_table = responses.groupby(["phishing", "stimulus_difficulty_level"]).agg(
         emails=("email_id", "nunique"),
         evaluations=("correct", "size"),
@@ -142,12 +94,6 @@ def response_stats(users, responses):
     return {
         "participants": len(users),
         "participants_with_responses": int(users["user_id"].isin(responses["user_id"]).sum()),
-        "participant_ids_unique": bool(users["user_id"].is_unique),
-        "response_ids_unique": bool(responses["ID"].is_unique),
-        "participant_values_out_of_range": users_out_of_range(users),
-        "participants_with_unmatched_performance": participants_off_recomputed_measures(
-            users, responses
-        ),
         "confidence_range": [
             int(responses["confidence"].min()),
             int(responses["confidence"].max()),
@@ -169,13 +115,7 @@ def response_stats(users, responses):
             "max": int(per_email.max()),
             "median": float(per_email.median()),
         },
-        "repeated_pairs": int(repeated.groupby(pair).ngroups),
-        "repeated_extra_rows": extra_rows,
-        "repeats_with_identical_answers": bool(
-            (repeated.groupby(pair)[["classification", "confidence"]].nunique() == 1).all().all()
-        ),
-        "accuracy_all_records": float(responses["correct"].mean()),
-        "accuracy_without_repeats": float(first_only["correct"].mean()),
+        "accuracy": float(responses["correct"].mean()),
         "accuracy_by_class_and_difficulty": [
             {
                 "class": "phishing" if is_phishing else "legitimate",
@@ -191,7 +131,6 @@ def response_stats(users, responses):
 
 def compute_stats(emails_file, users_file, responses_file, manifest):
     """Statistics of the released CSVs. `manifest` is the JSON the assemble stage wrote."""
-    sources = manifest["sources"]
     agreement = manifest["agreement"] or {}
     emails = read_table(emails_file)
     return {
@@ -203,11 +142,6 @@ def compute_stats(emails_file, users_file, responses_file, manifest):
         "recorded_semantic_2_of_3_categories": agreement.get("two_of_three"),
         "recorded_semantic_no_majority_categories": agreement.get("no_majority"),
         **response_stats(read_table(users_file), read_table(responses_file)),
-        "emails_csv_sha256": sha256_of(emails_file),
-        "users_csv_sha256": sha256_of(users_file),
-        "responses_csv_sha256": sha256_of(responses_file),
-        "source_html_archive_sha256": sources["html_archive_sha256"],
-        "source_csv_sha256": sources["csv_sha256"],
     }
 
 

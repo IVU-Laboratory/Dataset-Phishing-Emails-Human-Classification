@@ -43,7 +43,7 @@ Each script in `src/email_features/pipeline/` does one thing: it reads the files
 | `clean_pivot.py` | Keep one row per repeated (`user_id`, `email_id`) pair of the response pivot | `data/interim/responses_pivot.csv`, `reports/PIVOT_CLEANING.json` |
 | `join_responses.py` | Responses joined with participants and email features | `data/dist/users_responses_to_emails.csv`, `reports/RESPONSE_JOIN.json` |
 | `participant_metrics.py` | The five classification measures of each participant, from the joined responses | `data/dist/users.csv` |
-| `validate.py`, `validation_report.py` | Integrity checks and the Markdown report | `reports/TECHNICAL_VALIDATION.{json,md}` |
+| `validate.py`, `validation_report.py` | Descriptive statistics, the counterpart-pair check and the Markdown report | `reports/TECHNICAL_VALIDATION.{json,md}` |
 | `figure_*.py` | The figures of the paper | `reports/figures/*.pdf` |
 
 The catalog (`feature_catalog.json`) lists the 143 columns in 11 families, which is also the order of the CSV. Six families are computed by `features_*.py`. The other five are read from the labels and the study rows by `assemble_emails.py`: study context (12 fields, including the email HTML `content` (the mapped original HTML that every stage uses) and four coded judgments), annotated message cues (27), and the contextual semantic dimensions (12), persuasion cues (6) and emotional cues with the overall tone (5). Every field declares its `acquisition_method`: `study_metadata` (8), `stimulus_design` (4), `deterministic` (81), `direct_coding` (27) or `human_in_the_loop` (23, the semantic fields only).
@@ -135,7 +135,7 @@ The human review of the semantic fields is a deliberate stop in this sequence; s
 | `clean_pivot` | Keep the earliest row (lowest `ID`) of each repeated (`user_id`, `email_id`) pair of `emails_users_pivot.csv`; stops if the rows of a pair differ in anything but `ID` | `data/interim/responses_pivot.csv`, `reports/PIVOT_CLEANING.json` |
 | `join_responses` | Join the cleaned response table (`responses_pivot.csv`) with `participants.csv` and `emails.csv`; the response table is the base, so there is one row per response | `data/dist/users_responses_to_emails.csv`, `reports/RESPONSE_JOIN.json` |
 | `participant_metrics` | Compute each participant's five classification measures (overall, phishing and legitimate accuracy, phishing precision and recall) from the cleaned responses; the other participant columns, including the scores, pass through | `data/dist/users.csv` |
-| `validate` | Integrity checks and validation statistics on the released files | `reports/TECHNICAL_VALIDATION.json` |
+| `validate` | Descriptive statistics of the released files; stops if a counterpart reference is not reciprocal | `reports/TECHNICAL_VALIDATION.json` |
 | `validation_report` | Render the Markdown validation report | `reports/TECHNICAL_VALIDATION.md` |
 | `verify_semantic_release` | Check that the three released tables agree on the 23 semantic columns (sizes from the join report, unique ids, every response carries its email's values); fails if not | `reports/SEMANTIC23_RELEASE_INTEGRITY.json` |
 | `figure_*` | One figure of the paper per stage; `figure_boxplots@<key>` draws the four box-plot panels from the `figures.boxplots` section of `params.yaml` | `reports/figures/*.pdf` |
@@ -211,7 +211,7 @@ To review new semantic proposals (for example after `annotate_semantic.method: l
 
 ## Validation
 
-`uv run dvc repro` re-runs `validate` and `validation_report`, and `dvc.lock` records the hash of every stage input and output, so a rerun that reproduces them verifies the column contract, the row identities and the CSVs. To regenerate the report alone:
+`uv run dvc repro` re-runs `validate` and `validation_report`. `validate` computes the descriptive statistics of the released files that the paper's Technical Validation section cites, and stops if a counterpart reference between two emails is not reciprocal. The column contract and the key checks are enforced by `finalize_semantic_review`, `join_responses` and `verify_semantic_release`, and `dvc.lock` records the hash of every stage input and output. To regenerate the report alone:
 
 ```bash
 uv run python -m email_features.pipeline.validate reports/TECHNICAL_VALIDATION.json \
