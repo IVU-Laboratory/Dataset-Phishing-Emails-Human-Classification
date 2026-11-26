@@ -298,7 +298,7 @@ stages:
     cmd: python -m email_features.pipeline.validate 
       reports/TECHNICAL_VALIDATION.json --emails data/dist/emails.csv --users 
       data/dist/users.csv --responses data/dist/users_responses_to_emails.csv 
-      --source-users data/raw/users.csv --manifest data/interim/release.json
+      --manifest data/interim/release.json
     deps:
     - path: data/dist/emails.csv
       hash: md5
@@ -310,16 +310,12 @@ stages:
       size: 106064
     - path: data/dist/users_responses_to_emails.csv
       hash: md5
-      md5: 80a04ff1b6b87f72edb4ca4c8a79d285
-      size: 76390905
+      md5: 038ace1e26e678275fb7f79d989d1a99
+      size: 76373482
     - path: data/interim/release.json
       hash: md5
       md5: b1409da7c0889d844fd9665c0592719c
       size: 278
-    - path: data/raw/users.csv
-      hash: md5
-      md5: 5e0bec6024f0442a7ffd909273f3ec43
-      size: 90224
     - path: src/email_features/catalog.py
       hash: md5
       md5: a678b4e2494de8c61520088645437fa4
@@ -342,8 +338,8 @@ stages:
       size: 2041
     - path: src/email_features/pipeline/validate.py
       hash: md5
-      md5: 529640c73e8c8621076628158a13b9e9
-      size: 11274
+      md5: ef3600a4bbbede3434e69526046d325d
+      size: 10132
     - path: src/email_features/resources/feature_catalog.json
       hash: md5
       md5: f4475c262243d1c7f946367fe88b8908
@@ -359,25 +355,25 @@ stages:
     outs:
     - path: reports/TECHNICAL_VALIDATION.json
       hash: md5
-      md5: 1ea7c1927a60347591e563f05201212f
-      size: 5501
+      md5: e35fd5e483ba5b52786aa195e8f36656
+      size: 5447
   validation_report:
     cmd: python -m email_features.pipeline.validation_report 
       reports/TECHNICAL_VALIDATION.json reports/TECHNICAL_VALIDATION.md
     deps:
     - path: reports/TECHNICAL_VALIDATION.json
       hash: md5
-      md5: 1ea7c1927a60347591e563f05201212f
-      size: 5501
+      md5: e35fd5e483ba5b52786aa195e8f36656
+      size: 5447
     - path: src/email_features/pipeline/validation_report.py
       hash: md5
-      md5: 2e7b89782749a1d5d4d3d19aa8ec692a
-      size: 6638
+      md5: 397c5735884952f566e160fbb1b2fbfb
+      size: 6438
     outs:
     - path: reports/TECHNICAL_VALIDATION.md
       hash: md5
-      md5: c2ed0b1b863856b00e97d00e484b8535
-      size: 3946
+      md5: 49ae02a6512ce9c00c13aa45e19e8a52
+      size: 3852
   join_responses:
     cmd: 'python -m email_features.pipeline.join_responses data/interim/responses_pivot.csv
       data/dist/users.csv data/dist/emails.csv data/dist/users_responses_to_emails.csv
@@ -394,8 +390,8 @@ stages:
       size: 106064
     - path: data/interim/responses_pivot.csv
       hash: md5
-      md5: faa14d956d5d63245fe93e9190939dd8
-      size: 130655
+      md5: c20daab6d3590565211674ea4d521301
+      size: 113639
     - path: src/email_features/files.py
       hash: md5
       md5: 5c92b0f37a42986f34e1cdb9c0756c07
@@ -415,12 +411,12 @@ stages:
     outs:
     - path: data/dist/users_responses_to_emails.csv
       hash: md5
-      md5: 80a04ff1b6b87f72edb4ca4c8a79d285
-      size: 76390905
+      md5: 038ace1e26e678275fb7f79d989d1a99
+      size: 76373482
     - path: reports/RESPONSE_JOIN.json
       hash: md5
-      md5: 68ea31f88b15b16abb71efdb298ce30e
-      size: 1097
+      md5: a531648bda80310eeb3107b2bd9aa73d
+      size: 1136
   figure_email_examples:
     cmd: python -m email_features.pipeline.figure_email_examples 
       data/interim/emails.json reports/figures --genuine-id 9 --phishing-id 20
@@ -537,21 +533,21 @@ stages:
       size: 11245
   participant_metrics:
     cmd: python -m email_features.pipeline.participant_metrics 
-      data/interim/participants.csv data/interim/responses_pivot.csv 
+      data/interim/participants_scored.csv data/interim/responses_pivot.csv 
       data/dist/emails.csv data/dist/users.csv
     deps:
     - path: data/dist/emails.csv
       hash: md5
       md5: 4e2c70a9e09e2f191c7e1add7f1476f8
       size: 412343
-    - path: data/interim/participants.csv
+    - path: data/interim/participants_scored.csv
       hash: md5
       md5: 9a7c81d45f9da915b0ff39dba63d35cd
       size: 90168
     - path: data/interim/responses_pivot.csv
       hash: md5
-      md5: faa14d956d5d63245fe93e9190939dd8
-      size: 130655
+      md5: c20daab6d3590565211674ea4d521301
+      size: 113639
     - path: src/email_features/files.py
       hash: md5
       md5: 5c92b0f37a42986f34e1cdb9c0756c07
@@ -562,8 +558,8 @@ stages:
       size: 2041
     - path: src/email_features/pipeline/participant_metrics.py
       hash: md5
-      md5: 6b99a2de372ff7b92cb6ce95065b0547
-      size: 2725
+      md5: c73003045b6a81066fae8af3c347a521
+      size: 2699
     outs:
     - path: data/dist/users.csv
       hash: md5
@@ -958,8 +954,8 @@ stages:
     deps:
     - path: data/raw/users.csv
       hash: md5
-      md5: 5e0bec6024f0442a7ffd909273f3ec43
-      size: 90224
+      md5: e7e1e369e07704a3bf4f6ada6ff6721c
+      size: 90700
     - path: src/email_features/files.py
       hash: md5
       md5: 5c92b0f37a42986f34e1cdb9c0756c07
@@ -981,8 +977,8 @@ stages:
     outs:
     - path: data/interim/participants.csv
       hash: md5
-      md5: 9a7c81d45f9da915b0ff39dba63d35cd
-      size: 90168
+      md5: 659e4bf91f311745cce1044548256785
+      size: 90367
   finalize_semantic_review:
     cmd: python -m email_features.pipeline.finalize_semantic_review 
       --source-emails data/interim/emails_pre_review.csv --template 
@@ -1074,8 +1070,8 @@ stages:
     deps:
     - path: data/raw/emails_users_pivot.csv
       hash: md5
-      md5: eb887fd7c72478a4309fdd856bce3e43
-      size: 130887
+      md5: f12442da569449b3bfb13c56f0aa97bf
+      size: 108010
     - path: src/email_features/files.py
       hash: md5
       md5: 5c92b0f37a42986f34e1cdb9c0756c07
@@ -1087,12 +1083,12 @@ stages:
     outs:
     - path: data/interim/responses_pivot.csv
       hash: md5
-      md5: faa14d956d5d63245fe93e9190939dd8
-      size: 130655
+      md5: c20daab6d3590565211674ea4d521301
+      size: 113639
     - path: reports/PIVOT_CLEANING.json
       hash: md5
-      md5: ef8ff72731b78da113c3b74cd7fbb73f
-      size: 1307
+      md5: a11dbfaf6ce70cb6e371204ba96f3bc3
+      size: 3372
   verify_semantic_release:
     cmd: python -m email_features.pipeline.verify_semantic_release --emails 
       data/dist/emails.csv --users data/dist/users.csv --responses 
@@ -1110,12 +1106,12 @@ stages:
       size: 106064
     - path: data/dist/users_responses_to_emails.csv
       hash: md5
-      md5: 80a04ff1b6b87f72edb4ca4c8a79d285
-      size: 76390905
+      md5: 038ace1e26e678275fb7f79d989d1a99
+      size: 76373482
     - path: reports/RESPONSE_JOIN.json
       hash: md5
-      md5: 68ea31f88b15b16abb71efdb298ce30e
-      size: 1097
+      md5: a531648bda80310eeb3107b2bd9aa73d
+      size: 1136
     - path: src/email_features/catalog.py
       hash: md5
       md5: a678b4e2494de8c61520088645437fa4
@@ -1141,3 +1137,24 @@ stages:
       hash: md5
       md5: ea1864b1c1e9f02540585c4625ed49a7
       size: 281
+  score_questionnaires:
+    cmd: python -m email_features.pipeline.score_questionnaires 
+      data/interim/participants.csv data/interim/participants_scored.csv
+    deps:
+    - path: data/interim/participants.csv
+      hash: md5
+      md5: 659e4bf91f311745cce1044548256785
+      size: 90367
+    - path: src/email_features/files.py
+      hash: md5
+      md5: 5c92b0f37a42986f34e1cdb9c0756c07
+      size: 3367
+    - path: src/email_features/pipeline/score_questionnaires.py
+      hash: md5
+      md5: 96a902b4034bce6933a999ade35cc284
+      size: 4747
+    outs:
+    - path: data/interim/participants_scored.csv
+      hash: md5
+      md5: 9a7c81d45f9da915b0ff39dba63d35cd
+      size: 90168

@@ -3,8 +3,7 @@
 The five measures are derived from the participant's own responses and the ground-truth class of
 each email: overall accuracy, phishing accuracy, legitimate accuracy, phishing precision and
 phishing recall. The raw participant table must not contain them; they are inserted right after
-`user_id`, and the other columns pass through unchanged (the questionnaire scores were computed on
-the study platform).
+`user_id`, and the other columns (including the questionnaire scores) pass through unchanged.
 """
 
 import argparse

@@ -1,9 +1,9 @@
 {
-  "pivot_rows": 6479,
+  "pivot_rows": 6502,
   "users_rows": 541,
   "email_rows": 36,
   "joined_rows": 6479,
-  "joined_columns": 176,
+  "joined_columns": 175,
   "users_without_responses": [],
   "duplicate_user_email_pairs": [],
   "prefixes": {
@@ -14,11 +14,14 @@
   "key_checks": {
     "users": {
       "lookup_rows": 541,
-      "response_rows": 6479,
+      "response_rows": 6502,
       "matched_response_rows": 6479,
-      "unmatched_response_rows": 0,
+      "unmatched_response_rows": 23,
       "blank_foreign_keys": 0,
-      "unknown_keys": [],
+      "unknown_keys": [
+        "1136",
+        "1167"
+      ],
       "key_matching": "string; exact match after trimming external whitespace",
       "join_cardinality": "many-to-one (responses -> lookup table)"
     },

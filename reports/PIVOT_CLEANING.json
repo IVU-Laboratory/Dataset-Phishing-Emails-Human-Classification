@@ -1,8 +1,8 @@
 {
-  "input_rows": 6492,
-  "output_rows": 6479,
-  "removed_rows": 13,
-  "repeated_pairs": 9,
+  "input_rows": 6556,
+  "output_rows": 6502,
+  "removed_rows": 54,
+  "repeated_pairs": 22,
   "pairs": [
     {
       "user_id": "126",
@@ -70,6 +70,138 @@
       "removed_ids": [
         2705,
         2706
+      ]
+    },
+    {
+      "user_id": "1136",
+      "email_id": "18",
+      "kept_id": 7124,
+      "removed_ids": [
+        7134,
+        7136,
+        7137,
+        7138,
+        7139
+      ]
+    },
+    {
+      "user_id": "1167",
+      "email_id": "3",
+      "kept_id": 7378,
+      "removed_ids": [
+        7378,
+        7378,
+        7378
+      ]
+    },
+    {
+      "user_id": "1167",
+      "email_id": "6",
+      "kept_id": 7358,
+      "removed_ids": [
+        7358,
+        7358,
+        7358
+      ]
+    },
+    {
+      "user_id": "1167",
+      "email_id": "7",
+      "kept_id": 7371,
+      "removed_ids": [
+        7371,
+        7371,
+        7371
+      ]
+    },
+    {
+      "user_id": "1167",
+      "email_id": "8",
+      "kept_id": 7364,
+      "removed_ids": [
+        7364,
+        7364,
+        7364
+      ]
+    },
+    {
+      "user_id": "1167",
+      "email_id": "9",
+      "kept_id": 7392,
+      "removed_ids": [
+        7392,
+        7392,
+        7392
+      ]
+    },
+    {
+      "user_id": "1167",
+      "email_id": "17",
+      "kept_id": 7387,
+      "removed_ids": [
+        7387,
+        7387,
+        7387
+      ]
+    },
+    {
+      "user_id": "1167",
+      "email_id": "20",
+      "kept_id": 7384,
+      "removed_ids": [
+        7384,
+        7384,
+        7384
+      ]
+    },
+    {
+      "user_id": "1167",
+      "email_id": "22",
+      "kept_id": 7380,
+      "removed_ids": [
+        7380,
+        7380,
+        7380
+      ]
+    },
+    {
+      "user_id": "1167",
+      "email_id": "27",
+      "kept_id": 7395,
+      "removed_ids": [
+        7395,
+        7395,
+        7395
+      ]
+    },
+    {
+      "user_id": "1167",
+      "email_id": "31",
+      "kept_id": 7373,
+      "removed_ids": [
+        7373,
+        7373,
+        7373
+      ]
+    },
+    {
+      "user_id": "1167",
+      "email_id": "32",
+      "kept_id": 7375,
+      "removed_ids": [
+        7375,
+        7375,
+        7375
+      ]
+    },
+    {
+      "user_id": "1167",
+      "email_id": "36",
+      "kept_id": 7368,
+      "removed_ids": [
+        7368,
+        7368,
+        7368
       ]
     },
     {
