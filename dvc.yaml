@@ -215,10 +215,11 @@ stages:
   clean_pivot:
     cmd: >-
       python -m email_features.pipeline.clean_pivot
-      data/raw/emails_users_pivot.csv data/interim/responses_pivot.csv
-      --report reports/PIVOT_CLEANING.json
+      data/raw/emails_users_pivot.csv data/interim/participants.csv
+      data/interim/responses_pivot.csv --report reports/PIVOT_CLEANING.json
     deps:
       - data/raw/emails_users_pivot.csv
+      - data/interim/participants.csv
       - src/email_features/pipeline/clean_pivot.py
       - src/email_features/files.py
     outs:
