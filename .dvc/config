@@ -2,4 +2,4 @@
     analytics = false
     remote = origin
 ['remote "origin"']
-    url = https://dagshub.com/espositoandrea/ScientificData_Email_Features.dvc
+    url = https://dagshub.com/espositoandrea/Dataset-Phishing-Emails-Human-Classification.dvc
