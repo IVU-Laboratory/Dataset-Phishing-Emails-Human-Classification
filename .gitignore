@@ -22,3 +22,6 @@ docs/site/
 .ruff_cache/
 !.env.example
 
+
+# Manuscript (Overleaf repository, not shared)
+paper/
